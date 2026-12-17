@@ -1,0 +1,170 @@
+# THE EXHIBITION — Content Inventory & Accuracy Register
+
+Build status: all ten section pages implemented (see README.md). The gaps listed below
+remain open and are shown as clearly labelled placeholders on the site. Internal status:
+LearnTrace and EZ Rental "my contribution" are still marked **TO CONFIRM** until the owner
+supplies the wording.
+
+Source material: portfolio details supplied for this project, recorded in the
+previous exhibition draft (`docs/reference/previous-exhibition-draft.html`), and the
+module brief (`docs/assignment-brief.pdf`, CSA30203 Special Topics in Computer
+Network Security, Individual E-Portfolio, 20%).
+
+Rule: nothing on this site is invented. Every fact below is either **PROVIDED**
+(taken from supplied materials) or **PENDING / TO CONFIRM**. Items marked
+pending appear on the site as designed placeholder frames, never as broken images.
+
+---
+
+## 1. Profile (PROVIDED unless noted)
+
+| Item | Value | Status |
+|---|---|---|
+| Name | Miera (surname / full name not supplied) | Partial |
+| Programme | Bachelor of Computer Science (Software Development) with Honours | Provided |
+| Institution | Universiti Sultan Zainal Abidin (UniSZA), Besut Campus, Terengganu | Provided |
+| Standing | Year 3, Semester 5 | Provided |
+| CGPA | 3.39 | Provided (result document pending) |
+| Expected graduation | October 2028 | Provided |
+| Academic award | Dean's Award — Semester 4, Session II 2025/2026 | Provided (document pending) |
+| Competition | 3rd Place, Top Coder Competition 2026, UniSZA | Provided |
+| Interests | Software Development, Artificial Intelligence, Networking, Cybersecurity | Provided |
+| Career aspiration | Application Security Analyst | Provided |
+| Contact email / LinkedIn | — | **Not supplied** |
+| Portrait photograph | — | **Not supplied** |
+
+## 2. Technical skills (PROVIDED — as stated)
+
+- **Practical experience:** Python (Top Coder competition); JavaScript (academic labs
+  and simple applications); PHP CRUD; Dart & Flutter (UniTrade); HTML/CSS; SQL/MySQL;
+  Git & GitHub.
+- **Academic knowledge:** networking and security theory, limited practical
+  implementation.
+- **Basic exposure:** Ubuntu Linux (virtual memory assignment); Docker (AI agentic AI
+  training); Bitrix24 manual testing (validation, expected vs actual results); basic
+  password protection.
+- **To develop (proposed, not claimed):** web/API security testing; OWASP Top 10,
+  SQL injection and XSS; Burp Suite and OWASP ZAP; practical network security.
+- **Transferable skills:** teamwork (collaborative Git work, UniPass group project);
+  attention to detail (recording expected/actual test results); problem solving
+  (Top Coder competition).
+- **Competency gap comparison:** Secure development, Network security (plus the
+  wider competency-gap table held in the previous draft).
+
+## 3. Projects (PROVIDED)
+
+| Project | Description | Stack | Status |
+|---|---|---|---|
+| **UniPass** | University Vehicle Access Management System — registration, digital sticker verification, fines, appeals, role-based access. Team contribution: frontend, backend, database, RESTful API integration, testing, Git/GitHub. | Flutter, Dart, CodeIgniter 4, PHP, MySQL, REST | Completed coursework project |
+| **UniTrade** | Student Marketplace and Service Finder for UniSZA — listings, services, payments, admin dashboard. Contribution: UI design and frontend. | Flutter, Dart, Firebase | Completed coursework project |
+| **LearnTrace** | Adaptive Mathematics Learning Platform (Form 4 & 5) using Bayesian Knowledge Tracing — Final Year Project. Design and early development preparation; BKT/EM explored with Eedi NeurIPS 2020 dataset. | Python, MySQL, Figma, Google Colab, Draw.io | Design & early development |
+| **EZ Rental** | Vehicle Rental Management System in Java/JavaFX with automatic duration and cost calculation; OOP demonstration. Contribution wording **to confirm**. | Java, JavaFX, NetBeans | Completed coursework project |
+| **RumahRasa** | Home-Based Food Marketplace — customer, seller and admin roles, cart, checkout, PDF receipts, 10% commission, deployed online. Full-stack contribution. | CodeIgniter 4, PHP, MySQL, Dompdf | Completed, deployed |
+| **MoneyTwin AI** | AI-Powered Personal Finance Management System — expenses, budgets, savings, What-If simulation, AI chatbot. Two-member team; joint contribution across frontend, backend, features and AI integration. | React, Vite, TypeScript, FastAPI, SQLite/PostgreSQL, Flowise, Docker | Completed prototype |
+
+**Gaps:** LearnTrace "My contribution" and EZ Rental "My contribution" are recorded
+as `[to confirm]` in the source material. No project screenshots supplied yet.
+
+## 4. Career exploration (PROVIDED)
+
+Three pathways explored:
+
+1. **Application Security Analyst — SELECTED.** Responsibilities: test apps/APIs,
+   assess and prioritise risk, report findings, support remediation and retest.
+   Skills: web/API testing, OWASP Top 10, Burp Suite, OWASP ZAP, HTTP, databases,
+   authentication, secure coding. Certifications cited as examples: Burp Suite
+   Certified Practitioner, CompTIA Security+.
+2. **VAPT Analyst / Penetration Tester** — authorised assessments and simulated
+   attacks; methodologies, Linux and scripting; example certs CompTIA PenTest+,
+   OSCP.
+3. **Network Security Analyst** — monitoring, firewalls, IDS/IPS, incident response;
+   example certs Cisco CCNA, CompTIA CySA+.
+
+Selected-career rationale, network-security relevance, degree linkage and
+"why this rather than daily development" are written and held in the previous draft
+(Component C).
+
+## 5. Development plan (PROVIDED) — four milestones
+
+| Milestone | Timeline | Focus |
+|---|---|---|
+| 01 Build foundations | Year 3, Semester 5 (now) | Web fundamentals, secure coding, PortSwigger Web Security Academy |
+| 02 Practical security skills | Final year | Burp Suite, OWASP ZAP, authorised labs, Python scripting |
+| 03 Prepare for industry | Graduation, expected Oct 2028 | Targeted CV and portfolio, internship applications |
+| 04 Grow in role | Early career | Supervised industry experience, progress to Senior Application Security Analyst |
+
+## 6. Future prospects (PROVIDED)
+
+Web and API security; secure software development (NIST SSDF SP 800-218);
+vulnerability management (OWASP Top 10:2025); AI-related application risks
+(NIST SP 800-218A). Each tied to a personal learning action.
+
+## 7. Reflection (PROVIDED)
+
+Four-paragraph personal reflection plus a "My First Commitment" statement
+(begin structured learning through PortSwigger Web Security Academy).
+
+## 8. Supporting evidence register
+
+| Group | Items | Asset status |
+|---|---|---|
+| Academic achievements | Dean's Award Sem 4; Top Coder 2026 3rd Place; CGPA 3.39 | Documents pending |
+| Certifications & training | Google AI Essentials; Google Prompting Essentials; AI Automation & Agentic AI (UTM KL, 19–23 Oct 2026); Kursus Asas Prajurit Muda (Aug–Sep 2025); KADAR (Feb–Mar 2026); webinar "How Hackers Break into AI" (0day Academy, Nov 2026); webinar "AI-Powered Freelancing Workflow" (Dec 2026) | Certificates pending |
+| Leadership & community | Deputy Director, Suara Wataniah Jiwa Merdeka Aksi Satria (14 Jun 2025); Treasurer roles for four Askar Wataniah programmes (2025–2026); participant CSR Kita Prihatin (21 Dec 2024) | Photos pending |
+| Project evidence | Six screenshots (UniPass, UniTrade, LearnTrace, EZ Rental, RumahRasa, MoneyTwin AI) | Pending |
+| Professional profile | Resume; LinkedIn | Pending / optional |
+| Career research | Job advertisements, role descriptions, skills, certifications | Not yet collected |
+
+## 9. References (PROVIDED — APA 7, seven sources)
+
+1. Booth, H., Souppaya, M., Vassilev, A., Ogata, M., Stanley, M., & Scarfone, K. (2024). *Secure software development practices for generative AI and dual-use foundation models: An SSDF community profile* (NIST SP 800-218A). NIST. https://doi.org/10.6028/NIST.SP.800-218A
+2. Cybersecurity and Infrastructure Security Agency. (n.d.-a). *Defensive cybersecurity*. NICCS. https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity
+3. Cybersecurity and Infrastructure Security Agency. (n.d.-b). *Software security assessment*. NICCS. https://niccs.cisa.gov/tools/nice-framework/work-role/software-security-assessment
+4. Cybersecurity and Infrastructure Security Agency. (n.d.-c). *Vulnerability analysis*. NICCS. https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis
+5. OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
+6. Scarfone, K., Souppaya, M., Cody, A., & Orebaugh, A. (2008). *Technical guide to information security testing and assessment* (NIST SP 800-115). NIST. https://doi.org/10.6028/NIST.SP.800-115
+7. Souppaya, M., Scarfone, K., & Dodson, D. (2022). *Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities* (NIST SP 800-218). NIST. https://doi.org/10.6028/NIST.SP.800-218
+
+---
+
+## 10. Asset checklist (to be supplied by owner)
+
+Expected destinations — kebab-case, relative paths from site root:
+
+```
+assets/img/profile/portrait.webp            (or .jpg)
+assets/img/projects/learntrace-dashboard.webp
+assets/img/projects/moneytwin-dashboard.webp
+assets/img/projects/rumahrasa-home.webp
+assets/img/projects/unipass-dashboard.webp
+assets/img/projects/unitrade-marketplace.webp
+assets/img/projects/ez-rental-booking.webp
+assets/img/evidence/deans-award-sem4-2026.jpg
+assets/img/evidence/topcoder-3rd-place-2026.jpg
+assets/img/evidence/cgpa-result.jpg
+assets/img/evidence/cert-google-ai-essentials.pdf
+assets/img/evidence/cert-google-prompting-essentials.pdf
+assets/img/evidence/cert-ai-automation-utm-2026.pdf
+assets/img/evidence/cert-prajurit-muda-2025.pdf
+assets/img/evidence/cert-kadar-2026.pdf
+assets/img/evidence/webinar-hackers-ai-2026.pdf
+assets/img/evidence/webinar-freelancing-2026.pdf
+assets/img/evidence/photo-suara-wataniah-2025.jpg
+assets/img/evidence/photo-kehidupan-wataniah-2025.jpg
+assets/img/evidence/photo-serikan-harapan-2026.jpg
+assets/img/evidence/photo-csr-kita-prihatin-2024.jpg
+assets/img/evidence/resume.pdf
+```
+
+Until a file exists at one of these paths, the corresponding card renders a styled
+placeholder frame with the caption "Pending" and the expected path — no `<img>` tag
+is emitted, so no broken image links are possible.
+
+## 11. Items to confirm with owner
+
+1. Full name for the wordmark/footer, and contact email / LinkedIn.
+2. LearnTrace contribution wording (currently `[to confirm]`).
+3. EZ Rental contribution wording (currently `[to confirm]`).
+4. Whether LearnTrace should be labelled "Final Year Project — in design and early
+   development" on all pages (current wording says so).
+5. Any newer achievements since the last draft (December 2026).

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   THE EXHIBITION — Print stylesheet
+   ========================================================================== */
+
+@media print {
+  :root {
+    --header-h: 0px;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body::after,
+  .grid-layer,
+  .hero__bg,
+  .hero__sculpture,
+  .site-header,
+  .site-footer::before,
+  .read-progress,
+  .rooms,
+  .skip-link,
+  .btn,
+  .portrait__back {
+    display: none !important;
+  }
+
+  .band,
+  .hero,
+  .floor,
+  .work,
+  .career,
+  .statement {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 1.5rem 0 !important;
+    min-height: 0 !important;
+  }
+
+  .hero {
+    padding-top: 0 !important;
+  }
+
+  .hero__title,
+  .section-title,
+  .statement__copy h2,
+  .floor__intro h2,
+  .career__title {
+    color: #000 !important;
+  }
+
+  .hero__line--italic,
+  .statement__copy h2 em,
+  .section-title em,
+  .career__title em,
+  .hero__eyebrow,
+  .hero__byline {
+    color: #000 !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .cover,
+  .portrait__card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

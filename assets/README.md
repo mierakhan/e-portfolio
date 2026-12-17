@@ -1,0 +1,20 @@
+# assets/ — how this folder is organised
+
+All paths used by the site are relative to the project root (e.g. `assets/css/tokens.css`).
+
+- `css/` — design tokens, base styles, components, page compositions, print styles
+- `js/` — vanilla JavaScript (no frameworks): navigation, overlays, motion, project dialogs
+- `fonts/` — self-hosted woff2 files (Instrument Serif, Instrument Sans) with licences
+- `img/backgrounds/` — optional texture/background assets (CSS/SVG textures are preferred)
+- `img/projects/` — real project screenshots, e.g. `learntrace-dashboard.webp`
+- `img/evidence/` — certificates, award documents, event photos, resume (PDF or JPG/WebP)
+- `img/profile/` — portrait photograph, e.g. `portrait.webp`
+- `img/icons/` — custom monoline SVG icons
+
+Rules: lowercase kebab-case filenames, no spaces, images <= 1600px wide and <= 300KB
+where possible (WebP preferred; PNG for crisp UI text). Missing images are never
+referenced by `<img>`; the site renders a designed placeholder frame with the expected
+path until the file is supplied. Do not add stock or AI-generated images as personal
+evidence.
+
+See `../docs/CONTENT-INVENTORY.md` section 10 for the exact list of files expected.

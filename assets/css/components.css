@@ -120,6 +120,10 @@
   border-bottom-color: transparent;
 }
 
+.brand {
+  padding-block: 0.6rem;
+}
+
 .site-header__inner {
   width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;

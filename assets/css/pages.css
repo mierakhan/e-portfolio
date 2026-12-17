@@ -234,6 +234,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  padding: 0.4rem 0;
   color: var(--paper);
   text-decoration: none;
 }
@@ -670,6 +671,22 @@
   color: var(--paper);
 }
 
+.work .eyebrow {
+  color: var(--rose);
+}
+
+.work .section-title em {
+  color: var(--blush);
+}
+
+.work .text-link {
+  color: var(--paper);
+}
+
+.work .text-link:hover {
+  color: var(--blush);
+}
+
 .work__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -839,6 +856,10 @@
   overflow: clip;
   background: var(--blush);
   color: var(--ink);
+}
+
+.career .eyebrow {
+  color: var(--ink-on-blush-muted);
 }
 
 .career__grid {

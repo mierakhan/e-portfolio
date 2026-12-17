@@ -27,6 +27,11 @@
     display: none !important;
   }
 
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .band,
   .hero,
   .floor,

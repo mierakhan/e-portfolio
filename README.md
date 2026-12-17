@@ -43,7 +43,7 @@ relative paths only.)
 
 ```
 The-Exhibition/
-├─ index.html + ten section pages
+├─ index.html + ten section pages + 404.html
 ├─ .nojekyll                   ← tells GitHub Pages to serve files as-is
 ├─ README.md
 ├─ docs/

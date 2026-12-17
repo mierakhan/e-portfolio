@@ -65,7 +65,8 @@
   font-style: italic;
   font-size: clamp(5rem, 12vw, 11rem);
   line-height: 0.7;
-  color: transparent;
+  color: var(--blush);
+  -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1px rgba(233, 175, 195, 0.55);
   letter-spacing: -0.04em;
   padding-bottom: 0.08em;
@@ -216,7 +217,7 @@
 }
 
 .prose a,
-.tile a:not(.btn),
+.tile a:not(.btn):not(.text-link),
 .ev-card a,
 .refs a {
   color: var(--rose-ink);
@@ -318,6 +319,23 @@
 
 .tile--ink .tile__kicker {
   color: var(--rose);
+}
+
+.tile--blush .kv,
+.tile--blush .kv__row {
+  border-color: var(--line-on-blush);
+}
+
+.tile--blush .kv__row dt {
+  color: var(--ink-on-blush-muted);
+}
+
+.tile--blush .text-link {
+  color: var(--ink);
+}
+
+.tile--blush .text-link:hover {
+  color: var(--ink-on-blush-muted);
 }
 
 .tile h3 {
@@ -1112,6 +1130,7 @@
 .refs .doi {
   display: block;
   margin-top: 0.2rem;
+  padding: 0.2rem 0;
   color: var(--rose-ink);
   font-size: 0.9rem;
 }

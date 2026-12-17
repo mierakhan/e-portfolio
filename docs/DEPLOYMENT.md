@@ -55,6 +55,15 @@ Create an empty public repository on github.com (do **not** initialise it with a
 then follow the "push an existing repository" instructions GitHub shows, using this folder.
 Enable Pages as in Option A steps 4–6.
 
+## Backup archive
+
+A zip of the site (without `.git`, `docs/reference/` and `hermes-test.txt`) is at:
+
+`C:\Users\nsham\Documents\The-Exhibition\The-Exhibition-GitHub-Pages.zip`
+
+It contains 39 entries (12 HTML pages, six stylesheets, JavaScript, four font files,
+licences, docs) and passes a zip integrity check. It is ignored by git and not deployed.
+
 ## Post-deployment checks
 
 - Open the Pages URL and confirm the homepage loads with fonts and grain texture.

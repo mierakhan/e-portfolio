@@ -1,7 +1,9 @@
 # THE EXHIBITION — Architecture & Design System Proposal
 
 Status: BUILT — homepage and all ten sections implemented; see README.md
-Version: 1.1 (new blush / soft white / charcoal / dusty rose identity)
+Version: 1.2 — DESIGN REVISED to Apple-inspired dark obsidian/plum/dusty-pink direction.
+The first-version architecture below is retained as a historical record; the live design
+system is summarised in `docs/DESIGN-NOTES.md` and implemented in `assets/css/`.
 Project root: `C:\Users\nsham\Documents\The-Exhibition`
 
 Note on terminology: the final build follows the owner's fast-build direction — a

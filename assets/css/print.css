@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE EXHIBITION — Print stylesheet
+   THE EXHIBITION — Print stylesheet v2
    ========================================================================== */
 
 @media print {
@@ -14,16 +14,16 @@
   }
 
   body::after,
-  .grid-layer,
-  .hero__bg,
-  .hero__sculpture,
   .site-header,
   .site-footer::before,
   .read-progress,
   .rooms,
   .skip-link,
   .btn,
-  .portrait__back {
+  .pager-band,
+  .hero__bg,
+  .hero__scroll,
+  .grid-layer {
     display: none !important;
   }
 
@@ -32,8 +32,9 @@
     transform: none !important;
   }
 
-  .band,
   .hero,
+  .page-hero,
+  .band,
   .floor,
   .work,
   .career,
@@ -42,27 +43,68 @@
     color: #000 !important;
     padding: 1.5rem 0 !important;
     min-height: 0 !important;
+    border: 0 !important;
   }
 
   .hero {
-    padding-top: 0 !important;
+    padding-top: 1rem !important;
+    text-align: left;
+    display: block;
   }
 
+  .hero::after,
+  .page-hero::before,
+  .page-hero::after,
+  .room-stub::before {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
   .hero__title,
   .section-title,
   .statement__copy h2,
   .floor__intro h2,
-  .career__title {
+  .career__title,
+  .quote-big,
+  .qa__question {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .hero__eyebrow,
+  .hero__byline,
+  .hero__lede,
+  .eyebrow,
+  .section-lede,
+  .prose,
+  .prose *,
+  .tile p,
+  .tile ul li,
+  .tile li,
+  .pathway *,
+  .milestone *,
+  .qa__answer,
+  .ev-card *,
+  .project__block *,
+  .fact__meta,
+  .fact__label,
+  .fact__value,
+  .refs li,
+  .floor__desc,
+  .floor__tag {
     color: #000 !important;
   }
 
-  .hero__line--italic,
-  .statement__copy h2 em,
   .section-title em,
-  .career__title em,
-  .hero__eyebrow,
-  .hero__byline {
+  .hero__title,
+  .page-hero__title em,
+  .floor__intro h2 em,
+  .quote-big em {
     color: #000 !important;
+    font-style: italic;
   }
 
   a {
@@ -71,8 +113,17 @@
   }
 
   .cover,
-  .portrait__card {
-    break-inside: avoid;
+  .tile,
+  .pathway,
+  .selected,
+  .milestone,
+  .ev-card,
+  .plate,
+  .portrait__card,
+  .career__plate-card {
+    background: #fff !important;
+    border: 1px solid #999 !important;
     box-shadow: none !important;
+    break-inside: avoid;
   }
 }

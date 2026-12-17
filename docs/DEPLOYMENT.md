@@ -57,12 +57,12 @@ Enable Pages as in Option A steps 4–6.
 
 ## Backup archive
 
-A zip of the site (without `.git`, `docs/reference/` and `hermes-test.txt`) is at:
+A zip of the site (without `.git`, reference files, `docs/reference/` and test files) is at:
 
 `C:\Users\nsham\Documents\The-Exhibition\The-Exhibition-GitHub-Pages.zip`
 
-It contains 39 entries (12 HTML pages, six stylesheets, JavaScript, four font files,
-licences, docs) and passes a zip integrity check. It is ignored by git and not deployed.
+It contains 40 entries (12 HTML pages, six stylesheets, JavaScript, four font files,
+the animated hero GIF, licences, docs) and passes a zip integrity check. It is ignored by git and not deployed.
 
 ## Post-deployment checks
 

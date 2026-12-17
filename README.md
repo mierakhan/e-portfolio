@@ -5,18 +5,20 @@ with Honours student at Universiti Sultan Zainal Abidin (UniSZA), Besut Campus �
 plain HTML5, CSS3 and vanilla JavaScript for **CSA30203 Special Topics in Computer Network
 Security**.
 
-Design identity: Blush Pink `#E9AFC3`, Soft White `#FDF9FA`, Charcoal Black `#171419`,
-Dusty Rose `#C96F91`. Typography: Instrument Serif + Instrument Sans, self-hosted in
-`assets/fonts/` under the SIL Open Font License (licence files included).
+**Design (v2):** Apple-inspired minimalism × cinematic dark digital exhibition.
+Obsidian `#100B12`, Deep Plum `#251522`, Dark Aubergine `#382033`, Dusty Pink `#D88EAE`,
+Soft Rose `#BC7899`, Soft Ivory `#F5EAF0`, Muted Grey `#A99DA8`. Headings use Instrument
+Sans with Instrument Serif italic accents; body text uses Instrument Sans. Both fonts are
+self-hosted under the SIL Open Font License (licences in `assets/fonts/`).
 
-No frameworks, no build step, no external font or script requests. Open the site from any
-static host, including GitHub Pages.
+No frameworks, no build step, no external font or script requests. Open from any static
+host, including GitHub Pages.
 
 ## Site map
 
 | # | Section | File | Assignment component |
 |---|---|---|---|
-| — | Entrance / homepage with numbered directory | `index.html` | — |
+| — | Entrance / homepage | `index.html` | — |
 | 01 | About Me | `about.html` | A |
 | 02 | Academic Background | `academic-background.html` | A |
 | 03 | Technical Skills | `technical-skills.html` | A + E |
@@ -27,6 +29,11 @@ static host, including GitHub Pages.
 | 08 | Reflection | `reflection.html` | G |
 | 09 | Supporting Evidence | `supporting-evidence.html` | H |
 | 10 | References | `references.html` | H |
+| — | Not found | `404.html` | — |
+
+Homepage composition: cinematic GIF hero → curator's introduction (portrait monogram
+placeholder) → academic profile → selected works → career direction → ten-section
+numbered directory → footer.
 
 ## Run locally
 
@@ -36,8 +43,7 @@ From the project root:
 python -m http.server 8770
 ```
 
-Then open http://127.0.0.1:8770/index.html. (Any static server works; the site uses
-relative paths only.)
+Then open http://127.0.0.1:8770/index.html.
 
 ## Folder structure
 
@@ -47,38 +53,49 @@ The-Exhibition/
 ├─ .nojekyll                   ← tells GitHub Pages to serve files as-is
 ├─ README.md
 ├─ docs/
-│   ├─ ARCHITECTURE.md         ← design system, components, homepage rationale
+│   ├─ DESIGN-NOTES.md         ← v2 design system + reference analysis (GIF, Portfolio-Example)
+│   ├─ ARCHITECTURE.md         ← first-version architecture (historical reference)
 │   ├─ CONTENT-INVENTORY.md    ← sourced facts, gaps, asset checklist
+│   ├─ DEPLOYMENT.md           ← GitHub Pages steps + backup archive
 │   ├─ assignment-brief.pdf    ← copy of the module brief
 │   └─ reference/              ← earlier draft kept for provenance
 └─ assets/
     ├─ css/ tokens.css · base.css · components.css · pages.css · rooms.css · print.css
-    ├─ js/  main.js            ← header, index overlay, reveals, parallax (no dependencies)
+    ├─ js/  main.js            ← header, index overlay, reveals, hero parallax (no dependencies)
     ├─ fonts/                  ← Instrument Serif + Instrument Sans woff2 + OFL licences
-    └─ img/ backgrounds · projects · evidence · profile · icons
+    └─ img/
+        ├─ backgrounds/exhibition-background.gif   ← actual animated hero GIF
+        ├─ projects/           ← real project screenshots (to be supplied)
+        ├─ evidence/           ← certificates, photos, letters (to be supplied)
+        ├─ profile/            ← portrait (to be supplied)
+        └─ icons/favicon.svg
 ```
+
+Reference files kept in the project root and **not deployed** (git-ignored):
+`exhibition-background.gif.gif` (original animation source) and
+`Portfolio-Example.html` (previous portfolio, read-only reference). See
+`docs/DESIGN-NOTES.md` for what was learned from each.
 
 ## Design system (summary)
 
-- **Tokens** live in `assets/css/tokens.css` — palette, derived accessible tones (small
-  accent text uses `--rose-ink #A65274`, not dusty rose on light), type scale, spacing,
-  motion. Contrast is documented in `docs/ARCHITECTURE.md`.
-- **Components** in `components.css` — fixed header with reading progress, full-screen
-  numbered directory (`<dialog>`), buttons, tags, footer.
-- **Layouts** in `pages.css` (homepage) and `rooms.css` (section pages) — page hero,
-  tiles, pathway cards, milestones, reflection Q&A, evidence cards, project plates,
-  APA reference list, pager.
-- **Textures** are pure CSS/SVG: masked blush grid lines, radial glows, and a fixed
-  SVG grain overlay. No texture images required.
-- **Motion** is lightweight and gated behind `prefers-reduced-motion`: intersection
-  reveals, hover transitions, hero intro, subtle pointer parallax, reading progress.
+- **Tokens** live in `assets/css/tokens.css` — new palette, semantic roles, type scale,
+  spacing, radii, motion. All text combinations were contrast-checked (0 failures).
+- **Components** in `components.css` — translucent Apple-style bar with reading progress,
+  full-screen numbered directory (`<dialog>`), pill buttons, tags, dark footer.
+- **Homepage** in `pages.css` — GIF hero, curator's introduction, academic profile,
+  selected works with gradient covers, career direction, directory.
+- **Section pages** in `rooms.css` — page heroes with fine curved rings, quiet surface
+  tiles, pathway panels, vertical milestone timeline, reflection Q&A, evidence archive,
+  project plates, APA reference list, pager.
+- **Motion** is lightweight and gated behind `prefers-reduced-motion`: hero GIF drift and
+  intro rise, intersection reveals, hover transitions, smooth anchor scrolling.
 
 ## Content accuracy
 
 All facts come from the portfolio materials supplied for this project (recorded in
 `docs/CONTENT-INVENTORY.md`). Nothing has been invented: no qualifications, certificates,
 achievements, project contributions or photographs. Missing assets are styled placeholder
-frames that state the expected file path — no broken `<img>` links exist. Uncertain
+frames stating the expected file path — no broken `<img>` links exist. Uncertain
 contribution statements (LearnTrace, EZ Rental) are visibly marked "to be confirmed".
 
 Assets to supply are listed in `docs/CONTENT-INVENTORY.md` section 10:
@@ -87,15 +104,10 @@ certificates/photos/resume (`assets/img/evidence/`).
 
 ## Deploy to GitHub Pages
 
-The site is a plain static site at the repository root, so GitHub Pages needs only:
-
 1. Create a **public** GitHub repository (for example `the-exhibition`).
 2. Push this folder to the `main` branch.
-3. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**,
-   select `Branch: main` and `/ (root)`, then **Save**.
-4. The site will be published at `https://<username>.github.io/<repository>/`.
+3. Repository **Settings → Pages → Deploy from a branch** → Branch `main`, folder `/ (root)` → Save.
+4. Published at `https://<username>.github.io/<repository>/`.
 
-Relative paths mean the site works at a project URL without any code changes.
-`.nojekyll` is included.
-
-See `docs/DEPLOYMENT.md` for the exact commands and checks.
+`.nojekyll` is included and every path is relative. See `docs/DEPLOYMENT.md` for commands
+and the current authentication status.

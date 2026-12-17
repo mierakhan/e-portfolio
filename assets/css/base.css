@@ -1,5 +1,6 @@
 /* ==========================================================================
-   THE EXHIBITION — Base: reset, typography, surfaces, textures, utilities
+   THE EXHIBITION — Base v2
+   Reset · typography · dark surfaces · utilities · motion
    ========================================================================== */
 
 *,
@@ -21,8 +22,8 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--ink);
-  color: var(--ink);
+  background: var(--obsidian);
+  color: var(--ivory);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   font-weight: 400;
@@ -34,14 +35,14 @@ body {
   overflow-x: clip;
 }
 
-/* Fixed paper-grain surface over the whole exhibition */
+/* Ultra-subtle film grain; keeps large gradients from banding */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.16;
   mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
@@ -75,7 +76,7 @@ button {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 ul,
@@ -88,8 +89,8 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   line-height: var(--lh-heading);
   letter-spacing: var(--track-tight);
   text-wrap: balance;
@@ -104,8 +105,8 @@ em {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--blush);
+  background: var(--pink);
+  color: var(--obsidian);
 }
 
 /* --- Focus ---------------------------------------------------------------- */
@@ -114,21 +115,9 @@ em {
 }
 
 :focus-visible {
-  outline: 2px solid var(--rose-ink);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-.site-header :focus-visible,
-.band--ink :focus-visible,
-.site-footer :focus-visible,
-.rooms :focus-visible {
-  outline-color: var(--blush);
-}
-
-.band--blush :focus-visible,
-.floor :focus-visible {
-  outline-color: var(--ink);
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 /* --- Skip link ------------------------------------------------------------ */
@@ -138,21 +127,20 @@ em {
   left: 12px;
   z-index: 300;
   padding: 12px 20px;
-  background: var(--blush);
-  color: var(--ink);
-  font-size: var(--fs-label);
+  background: var(--ivory);
+  color: var(--obsidian);
+  font-size: var(--fs-small);
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  border-radius: var(--radius-xs);
-  transform: translateY(-160%);
+  border-radius: var(--radius-pill);
+  transform: translateY(-180%);
   transition: transform var(--dur) var(--ease);
 }
 
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--pink);
   outline-offset: 3px;
 }
 
@@ -176,142 +164,87 @@ em {
   border: 0;
 }
 
-/* --- Surfaces ------------------------------------------------------------- */
+/* --- Surfaces: dark-dominant compositional bands -------------------------- */
 .band {
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding-block: var(--section-pad);
-  background: var(--paper);
-  color: var(--ink);
+  background:
+    radial-gradient(80% 60% at 88% 0%, rgba(216, 142, 174, 0.07), transparent 60%),
+    linear-gradient(180deg, #140E16 0%, #0E0910 100%);
+  color: var(--ivory);
 }
 
 .band--paper {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.band--blush {
-  background: var(--blush);
-  color: var(--ink);
+  background:
+    radial-gradient(70% 50% at 10% 0%, rgba(216, 142, 174, 0.05), transparent 60%),
+    #0F0A11;
+  color: var(--ivory);
 }
 
 .band--ink {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--obsidian);
+  color: var(--ivory);
 }
 
-/* --- Exhibition grid texture (masked, layered over any surface) ----------- */
+.band--blush {
+  background:
+    radial-gradient(90% 80% at 92% 4%, rgba(216, 142, 174, 0.16), transparent 58%),
+    radial-gradient(70% 70% at 6% 100%, rgba(188, 120, 153, 0.1), transparent 60%),
+    linear-gradient(150deg, #2A1826 0%, #1D121F 48%, #100B12 100%);
+  color: var(--ivory);
+}
+
+/* The old grid texture stays out of the new visual language */
 .grid-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--grid-major, var(--line-rose)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major, var(--line-rose)) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-minor, rgba(201, 111, 145, 0.14)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor, rgba(201, 111, 145, 0.14)) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  -webkit-mask-image: radial-gradient(120% 90% at 68% 12%, #000 0%, rgba(0, 0, 0, 0.5) 42%, transparent 80%);
-  mask-image: radial-gradient(120% 90% at 68% 12%, #000 0%, rgba(0, 0, 0, 0.5) 42%, transparent 80%);
-}
-
-.grid-layer--paper {
-  --grid-major: rgba(201, 111, 145, 0.16);
-  --grid-minor: rgba(201, 111, 145, 0.07);
-}
-
-.grid-layer--ink {
-  --grid-major: rgba(233, 175, 195, 0.2);
-  --grid-minor: rgba(201, 111, 145, 0.1);
-  -webkit-mask-image: linear-gradient(160deg, transparent 8%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(160deg, transparent 8%, #000 45%, rgba(0, 0, 0, 0.35) 100%);
-}
-
-.grid-layer--blush {
-  --grid-major: rgba(166, 82, 116, 0.26);
-  --grid-minor: rgba(166, 82, 116, 0.12);
-  -webkit-mask-image: radial-gradient(110% 100% at 15% 0%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 90%);
-  mask-image: radial-gradient(110% 100% at 15% 0%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 90%);
+  display: none;
 }
 
 /* --- Typographic utilities ------------------------------------------------ */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   font-family: var(--font-sans);
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-  color: var(--rose-ink);
+  color: var(--pink);
   line-height: 1.4;
 }
 
-.eyebrow::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.75;
-  flex: none;
-}
-
-.eyebrow--plain::before {
-  display: none;
-}
-
-.band--ink .eyebrow,
-.site-footer .eyebrow,
-.rooms .eyebrow {
-  color: var(--rose);
-}
-
-.band--blush .eyebrow,
-.floor .eyebrow {
-  color: var(--ink-on-blush-muted);
-}
-
 .section-title {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: var(--fs-h2);
+  font-weight: 600;
   line-height: var(--lh-display);
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  letter-spacing: -0.04em;
   margin-top: 1rem;
+  color: var(--ivory);
 }
 
 .section-title em {
+  font-family: var(--font-serif);
   font-style: italic;
-  color: var(--rose);
-}
-
-.band--ink .section-title em {
-  color: var(--blush);
-}
-
-.band--blush .section-title em,
-.floor .section-title em {
-  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--pink);
+  margin-left: 0.12em;
 }
 
 .section-lede {
-  max-width: 52ch;
-  color: var(--ink-muted);
+  max-width: 62ch;
+  color: var(--muted);
   margin-top: 1.25rem;
   font-size: var(--fs-body);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
-.band--ink .section-lede {
-  color: var(--paper-muted);
-}
-
-.band--blush .section-lede,
-.floor .section-lede {
-  color: var(--ink-on-blush-muted);
+.section-lede strong {
+  color: var(--muted-soft);
+  font-weight: 500;
 }
 
 .section-head {
@@ -330,42 +263,54 @@ em {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   text-decoration: none;
-  color: var(--ink);
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid currentColor;
+  color: var(--ivory);
   transition: color var(--dur) var(--ease), gap var(--dur) var(--ease);
 }
 
 .text-link:hover {
-  color: var(--rose-ink);
-  gap: 0.9rem;
+  color: var(--pink);
+  gap: 0.75rem;
 }
 
-.band--ink .text-link {
-  color: var(--paper);
+.quote-big {
+  margin-top: 1rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  max-width: 24em;
+  color: var(--ivory);
 }
 
-.band--ink .text-link:hover {
-  color: var(--blush);
+.quote-big em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--pink);
+  margin-left: 0.12em;
 }
 
-.band--blush .text-link:hover {
-  color: var(--ink-on-blush-muted);
+.mt-lg {
+  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
 }
 
-/* --- Scroll reveal (visible by default without JS) ------------------------ */
+.mt-md {
+  margin-top: 1.5rem;
+}
+
+/* --- Scroll reveal (content visible by default without JS) ---------------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px);
   transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
 }
 

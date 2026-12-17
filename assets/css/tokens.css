@@ -1,63 +1,60 @@
 /* ==========================================================================
-   THE EXHIBITION — Design tokens
-   Single source of truth for colour, type, space, motion and layout.
-   Palette: Blush #E9AFC3 · Soft White #FDF9FA · Charcoal #171419 · Dusty Rose #C96F91
+   THE EXHIBITION — Design tokens v2
+   Apple-inspired minimalism × cinematic obsidian / plum / dusty pink
    ========================================================================== */
 
 :root {
-  /* --- Core palette ------------------------------------------------------ */
-  --ink: #171419;
-  --paper: #FDF9FA;
-  --blush: #E9AFC3;
-  --rose: #C96F91;
+  /* --- Palette ------------------------------------------------------------ */
+  --obsidian: #100B12;
+  --plum: #251522;
+  --aubergine: #382033;
+  --pink: #D88EAE;
+  --pink-soft: #E7A9C1;
+  --rose: #BC7899;
+  --ivory: #F5EAF0;
+  --muted: #A99DA8;
+  --muted-soft: #C9BCC8;
 
-  /* --- Derived tones ----------------------------------------------------- */
-  --ink-deep: #0F0D11;
-  --ink-soft: #221E24;
-  --ink-body: #2A242C;
-  --ink-muted: #5B535C;          /* 7.09:1 on paper */
-  --ink-on-blush-muted: #4A434B; /* 5.19:1 on blush — small text on pink */
+  /* --- Semantic roles ----------------------------------------------------- */
+  --bg: var(--obsidian);
+  --bg-elev: #130D15;
+  --surface: #181018;
+  --surface-2: #1E1320;
+  --fg: var(--ivory);
+  --fg-muted: var(--muted);
+  --accent: var(--pink);
+  --accent-2: var(--rose);
 
-  --paper-muted: #C9C2C6;        /* 10.44:1 on charcoal */
-  --paper-dim: #E8E1E4;
-  --blush-wash: #F7E4EC;
-  --blush-deep: #D996AE;
-  --rose-ink: #A65274;           /* 4.93:1 on paper — small accent text */
-  --rose-deep: #B25C80;
+  /* --- Hairlines & glows --------------------------------------------------- */
+  --line: rgba(245, 234, 240, 0.1);
+  --line-strong: rgba(245, 234, 240, 0.2);
+  --line-pink: rgba(216, 142, 174, 0.36);
+  --glow-pink: rgba(216, 142, 174, 0.16);
 
-  /* --- Hairlines --------------------------------------------------------- */
-  --line-light: rgba(23, 20, 25, 0.14);
-  --line-light-strong: rgba(23, 20, 25, 0.3);
-  --line-paper: rgba(253, 249, 250, 0.16);
-  --line-paper-strong: rgba(253, 249, 250, 0.34);
-  --line-rose: rgba(201, 111, 145, 0.4);
-  --line-on-blush: rgba(23, 20, 25, 0.24);
-  --line-on-blush-strong: rgba(23, 20, 25, 0.42);
-
-  /* --- Typography -------------------------------------------------------- */
-  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype",
+  /* --- Typography --------------------------------------------------------- */
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype",
     Palatino, Georgia, "Times New Roman", serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
 
-  --fs-label: 0.6875rem; /* 11px tracked micro-labels */
+  --fs-label: 0.6875rem;
   --fs-small: 0.8125rem;
   --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --fs-lead: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
-  --fs-h3: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
-  --fs-h2: clamp(2rem, 1.55rem + 2.2vw, 3.4rem);
-  --fs-h1: clamp(2.9rem, 2rem + 4.4vw, 5.5rem);
-  --fs-display: clamp(4.25rem, 1.5rem + 12.6vw, 11.25rem);
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem);
+  --fs-h3: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.4vw, 3.6rem);
+  --fs-h1: clamp(2.7rem, 2rem + 3.8vw, 5.25rem);
+  --fs-display: clamp(3rem, 1.2rem + 11vw, 10rem);
 
-  --lh-tight: 0.84;
-  --lh-display: 0.96;
-  --lh-heading: 1.06;
+  --lh-tight: 0.95;
+  --lh-display: 1.02;
+  --lh-heading: 1.1;
   --lh-body: 1.65;
-
   --track-label: 0.2em;
-  --track-tight: -0.025em;
+  --track-tight: -0.035em;
 
-  /* --- Space & layout ---------------------------------------------------- */
+  /* --- Space & layout ----------------------------------------------------- */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 0.75rem;
@@ -69,24 +66,26 @@
   --sp-9: 6rem;
   --sp-10: 8rem;
 
-  --gutter: clamp(1.125rem, 4vw, 2.25rem);
-  --container: 1320px;
-  --section-pad: clamp(5.5rem, 10vw, 9.5rem);
-  --header-h: 76px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --container: 1200px;
+  --section-pad: clamp(5.5rem, 11vw, 9rem);
+  --header-h: 64px;
 
-  /* --- Shape & motion ---------------------------------------------------- */
-  --radius-xs: 2px;
+  /* --- Shape & motion ----------------------------------------------------- */
+  --radius-sm: 14px;
+  --radius: 24px;
+  --radius-lg: 34px;
   --radius-pill: 999px;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur-fast: 0.2s;
-  --dur: 0.35s;
-  --dur-slow: 0.8s;
+  --dur: 0.45s;
+  --dur-slow: 0.9s;
 
-  --shadow-soft: 0 30px 70px rgba(23, 20, 25, 0.1);
+  --shadow-soft: 0 30px 80px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 900px) {
   :root {
-    --header-h: 66px;
+    --header-h: 56px;
   }
 }

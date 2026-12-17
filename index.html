@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#171419">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/backgrounds/exhibition-background.gif">
   <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -147,105 +148,52 @@
   <main id="main">
 
     <!-- ===================================================================
-         1 · Entrance hero
+         Cinematic hero — exhibition-background.gif
          =================================================================== -->
     <section class="hero" id="top" aria-labelledby="heroTitle">
       <div class="hero__bg" aria-hidden="true">
-        <div class="grid-layer grid-layer--ink"></div>
-        <div class="hero__glow"></div>
-        <div class="hero__vignette"></div>
-        <div class="hero__numeral">X</div>
-
-        <div class="hero__sculpture" aria-hidden="true">
-          <svg viewBox="0 0 620 760" fill="none" focusable="false">
-            <defs>
-              <radialGradient id="plateGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#E9AFC3" stop-opacity=".55"/>
-                <stop offset=".62" stop-color="#C96F91" stop-opacity=".16"/>
-                <stop offset="1" stop-color="#C96F91" stop-opacity="0"/>
-              </radialGradient>
-              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1.1" fill="#E9AFC3" fill-opacity=".5"/>
-              </pattern>
-            </defs>
-
-            <g class="sc-ring">
-              <circle cx="310" cy="380" r="292" stroke="#FDF9FA" stroke-opacity=".14" stroke-dasharray="2 10"/>
-              <circle cx="310" cy="380" r="292" stroke="#C96F91" stroke-opacity=".8" stroke-width="2" stroke-dasharray="120 1715" transform="rotate(-70 310 380)"/>
-            </g>
-
-            <circle cx="310" cy="380" r="290" fill="url(#plateGlow)"/>
-            <circle cx="310" cy="380" r="212" stroke="#E9AFC3" stroke-opacity=".45"/>
-            <circle cx="310" cy="380" r="160" stroke="#FDF9FA" stroke-opacity=".22" stroke-dasharray="1 7"/>
-            <circle cx="310" cy="380" r="112" fill="#E9AFC3"/>
-            <circle cx="310" cy="380" r="112" stroke="#171419" stroke-opacity=".35"/>
-            <text x="310" y="432" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="150" font-style="italic" fill="#171419">M</text>
-
-            <path d="M310 176v-36M310 620v-36M106 380h-36M550 380h-36" stroke="#E9AFC3" stroke-opacity=".65"/>
-            <rect x="40" y="540" width="176" height="160" fill="url(#dots)"/>
-            <path d="M40 700H580" stroke="#FDF9FA" stroke-opacity=".3"/>
-            <path d="M80 716H540" stroke="#FDF9FA" stroke-opacity=".1"/>
-            <circle cx="524" cy="150" r="6" fill="#E9AFC3"/>
-            <circle cx="96" cy="212" r="3" fill="#C96F91"/>
-          </svg>
-        </div>
+        <img class="hero__gif" src="assets/img/backgrounds/exhibition-background.gif" alt="" width="552" height="309">
+        <div class="hero__veil"></div>
       </div>
 
       <div class="container hero__content">
         <p class="hero__eyebrow">A Personal Digital Universe</p>
-
-        <h1 class="hero__title" id="heroTitle">
-          <span class="hero__line">The</span>
-          <span class="hero__line hero__line--italic">Exhibition</span>
-        </h1>
-
-        <div class="hero__meta">
-          <div>
-            <p class="hero__byline">Miera — Computer Science · Software Development</p>
-            <p class="hero__lede">An academic e-portfolio of my journey, skills, projects and career direction, curated as ten numbered sections.</p>
-          </div>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#statement">Enter the exhibition <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span></a>
-            <a class="btn btn--ghost" href="#work">View the work</a>
-          </div>
+        <h1 class="hero__title" id="heroTitle">The Exhibition</h1>
+        <p class="hero__byline">Miera — Computer Science · Software Development</p>
+        <p class="hero__lede">An academic e-portfolio of my journey, skills, projects and career direction — ten sections, curated as one exhibition.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#statement">Explore the exhibition <span class="btn__arrow btn__arrow--down" aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#work">View selected projects <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div class="hero__foot">
-        <span>Est. 2026</span>
-        <span class="diamond hide-sm" aria-hidden="true"></span>
-        <span class="hide-sm">UniSZA · Besut, Terengganu</span>
-        <span class="diamond hide-sm" aria-hidden="true"></span>
-        <span>10 sections</span>
-        <a class="hero__scroll" href="#statement">Scroll</a>
-      </div>
+      <a class="hero__scroll" href="#statement" aria-label="Scroll to the curator's introduction">
+        <span>Scroll</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
     <!-- ===================================================================
-         2 · Curator's statement + portrait monogram
+         Curator's introduction
          =================================================================== -->
-    <section class="band statement" id="statement" aria-labelledby="statementTitle">
-      <div class="grid-layer grid-layer--paper" aria-hidden="true"></div>
-
+    <section class="band band--ink statement" id="statement" aria-labelledby="statementTitle">
       <div class="container">
         <div class="statement__grid">
           <div class="statement__copy">
-            <p class="eyebrow" data-reveal>Curator's note</p>
-            <h2 id="statementTitle" data-reveal>A practice in progress, <em>put on display.</em></h2>
+            <p class="eyebrow" data-reveal>Curator’s introduction</p>
+            <h2 class="section-title" id="statementTitle" data-reveal>A practice in progress, <em>put on display.</em></h2>
 
             <p class="statement__lead" data-reveal>
               I am Miera, a Bachelor of Computer Science (Software Development) with Honours
               student at Universiti Sultan Zainal Abidin (UniSZA), Besut Campus.
             </p>
-
             <p class="statement__text" data-reveal>
               My interests sit across software development, artificial intelligence, networking
               and cybersecurity. My direction is application security — finding weaknesses in
               applications and helping make software harder to break.
             </p>
-
             <p class="statement__text" data-reveal>
-              The sections set out my academic background, six projects, the security career I am
+              The exhibition sets out my academic background, six projects, the security career I am
               working towards, and an honest account of the gaps I still need to close.
             </p>
 
@@ -256,7 +204,6 @@
           </div>
 
           <figure class="portrait" data-reveal>
-            <div class="portrait__back" aria-hidden="true"></div>
             <div class="portrait__card">
               <span class="portrait__kicker"><span>Portrait</span><span>Fig. 01</span></span>
               <span class="portrait__monogram" aria-hidden="true">M</span>
@@ -267,6 +214,24 @@
             </div>
             <span class="portrait__note">Monogram placeholder — photograph to follow</span>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Academic profile
+         =================================================================== -->
+    <section class="band band--blush profile" id="profile" aria-labelledby="profileTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Academic profile</p>
+            <h2 class="section-title" id="profileTitle">The record, <em>so far.</em></h2>
+            <p class="section-lede">Bachelor of Computer Science (Software Development) with Honours at UniSZA, Besut Campus — currently in Year 3, Semester 5.</p>
+          </div>
+          <div class="section-head__aside">
+            <a class="text-link" href="academic-background.html">Academic background <span aria-hidden="true">→</span></a>
+          </div>
         </div>
 
         <dl class="facts" data-reveal-group>
@@ -287,7 +252,7 @@
           </div>
           <div class="fact" data-reveal>
             <dt class="fact__label">Recognition</dt>
-            <dd class="fact__value">Dean's Award</dd>
+            <dd class="fact__value">Dean’s Award</dd>
             <dd class="fact__meta">Semester 4 · Session II 2025/2026</dd>
           </div>
         </dl>
@@ -295,18 +260,132 @@
     </section>
 
     <!-- ===================================================================
-         3 · Directory — ten sections
+         Selected works
+         =================================================================== -->
+    <section class="band work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Selected works — 03 of 06</p>
+            <h2 class="section-title" id="workTitle">Built, tested, <em>still learning.</em></h2>
+          </div>
+          <div class="section-head__aside">
+            <a class="text-link" href="projects.html">All six projects <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="work__grid" data-reveal-group>
+          <article class="work-card" data-reveal>
+            <a class="work-card__anchor" href="projects.html" aria-label="Open the LearnTrace project">
+              <div class="cover cover--a">
+                <span class="cover__badge">Conceptual cover</span>
+                <div class="cover__art" aria-hidden="true">
+                  <span class="cover__ring"></span>
+                  <span class="cover__mono">Lt</span>
+                  <span class="cover__label">Illustration, not a screenshot</span>
+                </div>
+                <span class="cover__status"><span>Design &amp; early development</span></span>
+              </div>
+              <div class="work-card__body">
+                <p class="work-card__meta">01 / Final Year Project</p>
+                <h3 class="work-card__title">LearnTrace <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p class="work-card__desc">An adaptive Mathematics platform for Form 4 and 5 that estimates mastery with Bayesian Knowledge Tracing and personalises what to study next.</p>
+                <p class="work-card__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Figma</span></p>
+                <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+          <article class="work-card" data-reveal>
+            <a class="work-card__anchor" href="projects.html" aria-label="Open the MoneyTwin AI project">
+              <div class="cover cover--b">
+                <span class="cover__badge">Conceptual cover</span>
+                <div class="cover__art" aria-hidden="true">
+                  <span class="cover__ring"></span>
+                  <span class="cover__mono">Mt</span>
+                  <span class="cover__label">Illustration, not a screenshot</span>
+                </div>
+                <span class="cover__status"><span>Completed prototype</span></span>
+              </div>
+              <div class="work-card__body">
+                <p class="work-card__meta">02 / AI finance system</p>
+                <h3 class="work-card__title">MoneyTwin AI <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p class="work-card__desc">An AI-powered personal finance system that helps Malaysian students and young working adults track expenses, manage budgets, monitor savings goals and understand their finances through an AI assistant.</p>
+                <p class="work-card__tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Flowise</span></p>
+                <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+          <article class="work-card" data-reveal>
+            <a class="work-card__anchor" href="projects.html" aria-label="Open the RumahRasa project">
+              <div class="cover cover--c">
+                <span class="cover__badge">Conceptual cover</span>
+                <div class="cover__art" aria-hidden="true">
+                  <span class="cover__ring"></span>
+                  <span class="cover__mono">Rr</span>
+                  <span class="cover__label">Illustration, not a screenshot</span>
+                </div>
+                <span class="cover__status"><span>Deployed online</span></span>
+              </div>
+              <div class="work-card__body">
+                <p class="work-card__meta">03 / Web application</p>
+                <h3 class="work-card__title">RumahRasa <span class="arrow" aria-hidden="true">↗</span></h3>
+                <p class="work-card__desc">A deployed CodeIgniter 4 marketplace connecting customers with home-based food sellers, with customer, seller and admin functions and PDF receipts.</p>
+                <p class="work-card__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span></p>
+                <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <p class="work__note" data-reveal>Cover artwork is illustrative — real project screenshots will be added when supplied.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Career direction
+         =================================================================== -->
+    <section class="band band--blush career" id="direction" aria-labelledby="careerTitle">
+      <div class="container">
+        <div class="career__grid">
+          <div data-reveal>
+            <p class="eyebrow">Career direction — Section 05</p>
+            <h2 class="career__title" id="careerTitle">Application Security <em>Analyst</em></h2>
+            <p class="career__text">
+              I am interested in finding weaknesses in applications and helping make software
+              more secure. My foundation is in software development; the next step is practical
+              security — testing web applications and APIs, secure coding and the tools that
+              go with them.
+            </p>
+            <div class="career__actions">
+              <a class="btn btn--ghost" href="career-exploration.html">Explore the career pathway <span class="btn__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <aside class="career__plate" aria-label="Selected career pathway" data-reveal>
+            <div class="career__plate-card">
+              <span class="career__plate-kicker">Selected pathway — 05</span>
+              <span class="career__monogram" aria-hidden="true">A</span>
+              <span class="career__plate-foot">
+                <span class="career__plate-name">Application Security Analyst</span>
+                <span class="career__plate-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Ten-section directory
          =================================================================== -->
     <section class="band floor" id="floor-plan" aria-labelledby="floorTitle">
-      <div class="grid-layer grid-layer--blush" aria-hidden="true"></div>
-
       <div class="container">
         <div class="floor__layout">
           <div class="floor__intro" data-reveal>
-            <p class="eyebrow">Directory</p>
+            <p class="eyebrow">The directory</p>
             <h2 id="floorTitle">Ten sections. <em>One practice.</em></h2>
             <p>Each section answers one part of the CSA30203 brief — background, exploration, plan, reflection and evidence. Start at 01 and follow the numbers, or jump to any section.</p>
-            <p class="floor__meta"><span>Sections 01 — 10</span><span>Academic e-portfolio</span></p>
+            <p class="floor__meta"><span>01 — 10</span><span>Academic e-portfolio</span></p>
           </div>
 
           <ol class="floor__list" data-reveal-group>
@@ -421,176 +500,6 @@
               </a>
             </li>
           </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         4 · Selected works
-         =================================================================== -->
-    <section class="band work" id="work" aria-labelledby="workTitle">
-      <div class="grid-layer grid-layer--ink" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Selected works — 03 of 06</p>
-            <h2 class="section-title" id="workTitle">Built, tested, <em>still learning.</em></h2>
-          </div>
-          <div class="section-head__aside">
-            <a class="text-link" href="projects.html">All six projects <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <div class="work__grid" data-reveal-group>
-
-          <!-- LearnTrace -->
-          <article class="work-card" data-reveal>
-            <a class="work-card__anchor" href="projects.html" aria-label="Open the LearnTrace project">
-              <div class="cover">
-                <span class="cover__badge">Conceptual cover</span>
-                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                  <defs>
-                    <pattern id="ltGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M40 0H0V40" fill="none" stroke="#171419" stroke-opacity=".08"/>
-                    </pattern>
-                  </defs>
-                  <rect width="400" height="500" fill="#FDF9FA"/>
-                  <rect width="400" height="500" fill="url(#ltGrid)"/>
-                  <circle cx="292" cy="130" r="118" fill="none" stroke="#E9AFC3" stroke-width="1.5" stroke-dasharray="3 7"/>
-                  <circle cx="292" cy="130" r="84" fill="none" stroke="#C96F91" stroke-opacity=".75" stroke-width="1.2"/>
-                  <path d="M292 12a118 118 0 0 1 118 118" fill="none" stroke="#C96F91" stroke-width="2.5"/>
-                  <circle cx="292" cy="12" r="5" fill="#171419"/>
-                  <rect x="44" y="44" width="12" height="12" fill="#171419"/>
-                  <path d="M44 330H356" stroke="#171419" stroke-opacity=".22"/>
-                  <rect x="44" y="350" width="238" height="13" fill="#171419"/>
-                  <rect x="44" y="384" width="184" height="13" fill="#C96F91"/>
-                  <rect x="44" y="418" width="264" height="13" fill="#E9AFC3"/>
-                  <rect x="44" y="452" width="132" height="13" fill="#171419" fill-opacity=".22"/>
-                  <path d="M44 352v9M302 352v9M44 386v9M246 386v9M44 420v9M326 420v9M44 454v9M194 454v9" stroke="#171419" stroke-opacity=".4"/>
-                  <circle cx="318" cy="456" r="20" fill="none" stroke="#C96F91"/>
-                  <circle cx="318" cy="456" r="6" fill="#E9AFC3"/>
-                </svg>
-                <span class="cover__status"><span>Design &amp; early development</span></span>
-              </div>
-              <p class="work-card__meta">01 / Final Year Project</p>
-              <h3 class="work-card__title">LearnTrace <span class="arrow" aria-hidden="true">↗</span></h3>
-              <p class="work-card__desc">An adaptive Mathematics platform for Form 4 and 5 that estimates mastery with Bayesian Knowledge Tracing and personalises what to study next.</p>
-              <p class="work-card__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Figma</span></p>
-              <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
-            </a>
-          </article>
-
-          <!-- MoneyTwin AI -->
-          <article class="work-card" data-reveal>
-            <a class="work-card__anchor" href="projects.html" aria-label="Open the MoneyTwin AI project">
-              <div class="cover">
-                <span class="cover__badge">Conceptual cover</span>
-                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                  <defs>
-                    <pattern id="mtGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M40 0H0V40" fill="none" stroke="#171419" stroke-opacity=".14"/>
-                    </pattern>
-                  </defs>
-                  <rect width="400" height="500" fill="#E9AFC3"/>
-                  <rect width="400" height="500" fill="url(#mtGrid)"/>
-                  <circle cx="288" cy="136" r="94" fill="#171419"/>
-                  <circle cx="288" cy="136" r="74" fill="none" stroke="#FDF9FA" stroke-opacity=".35" stroke-width="1.2"/>
-                  <circle cx="288" cy="136" r="52" fill="none" stroke="#E9AFC3" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="2 6"/>
-                  <path d="M288 100a36 36 0 0 1 36 36" fill="none" stroke="#C96F91" stroke-width="2.5"/>
-                  <rect x="44" y="44" width="12" height="12" fill="#FDF9FA"/>
-                  <path d="M44 440H356" stroke="#171419" stroke-opacity=".35"/>
-                  <path d="M44 424L108 384L166 402L228 332L292 354L356 264" fill="none" stroke="#171419" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-                  <circle cx="44" cy="424" r="5" fill="#FDF9FA" stroke="#171419" stroke-width="2.5"/>
-                  <circle cx="108" cy="384" r="5" fill="#FDF9FA" stroke="#171419" stroke-width="2.5"/>
-                  <circle cx="166" cy="402" r="5" fill="#FDF9FA" stroke="#171419" stroke-width="2.5"/>
-                  <circle cx="228" cy="332" r="5" fill="#FDF9FA" stroke="#171419" stroke-width="2.5"/>
-                  <circle cx="292" cy="354" r="5" fill="#FDF9FA" stroke="#171419" stroke-width="2.5"/>
-                  <circle cx="356" cy="264" r="7" fill="#171419"/>
-                  <path d="M60 300h88M60 274h56" stroke="#171419" stroke-opacity=".5"/>
-                </svg>
-                <span class="cover__status"><span>Completed prototype</span></span>
-              </div>
-              <p class="work-card__meta">02 / AI finance system</p>
-              <h3 class="work-card__title">MoneyTwin AI <span class="arrow" aria-hidden="true">↗</span></h3>
-              <p class="work-card__desc">An AI-powered personal finance system that helps Malaysian students and young working adults track expenses, manage budgets, monitor savings goals and understand their finances through an AI assistant.</p>
-              <p class="work-card__tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Flowise</span></p>
-              <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
-            </a>
-          </article>
-
-          <!-- RumahRasa -->
-          <article class="work-card" data-reveal>
-            <a class="work-card__anchor" href="projects.html" aria-label="Open the RumahRasa project">
-              <div class="cover">
-                <span class="cover__badge">Conceptual cover</span>
-                <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                  <defs>
-                    <pattern id="rrGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M40 0H0V40" fill="none" stroke="#C96F91" stroke-opacity=".2"/>
-                    </pattern>
-                  </defs>
-                  <rect width="400" height="500" fill="#F7E4EC"/>
-                  <rect width="400" height="500" fill="url(#rrGrid)"/>
-                  <rect x="44" y="44" width="12" height="12" fill="#C96F91"/>
-                  <path d="M168 176c-12-18 12-26 0-44M200 164c-12-18 12-26 0-44M232 176c-12-18 12-26 0-44" fill="none" stroke="#171419" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="200" cy="300" r="128" fill="#FDF9FA" stroke="#171419" stroke-width="1.5"/>
-                  <circle cx="200" cy="300" r="104" fill="#E9AFC3"/>
-                  <circle cx="200" cy="300" r="72" fill="#C96F91"/>
-                  <circle cx="200" cy="300" r="36" fill="#FDF9FA"/>
-                  <circle cx="200" cy="300" r="36" fill="none" stroke="#171419" stroke-opacity=".4" stroke-dasharray="2 5"/>
-                  <path d="M44 452H356" stroke="#171419" stroke-opacity=".3"/>
-                  <path d="M44 452h52M356 452h-52" stroke="#171419" stroke-width="1.5"/>
-                  <circle cx="330" cy="92" r="6" fill="#C96F91"/>
-                  <circle cx="76" cy="130" r="3" fill="#171419"/>
-                </svg>
-                <span class="cover__status"><span>Deployed online</span></span>
-              </div>
-              <p class="work-card__meta">03 / Web application</p>
-              <h3 class="work-card__title">RumahRasa <span class="arrow" aria-hidden="true">↗</span></h3>
-              <p class="work-card__desc">A deployed CodeIgniter 4 marketplace connecting customers with home-based food sellers, with customer, seller and admin functions and PDF receipts.</p>
-              <p class="work-card__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span></p>
-              <span class="work-card__cta">View project <span aria-hidden="true">→</span></span>
-            </a>
-          </article>
-        </div>
-
-        <p class="work__note" data-reveal>Cover artwork is illustrative — real project screenshots will be added when supplied.</p>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         5 · Career direction strip
-         =================================================================== -->
-    <section class="band career" id="direction" aria-labelledby="careerTitle">
-      <div class="grid-layer grid-layer--blush" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="career__grid">
-          <div data-reveal>
-            <p class="eyebrow">Career direction — Section 05</p>
-            <h2 class="career__title" id="careerTitle">Application Security <em>Analyst</em></h2>
-            <p class="career__text">
-              I am interested in finding weaknesses in applications and helping make software
-              more secure. My foundation is in software development; the next step is practical
-              security — testing web applications and APIs, secure coding and the tools that
-              go with them.
-            </p>
-            <div class="career__actions">
-              <a class="btn btn--ink" href="career-exploration.html">Explore the career pathway <span class="btn__arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-
-          <aside class="career__plate" aria-label="Selected career pathway" data-reveal>
-            <div class="career__plate-card">
-              <span class="career__plate-kicker">Selected pathway — 05</span>
-              <span class="career__monogram" aria-hidden="true">A</span>
-              <span class="career__plate-foot">
-                <span class="career__plate-name">Application Security Analyst</span>
-                <span class="career__plate-arrow" aria-hidden="true">↗</span>
-              </span>
-            </div>
-          </aside>
         </div>
       </div>
     </section>

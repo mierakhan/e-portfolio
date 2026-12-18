@@ -156,8 +156,8 @@
   });
 
   /* ---------------------------------------------------------------------
-     Project case study + preview lightbox dialogs
-     (animated open/close, Escape, backdrop click, focus return)
+     Animated dialogs: project case studies, preview lightbox, milestone plans
+     (open/close animation, Escape, backdrop click, focus return, scroll lock)
      --------------------------------------------------------------------- */
   const closeAnimatedDialog = (dialog) => {
     if (!dialog || !dialog.open || dialog.classList.contains("is-closing")) return;
@@ -174,8 +174,9 @@
   const openAnimatedDialog = (dialog, opener) => {
     if (!dialog) return;
     dialog.classList.remove("is-closing");
-    const scroller = dialog.querySelector("[data-case-scroll]");
-    if (scroller) scroller.scrollTop = 0;
+    dialog.querySelectorAll("[data-case-scroll], [data-plan-scroll]").forEach((scroller) => {
+      scroller.scrollTop = 0;
+    });
     openModal(dialog, opener);
   };
 
@@ -191,8 +192,14 @@
     });
   });
 
-  document.querySelectorAll(".case-dialog, .lightbox-dialog").forEach((dialog) => {
-    dialog.querySelectorAll("[data-case-close], [data-lightbox-close]").forEach((btn) => {
+  document.querySelectorAll("[data-plan-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openAnimatedDialog(document.getElementById(btn.getAttribute("data-plan-open")), btn);
+    });
+  });
+
+  document.querySelectorAll(".case-dialog, .lightbox-dialog, .plan-dialog").forEach((dialog) => {
+    dialog.querySelectorAll("[data-case-close], [data-lightbox-close], [data-plan-close]").forEach((btn) => {
       btn.addEventListener("click", () => closeAnimatedDialog(dialog));
     });
     dialog.addEventListener("click", (event) => {

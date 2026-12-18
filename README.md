@@ -36,13 +36,15 @@ Reference layout reproduced:
   status, practical context and what was done. Then **The Skill Vault** with four large
   category cards (Practical experience · Academic knowledge · Basic exposure · Skills to
   develop) that open item dialogs, followed by transferable skills and competency gap cards.
-- **Room 04 Projects** — pinned horizontal exhibition: on desktop/tablet with a fine pointer,
-  vertical scroll moves the six-project track horizontally, with a subtle progress bar/count and
-  a natural hand-off into normal vertical scrolling after the sixth project. On mobile, touch
-  devices and `prefers-reduced-motion`, it switches to a native horizontal swipe rail. Cards show
-  project number, category, name, concise description, selected tags and a “Read Case Study”
-  button; each opens an animated, accessible case-study dialog (overview, problem/motivation,
-  objectives, contribution, features, technologies, challenges, what I learned) with Esc,
+- **Room 04 Projects** — pinned horizontal exhibition showing exactly three large cards per
+  desktop viewport; vertical scroll moves the six-project track horizontally, with a subtle
+  progress bar/count and a natural hand-off into normal vertical scrolling after the sixth
+  project. On mobile, touch devices and `prefers-reduced-motion`, it switches to a native
+  horizontal swipe rail. Cards show project number, category, title, concise description, selected
+  tags and a bottom-left “Read Case Study” button. Clicking the preview opens a separate interface
+  lightbox (never the case study); clicking Read Case Study opens an animated, accessible case-study
+  dialog (Project overview, Problem statement, Objectives, My contribution / team contribution,
+  Main features, Technologies used, Challenges and solutions, What I learned) with Esc,
   close-button and backdrop dismissal. All six interface screenshots are currently honest
   “Screenshot required” placeholders because `assets/img/projects/` is empty; challenges and
   reflections are marked not documented rather than invented. The supplied Projects background
@@ -51,13 +53,20 @@ Reference layout reproduced:
 - **Room 05 Career Exploration** — centred room header and the four original door illustrations
   (see mapping below) opening a full-screen career detail page with Back to Doors and tab
   navigation, mirroring the reference career pages.
+- **Room 06 Career Development Plan** — four compact milestone cards on a fine horizontal
+  timeline on desktop (four columns; two per row on tablet; stacked compact cards on mobile).
+  Each card shows only the large milestone number, period, short title, one introductory sentence
+  and an “Explore Milestone” cue. Clicking a card opens an animated, accessible detail dialog with
+  Main goal, Learning activities, Practical actions, Measurable outcomes plus the preserved
+  Timeline and Expected evidence note. Esc, close button and backdrop dismissal all work, scroll is
+  locked in the background, and full activities/outcomes are no longer shown on the main page.
 - **Room 09 Supporting Evidence** — category filter pills and cream evidence cards on charcoal:
   Academic achievements · Certificates and training · Leadership and extracurricular · Project
   screenshots · Other supporting documents.
 - Other rooms mirror the reference compositions: About (arch plate, chips, meta grid, topic tabs,
-  feature panel), Academic (timeline boxes + study cards), Plan (The Road Ahead + four-milestone
-  timeline), Future (six-row accordion), Reflection (left heading + five Q&A rows + commitment),
-  References (APA 7 list). Footer with animated GIF atmosphere and “Back to the entrance ↑”.
+  feature panel), Academic (timeline boxes + study cards), Future (six-row accordion),
+  Reflection (left heading + five Q&A rows + commitment), References (APA 7 list). Footer with
+  animated GIF atmosphere and “Back to the entrance ↑”.
 
 ### Career Exploration doors (actual supplied assets)
 
@@ -87,9 +96,10 @@ assets/css/exhibition.css     ← reference structure and base components
 assets/css/reference-v4.css   ← v4 palette + Skill Showcase + career doors/dialog + restyle layer
 assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass panels, tilt base
 assets/css/technical-skills.css ← Room 03 only: skill categories, compact tiles, detail panel
-assets/css/projects.css       ← Room 04 only: pinned horizontal gallery, placeholders, case-study dialog
+assets/css/projects.css       ← Room 04 only: 3-up pinned gallery, preview lightbox, case-study dialog
+assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detail dialog
 assets/css/print.css
-assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill categories/detail · evidence filters · reveals
+assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals
 assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
 assets/img/backgrounds/exhibition-background.gif

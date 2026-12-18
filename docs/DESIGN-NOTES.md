@@ -257,3 +257,72 @@ Verification:
 - Still missing from the owner: real screenshots for all six projects (paths in README/assets
   README), verified Challenges/Solutions and What I learned text for each case study, and an
   actual `bg-page-project` image file (JPG/PNG/WebP/AVIF).
+
+## v7.1 — Projects refinement (Room 04)
+
+- Desktop pinned gallery now shows exactly three large cards per viewport (432×541 at 1440×900):
+  card width is `(track width − 2 gaps) / 3`; the 4th card starts off-screen at progress 0 and the
+  final three cards fill the viewport at progress 1. Verified 3 full cards + 0 partial at 1440,
+  1366, 1280 and 1024 widths; tablet/mobile remain native swipe rails.
+- Card preview is a button opening a separate `.lightbox-dialog` viewer (large screenshot or
+  honest placeholder); clicking a preview never opens the case study. “Read Case Study” is a
+  separate bottom-left button opening the case dialog.
+- Added subtle pointer-driven 3D tilt (≤4.2° / 3.2°, perspective 1500px), layered shadow, preview
+  zoom and hover lift; disabled under reduced motion and on coarse pointers.
+- Typography enlarged across card title (42.5px at 1440), description (16.3px), tags (13.4px),
+  buttons (15px), placeholder copy and modal body (16px) / serif section titles (24px); no
+  uppercase tiny labels in Room 04. Still only Instrument Serif + Instrument Sans.
+- Case study sections renamed to Project overview · Problem statement · Objectives · My
+  contribution / team contribution · Main features · Technologies used · Challenges and solutions ·
+  What I learned (always eight; EZ Rental technical implementation folded into Technologies used).
+- Verified: all 6 case buttons + all 6 preview lightboxes open/close; hover/tilt; wheel/touch/
+  keyboard; 1440/1366/1280/1024/768/390 layouts; reduced motion; 0 a11y findings; no errors.
+
+## v8 — Career Development Plan redesign (Room 06 only)
+
+Scope: only Room 06 markup, `career-plan.css`, section-specific dialog handlers in
+`exhibition.js`, and generated `index.html` changed. Navigation/dock and all other rooms were
+preserved; `404.html` is unchanged and does not load `career-plan.css`.
+
+Implementation:
+- Replaced the long four-column text cards with four compact milestone cards in one horizontal
+  row on desktop, each showing only: large milestone number, period, title, one short intro
+  sentence and an “Explore Milestone” cue. A fine pink timeline rail with four nodes sits above
+  the row. No learning activities, practical actions or measurable outcomes appear on the main
+  page (`mainHasFullContent: false`).
+- Card copy uses the requested periods/titles: 01 Now: Year 3, Semester 5 / Build My Foundations;
+  02 Final Year / Develop Practical Security Skills; 03 Graduation: October 2028 / Prepare for
+  the Industry; 04 Early Career / Grow as an Application Security Analyst. Intros restate the
+  existing documented main goals without adding new facts.
+- Each card opens its own large `.plan-dialog` (via shared modal helpers) with Main goal, Learning
+  activities, Practical actions, Measurable outcomes, plus a preserved Timeline and Expected
+  evidence note parsed from the existing verified evidence string. All existing bullet items are
+  kept verbatim (including the two overlapping lab-report outcome bullets in Milestone 02).
+- Dialog: scale-and-fade 3D entrance (`planPanelIn`, perspective/translateY/scale/rotateX),
+  animated close, dimmed blurred backdrop, clear Close button, Esc and backdrop dismissal, `html.is-locked`
+  background scroll lock, focus returned to the opening card, internal scroll container with
+  `overscroll-behavior: contain`, single-column sections on mobile. Reduced motion removes
+  animations/transitions and closes immediately.
+- Responsive: desktop 4 columns; ≤1024px 2 columns (rail/connectors hidden); ≤640px one vertical
+  stack of compact cards. Dialog fits at 390px with independent scrolling.
+
+Verification:
+- Desktop 1440: 4 cards on one row, equal 299×310 px; rail visible; section height 770px; only the
+  allowed card fields rendered; fonts only Instrument Serif + Instrument Sans. Hover: translateY(-5px),
+  rose border, layered shadow, arrow moves 3px.
+- All 4 cards open their matching dialog (`plan-01`…`plan-04`); headings exactly Main goal / Learning
+  activities / Practical actions / Measurable outcomes; bullet counts match the source data
+  (01: 3/3/3, 02: 4/2/4, 03: 3/2/3, 04: 3/2/2); all 34 list items + goal + evidence strings verified
+  present in their dialogs. Dialog rendered 940×810 at desktop with `scrollHeight 992 > clientHeight
+  810`, independent scroll; close button, footer close button, Esc (focus returns to card), backdrop
+  click and keyboard Enter all tested on all four milestones; all close + unlock correctly.
+- Tablet 768: 2×2 grid (cards 329×277), rail hidden, no horizontal overflow; modal 722px wide, fits
+  768 with 2-column sections.
+- Mobile 390: single column stacked cards (344px wide, 234–262px tall), rail hidden, no overflow;
+  modal 367px wide inside 390 viewport, 1-column sections, internal scroll (`1484 > 776`), close
+  button 78×40 at top-right, body text 15.2px / section titles 21.8px / dialog title 35px.
+- Reduced motion: modal animation `none`, card transition 0s, close immediate.
+- A11y audit 0 findings (contrast, heading order, names, target sizes, duplicate IDs);
+  missing local links/assets none; console/network errors none; regression pass for Skill Vault,
+  4 career doors + tabs, evidence filters, project case dialog, index dialog, mobile Index and
+  dock anchors.

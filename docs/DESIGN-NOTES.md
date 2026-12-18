@@ -1,45 +1,55 @@
-# Reference Analysis & Redesign Notes (v2 — Apple-inspired)
+# Reference Analysis & Layout Alignment Notes (v3)
 
-## Sources inspected before the redesign
+## References inspected (read-only)
 
-### 1. `exhibition-background.gif.gif` (project root)
-- Format: animated GIF, 552 × 309 px, 9 frames at 180 ms per frame (~1.6 s loop), 401 KB.
-- Visual: deep black / dark plum field with silky dusty-pink light waves and fine particles.
-- Decision: used **directly as the animated hero background** via an `<img>` with
-  `object-fit: cover`. No conversion to a static image; the GIF animation is preserved.
-- Because the source is small, the image is scaled with a slow CSS `hero-drift` transform
-  and veiled with a dark gradient for text contrast. The original file was left untouched;
-  a copy lives at `assets/img/backgrounds/exhibition-background.gif`.
+### Portfolio-Example.html — PRIMARY LAYOUT REFERENCE
+Single-file previous portfolio (1.9 MB), rendered and measured in headless Edge at 1440×900:
 
-### 2. `Portfolio-Example.html` (project root — read-only reference)
-Your earlier portfolio is a single 1.9 MB HTML file. Observations used as reference only:
-- Full-viewport entrance with oversized name typography and a simple top bar.
-- A persistent dock listing the ten sections; every section reachable directly.
-- Section blocks built around an eyebrow, an editorial heading and an image-led lead.
-- Generous vertical spacing between sections, consistent left alignment, serif + sans mix.
-What changed for the new design: minimal translucent top navigation, calm centred cinematic
-hero, Apple-style dark surfaces instead of cards everywhere, sans-serif headings with
-serif-italic accents, and a numbered directory instead of a fixed dock.
-`Portfolio-Example.html` was not modified and is excluded from deployment via `.gitignore`.
+- Top bar: 56 px, contextual label left ("Entrance" / section name), clock + `>_` + progress % right.
+- Hero: 100 vh split — eyebrow, huge serif name (260 px, Instrument Serif), italic subtitle,
+  paragraph, uppercase pill CTA on the left; large arched portrait frame with caption on the right;
+  horizontal section ticker along the bottom.
+- Floating dock: 529 × 58 px rounded bar at bottom centre with 11 icon links (top + 10 sections),
+  one active icon highlighted; on mobile it becomes a small floating "Rooms" pill.
+- Ten full-width sections in order (About me, Academic Background, Technical Skills, Projects,
+  Career Exploration, Career Development Plan, Future Prospects, Reflection, Supporting Evidence,
+  References), alternating light/dark backgrounds (heights 863–4,208 px, total ≈19,575 px).
+- Each section: small “ROOM 0X” kicker, serif title 104 px, one-line subtitle, hairline rule.
+- Section patterns: About two-column arch + "Hello, I am Miera" + meta grid + topic tabs + feature
+  panel; Academic vertical timeline boxes; Skills card vault + transferable pills + gap cards;
+  Projects sticky intro + horizontal gallery; Career four arch cards + tabbed detail; Plan
+  horizontal "The Road Ahead" milestone timeline; Future accordion; Reflection left heading +
+  essay column; Evidence filter chips + card grid; References APA list.
+- Footer: simple full-height "Back to the entrance ↑".
+- Original colours (cream/green/burgundy) are NOT reused.
 
-## New design system (v2)
+### exhibition-background.gif.gif — atmosphere reference
+552 × 309 px, 9 frames × 180 ms, dark plum/black with silky pink light waves and particles.
+Used directly as the animated hero background and at low opacity in the footer. Original untouched.
 
-- **Palette:** Obsidian `#100B12`, Deep Plum `#251522`, Dark Aubergine `#382033`,
-  Dusty Pink `#D88EAE`, Soft Rose `#BC7899`, Soft Ivory `#F5EAF0`, Muted Grey `#A99DA8`.
-  Dark tones dominate; pink appears only as accent text, hairlines, glow and small marks.
-- **Contrast checks (measured):** Ivory on Obsidian 16.6:1; Muted on Obsidian 7.49:1;
-  Pink on Obsidian 7.79:1; Muted on Plum 6.68:1; Muted on Aubergine 5.68:1;
-  Pink on Aubergine 5.90:1; Rose on Obsidian 5.83:1. Automated page audit: 0 contrast
-  failures across all 12 pages.
-- **Typography:** Instrument Sans (600) for large headings with tight tracking; Instrument
-  Serif italic for editorial accents; Instrument Sans body, comfortable 1.65–1.75 line height.
-- **Components:** rounded "quiet surface" tiles (24 px radius), pathway panels, selected
-  career panel, vertical milestone timeline with numbered dots and spec rows, reflection
-  Q&A rows, evidence archive cards with gradient plates, project showcase with conceptual
-  plates, APA reference list, pager, dark glass footer.
-- **Backgrounds:** obsidian/plum layered gradients, soft radial glows, fine curved rings on
-  page heroes, subtle fixed film grain; the old pink grid textures were removed.
-- **Motion:** GIF hero drift, initial hero rise, IntersectionObserver reveals, hover lifts
-  and arrow shifts, smooth scrolling; all disabled under `prefers-reduced-motion`.
-- **Assets:** hero GIF at `assets/img/backgrounds/exhibition-background.gif`; favicon
-  refreshed to the new palette. No personal photos or screenshots were invented.
+## What changed from the previous (v2) iteration
+
+| Area | v2 (Apple landing style) | v3 correction (reference layout) |
+|---|---|---|
+| Architecture | 10 separate room pages + landing homepage | Single continuous page with 10 anchored sections (old pages redirect to `#room-N`) |
+| Header | Brand + nav links + Index pill | 56 px bar: section label left; clock / `>_` / progress right |
+| Hero | Centred wordmark | Split: serif name + subtitle + CTA left; arched portrait frame right; ticker |
+| Navigation | Header Index dialog only | Floating bottom icon dock with active states (Index overlay retained) |
+| Section headers | Sans headings | Oversized serif titles (up to ~104 px) + ROOM 0X kicker + subtitle + rule |
+| Backgrounds | Minimal all-black bands | Alternating deep-plum / obsidian sections with dashed star-chart curves + GIF |
+| Skills | Tile grid | Vault cards, transferable pills, four gap cards |
+| Projects | 3 static cards | Sticky intro + horizontal snap gallery of 6 + detail dialogs |
+| Career | Long static page | Arch pathway selector + tabbed panels + comparison table |
+| Plan | Vertical timeline | "The Road Ahead" + horizontal four-milestone timeline |
+| Future | Tiles | Accordion |
+| Evidence | Static grouped cards | Filter chips + grouped archive grid |
+| Type | Sans display | Instrument Serif display + Instrument Sans body (closer to reference) |
+
+## Verification summary
+
+- 1440 / 1024 / 768 / 390 widths: no horizontal overflow, one h1, no broken images (index + 404).
+- Accessibility audit: 0 findings (contrast, heading order, names, target sizes, duplicate IDs).
+- Interactions: bar label/progress, dock active state, About tabs, Career tabs, evidence filters,
+  accordions, project dialogs (centred, focus-trapped, Escape/close), index dialog, mobile Index,
+  smooth anchor scroll, redirects (`projects.html` → `index.html#room-4`).
+- GIF animation verified (pixel change between frames with CSS animations frozen).

@@ -66,9 +66,10 @@
   --sp-9: 6rem;
   --sp-10: 8rem;
 
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --container: 1200px;
+  --gutter: clamp(1.25rem, 5.95vw, 5.375rem);
+  --container: 1268px;
   --section-pad: clamp(5.5rem, 11vw, 9rem);
+  --bar-h: 56px;
   --header-h: 64px;
 
   /* --- Shape & motion ----------------------------------------------------- */

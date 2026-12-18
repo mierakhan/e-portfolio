@@ -1,129 +1,20 @@
-/* ==========================================================================
-   THE EXHIBITION — Print stylesheet v2
-   ========================================================================== */
-
+/* THE EXHIBITION — print */
 @media print {
-  :root {
-    --header-h: 0px;
-  }
-
-  html,
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  body::after,
-  .site-header,
-  .site-footer::before,
-  .read-progress,
-  .rooms,
-  .skip-link,
-  .btn,
-  .pager-band,
-  .hero__bg,
-  .hero__scroll,
-  .grid-layer {
-    display: none !important;
-  }
-
-  .js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .hero,
-  .page-hero,
-  .band,
-  .floor,
-  .work,
-  .career,
-  .statement {
-    background: #fff !important;
-    color: #000 !important;
-    padding: 1.5rem 0 !important;
-    min-height: 0 !important;
-    border: 0 !important;
-  }
-
-  .hero {
-    padding-top: 1rem !important;
-    text-align: left;
-    display: block;
-  }
-
-  .hero::after,
-  .page-hero::before,
-  .page-hero::after,
-  .room-stub::before {
-    display: none !important;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  .hero__title,
-  .section-title,
-  .statement__copy h2,
-  .floor__intro h2,
-  .career__title,
-  .quote-big,
-  .qa__question {
-    color: #000 !important;
-    text-shadow: none !important;
-  }
-
-  .hero__eyebrow,
-  .hero__byline,
-  .hero__lede,
-  .eyebrow,
-  .section-lede,
-  .prose,
-  .prose *,
-  .tile p,
-  .tile ul li,
-  .tile li,
-  .pathway *,
-  .milestone *,
-  .qa__answer,
-  .ev-card *,
-  .project__block *,
-  .fact__meta,
-  .fact__label,
-  .fact__value,
-  .refs li,
-  .floor__desc,
-  .floor__tag {
-    color: #000 !important;
-  }
-
-  .section-title em,
-  .hero__title,
-  .page-hero__title em,
-  .floor__intro h2 em,
-  .quote-big em {
-    color: #000 !important;
-    font-style: italic;
-  }
-
-  a {
-    color: #000 !important;
-    text-decoration: underline;
-  }
-
-  .cover,
-  .tile,
-  .pathway,
-  .selected,
-  .milestone,
-  .ev-card,
-  .plate,
-  .portrait__card,
-  .career__plate-card {
-    background: #fff !important;
-    border: 1px solid #999 !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-  }
+  :root { --bar-h: 0px; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body::after, .bar, .dock, .mobile-index, .dir, .proj-dialog, .hero__bg, .hero__ticker, .site-end__bg, .sec__decor, .skip-link { display: none !important; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .hero, .sec, .site-end { background: #fff !important; color: #000 !important; min-height: 0 !important; padding: 1.25rem 0 !important; }
+  .hero__inner { display: block; }
+  .hero__portrait { display: none; }
+  .hero__name, .hero__subtitle, .hero__eyebrow, .hero__lede, .sec-title, .sec-kicker, .sec-sub,
+  .about-name, .plan-intro h3, .sub-serif, .arch__mono { color: #000 !important; text-shadow: none !important; }
+  h1, h2, h3, h4, p, li, dd, dt, .gal-card, .ev-card, .milestone, .accordion details { color: #000 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  .ev-card, .milestone, .gal-card, .sel-card, .study-card, .timeline__item, .vault, .transfer, .gap-card, .feature, details.acc { border: 1px solid #999 !important; background: #fff !important; box-shadow: none !important; break-inside: avoid; }
+  details { break-inside: avoid; }
+  .gallery { display: block; overflow: visible; }
+  .gal-card { margin-bottom: 1rem; }
+  .career-panel[hidden] { display: block !important; }
+  .ev-group[hidden] { display: block !important; }
 }

@@ -22,8 +22,13 @@ Measured structure:
   grid on mobile); then “The Skill Vault” with four large category cards (Practical experience
   7 items, Academic knowledge 6, Basic exposure 4, Skills to develop 4), then transferable skills
   and competency gaps.
-- Room 04: sticky intro + horizontal project showcase; six projects with conceptual covers and
-  detail previews.
+- Room 04: pinned horizontal project exhibition on desktop/fine-pointer (vertical scroll drives
+  the six-card track; continues to the next room at the end), native horizontal swipe on
+  mobile/tablet/touch/reduced-motion, subtle progress indicator; six projects with actual
+  screenshot slots (currently honest “Screenshot required” placeholders because
+  `assets/img/projects/` is empty) and animated case-study dialogs with verified content and
+  explicit “Not documented yet” notes for challenges/reflections; charcoal/dusty-rose fallback
+  background until an image file named `bg-page-project.*` is supplied.
 - Room 05: four illustrated image doors (Career Overview, Application Security Analyst, VAPT
   Analyst / Penetration Tester, Network Security Analyst) that open a full-screen career detail
   dialog with Back to Doors and tab navigation (Overview / Career comparison; The role / Skills and
@@ -168,3 +173,87 @@ Verification:
   project dialog, index dialog, dock and anchors still work; console/network errors none;
   a11y audit 0 findings; missing local links/assets none; 404.html unchanged (does not
   load `technical-skills.css`).
+
+## v7 — Projects redesign (Room 04 only)
+
+Scope: only Room 04's markup, the Projects gallery/case-study scripts and `projects.css` were
+changed. Projects are still sourced from `content_data.json`; no duplicate project data file was
+created. Navigation and the floating dock are reused unchanged.
+
+Implementation:
+- Pinned horizontal exhibition on desktop/fine-pointer (`min-width > 900px`, fine pointer, motion
+  allowed): `[data-pj-scroll]` gets height = stage height + horizontal overflow distance; the
+  sticky stage maps vertical scroll progress to `translate3d(-progress * distance, 0, 0)` on the
+  six-card track. At progress 1 the sticky wrapper ends so normal vertical scrolling continues
+  into Room 05; scrolling up reverses it. A subtle progress bar + `01 / 06` counter + hint updates
+  from the same progress; at the final card the hint reads “Continue to the next room ↓”.
+- Mobile, touch-primary devices (coarse pointer), and `prefers-reduced-motion` use the base mode:
+  a native horizontal swipe rail (`overflow-x: auto`, `scroll-snap-type: x mandatory`, hidden
+  scrollbar, horizontal overscroll contained) with progress driven by `scrollLeft`. No pinning
+  and no vertical-scroll interception; vertical page scrolling works normally.
+- Wheel/trackpad: vertical wheel/trackpad scroll drives the pinned track natively; horizontal
+  wheel delta inside the pinned section is mapped to progress only while inside the section and
+  is never intercepted at either boundary. Keyboard focus on an off-screen card moves the pinned
+  progress to that card and keeps the page's horizontal scroll at 0.
+- Cards: six consistent cards (equal width/height per view, 16px radius, 16:10 preview) each with
+  project number, category, serif title, concise verified subtitle, up to 4 tags + `+N`, and a
+  “Read Case Study” button. Hover gives a −5px lift, soft shadow and blush border.
+- Screenshot slots: real `<img>` is used automatically when a file exists in `assets/img/projects/`
+  matching the expected base name (`.webp/.png/.jpg/.jpeg/.avif`). Since the folder contains only
+  `.gitkeep`, all six currently render a clearly labelled `Placeholder` / “Screenshot required”
+  frame including the expected path — no conceptual cover art and no fabricated screenshot.
+- Case studies: six `<dialog class="case-dialog">` modals generated from verified blocks in
+  `content_data.json`, with a large screenshot/placeholder hero and the required sections:
+  Project overview · Problem / motivation (derived from the documented objective) · Objectives ·
+  My contribution · Features and functionality · Technologies used · Challenges and solutions ·
+  What I learned. EZ Rental adds the verified “Technical implementation” block; LearnTrace shows
+  its design-stage status callout and “Planned features — not yet completed” flag. EZ Rental's
+  “No separate individual contribution statement was supplied” limitation and MoneyTwin's
+  two-member joint contribution are preserved. Challenges and What I learned say “Not documented
+  yet” for all six because the existing verified notes contain no such details; nothing was
+  invented.
+- Modal behaviour: native top-layer dialog with dimmed blurred backdrop; open slide/fade
+  (`casePanelIn`), animated close (`casePanelOut`), `is-locked` background scroll lock, focus
+  returned to the opening button, body container scroll reset, Escape/close-button/backdrop
+  dismissal, internal scrolling contained, single-column sections under 760px.
+- Background: the folder contains no image file named `bg-page-project`; the only matching items
+  are `bg-page-project.html` (a saved Pinterest page titled “(193) Pinterest”, query “Cute laptop
+  wallpaper”) and `bg-page-project_files/`. These are not images and were not used. The builder
+  looks for `bg-page-project.{jpg,jpeg,png,webp,avif}` in the project root (or
+  `assets/img/backgrounds/`), copies a root original to `assets/img/backgrounds/`, and applies it
+  as `cover`/centre with a readability veil; with no image present the section uses a
+  charcoal/dusty-rose fallback and emits no broken URL.
+- Typography: confirmed only two families are in use — Instrument Serif (headings/project titles)
+  and Instrument Sans (everything else). `tokens.css` fallback stacks were trimmed to those two
+  families plus generic `serif`/`sans-serif`; Projects uses restrained tracking (≤0.1em) and no
+  new font family. Letter spacing and styling of other sections were not redesigned.
+
+Verification:
+- 1440×900: pinned; wrapper 2044px (stage 900 + distance 1144); six cards 384×502; at 25/50/75/100%
+  track X = −286/−572/−858/−1144px, progress 25/50/75/100, current 02/03/05/06; last card right
+  edge aligns with container right at 100%. Beyond the wrapper vertical scroll moves the stage up
+  and Room 05 enters (stage top −260 at +260px); vertical wheel at the end advances normally.
+- Trackpad/wheel: vertical wheel moves scroll and track; horizontal wheel (Δx 140) advances
+  progress; at the end horizontal wheel is not prevented.
+- Layout checks: 1440×900, 1280×720, 1024×768 pinned with cards fitting the viewport and clearing
+  the dock; 768×1024 and 390×844 native swipe with no horizontal page overflow. Compact laptop
+  height mode (`max-height: 860px`) keeps cards above the dock. Focus on the sixth card moved
+  progress to 100 / card 06 with no stray horizontal scroll.
+- Native rail: tablet 768 scrollLeft 0 → 709/1435 (49%, card 03) → 1435/1435 (100%, card 06);
+  mobile 390 real touch swipe moved scrollLeft 0 → 334 (20%, card 02), page vertical scroll still
+  worked afterwards. Reduced-motion (1440): pinned false, native rail, modal animation none and
+  close immediate.
+- All 6 “Read Case Study” buttons open their matching dialog titles; all six have the 8 required
+  sections (EZ Rental 9 with Technical implementation), hero placeholder + expected path, full tag
+  list; tested close by button, Escape (focus returns to opener) and backdrop; body lock/unlock
+  correct; mobile modal 367px wide inside 390 viewport, 1-column sections, no page overflow.
+- Fonts computed in use: `"Instrument Sans", sans-serif` and `"Instrument Serif", serif` only.
+- A11y audit: 0 findings (contrast, heading order, names, target sizes, duplicate IDs) on index
+  and 404. Link/asset scan: no missing site links/assets (the saved Pinterest `bg-page-project.html`
+  is not part of the site). Console/network errors: none. `404.html` unchanged (does not load
+  `projects.css` or contain case dialogs).
+- Regression: Skill Vault dialogs (4), all four career doors + tabs, evidence filters, new case
+  dialog, index dialog, mobile menu, dock/anchors still pass.
+- Still missing from the owner: real screenshots for all six projects (paths in README/assets
+  README), verified Challenges/Solutions and What I learned text for each case study, and an
+  actual `bg-page-project` image file (JPG/PNG/WebP/AVIF).

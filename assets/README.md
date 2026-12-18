@@ -6,7 +6,12 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `js/` — vanilla JavaScript (no frameworks): navigation, overlays, motion, project dialogs
 - `fonts/` — self-hosted woff2 files (Instrument Serif, Instrument Sans) with licences
 - `img/backgrounds/` — background assets; includes `about-me-bg.jpg` (supplied About Me background, unmodified copy of project-root original) and the animated exhibition GIF
-- `img/projects/` — real project screenshots, e.g. `learntrace-dashboard.webp`
+- `img/projects/` — real project screenshots, e.g. `learntrace-dashboard.webp`. The folder is
+  currently empty (`.gitkeep` only), so Room 04 shows explicit “Screenshot required”
+  placeholders for: `unipass-dashboard.webp`, `unitrade-marketplace.webp`,
+  `learntrace-dashboard.webp`, `ez-rental-booking.webp`, `rumahrasa-home.webp` and
+  `moneytwin-dashboard.webp`. Adding a real image at one of those paths (`.webp/.png/.jpg/.jpeg/.avif`)
+  and rebuilding replaces the placeholder for that project.
 - `img/evidence/` — certificates, award documents, event photos, resume (PDF or JPG/WebP)
 - `img/profile/` — portrait photograph; `miera-picture.jpeg` is the supplied actual portrait (unmodified copy) used by the About Me flip card
 - `img/icons/` — custom monoline SVG icons

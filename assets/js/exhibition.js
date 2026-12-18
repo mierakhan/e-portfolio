@@ -156,6 +156,51 @@
   });
 
   /* ---------------------------------------------------------------------
+     Project case study dialogs (animated open/close, Escape, backdrop)
+     --------------------------------------------------------------------- */
+  const closeCaseDialog = (dialog) => {
+    if (!dialog || !dialog.open || dialog.classList.contains("is-closing")) return;
+    if (reduceMotion.matches) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add("is-closing");
+    window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+    }, 230);
+  };
+
+  document.querySelectorAll("[data-case-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dialog = document.getElementById(btn.getAttribute("data-case-open"));
+      if (!dialog) return;
+      dialog.classList.remove("is-closing");
+      const scroller = dialog.querySelector("[data-case-scroll]");
+      if (scroller) scroller.scrollTop = 0;
+      openModal(dialog, btn);
+    });
+  });
+
+  document.querySelectorAll(".case-dialog").forEach((dialog) => {
+    dialog.querySelectorAll("[data-case-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeCaseDialog(dialog));
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeCaseDialog(dialog);
+    });
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeCaseDialog(dialog);
+    });
+    dialog.addEventListener("close", () => {
+      dialog.classList.remove("is-closing");
+      root.classList.remove("is-locked");
+      const opener = modalOpeners.get(dialog);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+  });
+
+  /* ---------------------------------------------------------------------
      Generic tabs (About topics)
      --------------------------------------------------------------------- */
   document.querySelectorAll("[data-tabs]").forEach((rootEl) => {
@@ -370,6 +415,177 @@
   }
 
   /* ---------------------------------------------------------------------
+     Room 04 — Projects: vertical scroll → horizontal exhibition
+     - Desktop/fine-pointer: pinned stage, vertical scroll drives the track.
+     - Mobile/tablet/touch & reduced motion: natural horizontal swipe.
+     --------------------------------------------------------------------- */
+  const pjSection = document.getElementById("room-4");
+  if (pjSection) {
+    const pjScroll = pjSection.querySelector("[data-pj-scroll]");
+    const pjStage = pjSection.querySelector("[data-pj-stage]");
+    const pjViewport = pjSection.querySelector("[data-pj-viewport]");
+    const pjTrack = pjSection.querySelector("[data-pj-track]");
+    const pjCards = Array.from(pjSection.querySelectorAll("[data-pj-card]"));
+    const pjProgress = pjSection.querySelector("[data-pj-progress]");
+    const pjBar = pjSection.querySelector("[data-pj-bar]");
+    const pjNow = pjSection.querySelector("[data-pj-now]");
+    const pjTotal = pjSection.querySelector("[data-pj-total]");
+    const pjHint = pjSection.querySelector("[data-pj-hint]");
+    const mqNarrow = window.matchMedia("(max-width: 900px)");
+    const mqTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
+    let pjPinned = false;
+    let pjMetrics = { top: 0, distance: 0, stageH: 0 };
+    let pjFrame = 0;
+    let pjMeasureFrame = 0;
+    let lastCount = -1;
+
+    if (pjTotal) pjTotal.textContent = String(pjCards.length).padStart(2, "0");
+
+    const setPjProgress = (p) => {
+      const clamped = Math.max(0, Math.min(1, Number.isFinite(p) ? p : 0));
+      if (pjBar) pjBar.style.transform = "scaleX(" + clamped.toFixed(4) + ")";
+      if (pjProgress) pjProgress.setAttribute("aria-valuenow", String(Math.round(clamped * 100)));
+      const count = pjCards.length
+        ? Math.min(pjCards.length, Math.max(1, Math.round(clamped * (pjCards.length - 1)) + 1))
+        : 1;
+      if (pjNow && count !== lastCount) {
+        lastCount = count;
+        pjNow.textContent = String(count).padStart(2, "0");
+      }
+      if (pjHint) {
+        if (clamped >= 0.985) pjHint.textContent = "Continue to the next room ↓";
+        else if (clamped <= 0.015) pjHint.textContent = pjPinned ? "Scroll to explore" : "Swipe to explore";
+        else pjHint.textContent = pjPinned ? "Keep scrolling" : "Keep swiping";
+      }
+    };
+
+    const applyPjPinned = () => {
+      if (!pjPinned) return;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const raw = pjMetrics.distance > 0 ? (y - pjMetrics.top) / pjMetrics.distance : 1;
+      const p = Math.max(0, Math.min(1, raw));
+      if (pjTrack) pjTrack.style.transform = "translate3d(" + (-p * pjMetrics.distance).toFixed(2) + "px,0,0)";
+      setPjProgress(p);
+    };
+
+    const updateNativeProgress = () => {
+      if (pjPinned || !pjViewport) return;
+      const max = pjViewport.scrollWidth - pjViewport.clientWidth;
+      setPjProgress(max > 0 ? pjViewport.scrollLeft / max : 0);
+    };
+
+    const canPin = () => window.innerWidth > 900 && !mqTouch.matches && !reduceMotion.matches;
+
+    const measureProjects = () => {
+      if (!pjScroll || !pjStage || !pjViewport || !pjTrack) return;
+      if (!canPin()) {
+        pjSection.classList.remove("pj--pinned");
+        pjPinned = false;
+        pjScroll.style.height = "";
+        pjTrack.style.transform = "";
+        pjStage.style.removeProperty("--pj-vh");
+        updateNativeProgress();
+        return;
+      }
+      pjSection.classList.add("pj--pinned");
+      pjStage.style.setProperty("--pj-vh", window.innerHeight + "px");
+      const vw = pjViewport.clientWidth;
+      const tw = pjTrack.scrollWidth;
+      const distance = Math.max(0, Math.round(tw - vw));
+      if (distance < 40) {
+        pjSection.classList.remove("pj--pinned");
+        pjPinned = false;
+        pjScroll.style.height = "";
+        pjTrack.style.transform = "";
+        pjStage.style.removeProperty("--pj-vh");
+        updateNativeProgress();
+        return;
+      }
+      const stageH = pjStage.offsetHeight || window.innerHeight;
+      pjScroll.style.height = (stageH + distance) + "px";
+      pjMetrics = {
+        top: pjScroll.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0),
+        distance,
+        stageH,
+      };
+      pjPinned = true;
+      pjViewport.scrollLeft = 0;
+      applyPjPinned();
+    };
+
+    const scheduleMeasure = () => {
+      if (pjMeasureFrame) return;
+      pjMeasureFrame = window.requestAnimationFrame(() => {
+        pjMeasureFrame = 0;
+        measureProjects();
+      });
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!pjPinned) return;
+      if (pjFrame) return;
+      pjFrame = window.requestAnimationFrame(() => {
+        pjFrame = 0;
+        applyPjPinned();
+      });
+    }, { passive: true });
+
+    if (pjViewport) {
+      pjViewport.addEventListener("scroll", updateNativeProgress, { passive: true });
+    }
+
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("load", scheduleMeasure);
+    window.addEventListener("pageshow", scheduleMeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMeasure);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(scheduleMeasure);
+      if (pjTrack) ro.observe(pjTrack);
+      if (pjViewport) ro.observe(pjViewport);
+    }
+    const onPjMediaChange = () => scheduleMeasure();
+    [mqNarrow, mqTouch, reduceMotion].forEach((mq) => {
+      if (mq.addEventListener) mq.addEventListener("change", onPjMediaChange);
+    });
+
+    // Trackpad / horizontal wheel while pinned: map horizontal intent to vertical
+    // progress, but never intercept at either boundary.
+    pjSection.addEventListener("wheel", (event) => {
+      if (!pjPinned || event.ctrlKey) return;
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) + 1) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const dx = event.deltaX * unit;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const raw = pjMetrics.distance > 0 ? (y - pjMetrics.top) / pjMetrics.distance : 1;
+      const atStart = raw <= 0.001;
+      const atEnd = raw >= 0.999;
+      if ((atStart && dx < 0) || (atEnd && dx > 0)) return;
+      event.preventDefault();
+      window.scrollBy({ top: dx, behavior: "auto" });
+    }, { passive: false });
+
+    // Keep keyboard-focused cards visible while tabbing through the pinned track.
+    if (pjTrack) {
+      pjTrack.addEventListener("focusin", (event) => {
+        if (!pjPinned) return;
+        const card = event.target.closest("[data-pj-card]");
+        if (!card) return;
+        const idx = pjCards.indexOf(card);
+        if (idx < 0) return;
+        const cardRect = card.getBoundingClientRect();
+        const viewRect = pjViewport.getBoundingClientRect();
+        if (cardRect.left < viewRect.left - 2 || cardRect.right > viewRect.right + 2) {
+          const target = pjMetrics.top + (pjCards.length > 1 ? (idx / (pjCards.length - 1)) * pjMetrics.distance : 0);
+          window.scrollTo({ top: target, left: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        }
+      });
+    }
+
+    measureProjects();
+    window.setTimeout(scheduleMeasure, 250);
+  }
+
+  /* ---------------------------------------------------------------------
      Scroll reveals
      --------------------------------------------------------------------- */
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
@@ -412,7 +628,8 @@
       event.preventDefault();
       closeAllDialogs();
       const scroll = () => {
-        const y = target.getBoundingClientRect().top + window.scrollY - (id === "#top" ? 0 : barH);
+        const offset = id === "#top" || id === "#room-4" ? 0 : barH;
+        const y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? "auto" : "smooth" });
         if (history.pushState) history.pushState(null, "", id);
       };

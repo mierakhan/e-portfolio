@@ -36,8 +36,18 @@ Reference layout reproduced:
   status, practical context and what was done. Then **The Skill Vault** with four large
   category cards (Practical experience · Academic knowledge · Basic exposure · Skills to
   develop) that open item dialogs, followed by transferable skills and competency gap cards.
-- **Room 04 Projects** — sticky intro + horizontal snap gallery of six project cards with detail
-  dialogs.
+- **Room 04 Projects** — pinned horizontal exhibition: on desktop/tablet with a fine pointer,
+  vertical scroll moves the six-project track horizontally, with a subtle progress bar/count and
+  a natural hand-off into normal vertical scrolling after the sixth project. On mobile, touch
+  devices and `prefers-reduced-motion`, it switches to a native horizontal swipe rail. Cards show
+  project number, category, name, concise description, selected tags and a “Read Case Study”
+  button; each opens an animated, accessible case-study dialog (overview, problem/motivation,
+  objectives, contribution, features, technologies, challenges, what I learned) with Esc,
+  close-button and backdrop dismissal. All six interface screenshots are currently honest
+  “Screenshot required” placeholders because `assets/img/projects/` is empty; challenges and
+  reflections are marked not documented rather than invented. The supplied Projects background
+  is not present as an image file (only a saved `bg-page-project.html` page exists), so a
+  charcoal/dusty-rose fallback is used until `bg-page-project.jpg/png/webp` is supplied.
 - **Room 05 Career Exploration** — centred room header and the four original door illustrations
   (see mapping below) opening a full-screen career detail page with Back to Doors and tab
   navigation, mirroring the reference career pages.
@@ -77,6 +87,7 @@ assets/css/exhibition.css     ← reference structure and base components
 assets/css/reference-v4.css   ← v4 palette + Skill Showcase + career doors/dialog + restyle layer
 assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass panels, tilt base
 assets/css/technical-skills.css ← Room 03 only: skill categories, compact tiles, detail panel
+assets/css/projects.css       ← Room 04 only: pinned horizontal gallery, placeholders, case-study dialog
 assets/css/print.css
 assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill categories/detail · evidence filters · reveals
 assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt

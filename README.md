@@ -22,6 +22,10 @@ Reference layout elements reproduced:
   animated `exhibition-background.gif` background, horizontal section ticker.
 - Floating bottom icon dock (11 icons: back to top + ten sections, active state, tooltips);
   collapses to a floating **Index** pill on mobile.
+- **Four Main Exhibition Doors** directory directly below the hero: the four original door
+  illustrations (Pintu Pink → 01 The Identity, Pintu Hijau → 02 The Capabilities, Pintu Purple →
+  03 The Career, Pintu Gold → 04 The Perspective). Each door has an elegant label and opens a
+  door-swing dialog listing every assigned room; together they cover all ten sections.
 - Continuous single-page exhibition with ten sections in reference order, alternating deep-plum
   and obsidian backgrounds, oversized serif section headings and hairline rules.
 - Section compositions mirroring the reference: About (arch plate + meta grid + topic tabs +
@@ -51,6 +55,8 @@ assets/css/print.css
 assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · tabs · filters · reveals
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
 assets/img/backgrounds/exhibition-background.gif   ← copied animated hero background
+assets/img/doors/pintu-{pink,hijau,purple,gold}.png ← the four original door illustrations (unmodified copies)
+assets/img/doors/pintu-purple-trim.png             ← display copy of Pintu Purple with its baked checkerboard made transparent
 docs/DESIGN-NOTES.md          ← reference analysis + layout comparison
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist
 docs/DEPLOYMENT.md            ← GitHub Pages steps + backup archive

@@ -10,6 +10,14 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `img/evidence/` — certificates, award documents, event photos, resume (PDF or JPG/WebP)
 - `img/profile/` — portrait photograph, e.g. `portrait.webp`
 - `img/icons/` — custom monoline SVG icons
+- `img/doors/` — the four original exhibition door illustrations used by the
+  "Four main exhibition doors" directory. `pintu-pink.png`, `pintu-hijau.png`,
+  `pintu-purple.png` and `pintu-gold.png` are byte-identical copies of the
+  originals in `Downloads/` (1024×1536, never edited). `pintu-purple-trim.png`
+  is a derived display copy of Pintu Purple with its baked-in checkerboard
+  background removed to alpha, because the source RGB PNG had no transparency.
+  The site references the originals for Pink, Hijau and Gold, and the trim for
+  Purple; proportions and quality are preserved.
 
 Rules: lowercase kebab-case filenames, no spaces, images <= 1600px wide and <= 300KB
 where possible (WebP preferred; PNG for crisp UI text). Missing images are never

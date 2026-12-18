@@ -18,3 +18,14 @@
   .career-panel[hidden] { display: block !important; }
   .ev-group[hidden] { display: block !important; }
 }
+
+@media print {
+  .door-dialog, .doors__hint { display: none !important; }
+  .doors { background: #fff !important; color: #000 !important; padding: 1.25rem 0 !important; }
+  .doors .sec-title, .doors .sec-sub, .doors .sec-kicker, .door__name, .door__num, .door__meta { color: #000 !important; }
+  .doors__grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0.5rem !important; max-width: none !important; margin-top: 1rem !important; }
+  .door__img { filter: none !important; transform: none !important; max-height: 55mm; width: auto; margin: 0 auto; }
+  .door__halo, .door__label::before, .door__label::after { display: none !important; }
+  .door__label { padding-top: 0.35rem !important; }
+  .door__name { font-size: 1.1rem !important; }
+}

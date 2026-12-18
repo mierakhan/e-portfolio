@@ -29,7 +29,7 @@
   /* ---------------------------------------------------------------------
      Sections, bar label and active dock item
      --------------------------------------------------------------------- */
-  const secEls = Array.from(document.querySelectorAll("section[id^='room-'], #top"));
+  const secEls = Array.from(document.querySelectorAll("section[id^='room-'], #top, #doors"));
   const dock = document.getElementById("dock");
   const dockLinks = dock ? Array.from(dock.querySelectorAll(".dock__link")) : [];
   const labels = {};
@@ -63,6 +63,8 @@
     if (current) {
       if (current.id === "top") {
         if (barLabel) barLabel.textContent = "Entrance";
+      } else if (current.id === "doors") {
+        if (barLabel) barLabel.textContent = "Four doors";
       } else {
         const num = current.id.replace("room-", "");
         const href = "#" + current.id;
@@ -206,6 +208,36 @@
   });
 
   /* ---------------------------------------------------------------------
+     Door dialogs (Four main exhibition doors)
+     --------------------------------------------------------------------- */
+  const doorDialogs = Array.from(document.querySelectorAll(".door-dialog"));
+  let doorOpener = null;
+
+  document.querySelectorAll("[data-door-open]").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      const d = document.getElementById(trigger.getAttribute("data-door-open"));
+      if (!d || typeof d.showModal !== "function") return;
+      event.preventDefault();
+      doorOpener = trigger;
+      d.showModal();
+      root.classList.add("is-locked");
+    });
+  });
+
+  doorDialogs.forEach((d) => {
+    d.querySelectorAll("[data-door-close]").forEach((btn) => d.addEventListener("click", (event) => {
+      if (event.target.closest("[data-door-close]")) d.close();
+    }));
+    d.addEventListener("click", (event) => {
+      if (event.target === d) d.close();
+    });
+    d.addEventListener("close", () => {
+      root.classList.remove("is-locked");
+      if (doorOpener && doorOpener.isConnected) doorOpener.focus({ preventScroll: true });
+    });
+  });
+
+  /* ---------------------------------------------------------------------
      Scroll reveals
      --------------------------------------------------------------------- */
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
@@ -240,15 +272,22 @@
      --------------------------------------------------------------------- */
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (event) => {
+      if (event.defaultPrevented || a.hasAttribute("data-door-open")) return;
       const id = a.getAttribute("href");
       if (!id || id === "#") return;
       const target = document.querySelector(id);
       if (!target) return;
       event.preventDefault();
-      if (dir && dir.open) closeDir();
-      const y = target.getBoundingClientRect().top + window.scrollY - (id === "#top" ? 0 : barH);
-      window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? "auto" : "smooth" });
-      if (history.pushState) history.pushState(null, "", id);
+      document.querySelectorAll("dialog[open]").forEach((d) => {
+        if (typeof d.close === "function") d.close();
+      });
+      root.classList.remove("is-locked");
+      const scroll = () => {
+        const y = target.getBoundingClientRect().top + window.scrollY - (id === "#top" ? 0 : barH);
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? "auto" : "smooth" });
+        if (history.pushState) history.pushState(null, "", id);
+      };
+      window.requestAnimationFrame(scroll);
     });
   });
 })();

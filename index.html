@@ -63,7 +63,7 @@
           <h1 class="hero__name" id="heroTitle">Miera</h1>
           <p class="hero__subtitle">The Exhibition — A Personal Digital Universe</p>
           <p class="hero__lede">An academic journey through my skills, projects, experiences and future in technology.</p>
-          <p class="hero__cta-row"><a class="hero__cta" href="#room-1">Enter the exhibition <span aria-hidden="true">→</span></a></p>
+          <p class="hero__cta-row"><a class="hero__cta" href="#doors">Enter the exhibition <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="hero__portrait">
           <div class="arch arch--hero" role="img" aria-label="Monogram placeholder for Miera's portrait">
@@ -76,6 +76,65 @@
       <div class="hero__ticker" aria-hidden="true">
         <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
         <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
+      </div>
+    </section>
+
+    <section class="sec doors" id="doors" aria-labelledby="doorsTitle">
+      <div class="doors__ambient" aria-hidden="true"></div>
+      <div class="container">
+        <header class="sec-head doors__head" data-reveal>
+          <p class="sec-kicker">The directory</p>
+          <h2 class="sec-title" id="doorsTitle">Four main exhibition <em>doors</em></h2>
+          <p class="sec-sub">Four doors, ten rooms. Choose a door to see the rooms behind it.</p>
+          <hr class="sec-rule">
+        </header>
+        <div class="doors__grid" data-reveal-group>
+          <a class="door" data-reveal href="#room-1" data-door-open="door-identity" aria-haspopup="dialog" aria-controls="door-identity">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-pink.png" alt="Pintu Pink — illustrated pink exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label">
+              <span class="door__num">01</span>
+              <span class="door__name">The Identity</span>
+              <span class="door__meta">Rooms 01 – 02</span>
+            </span>
+          </a>
+          <a class="door" data-reveal href="#room-3" data-door-open="door-capabilities" aria-haspopup="dialog" aria-controls="door-capabilities">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-hijau.png" alt="Pintu Hijau — illustrated teal green exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label">
+              <span class="door__num">02</span>
+              <span class="door__name">The Capabilities</span>
+              <span class="door__meta">Rooms 03 – 04</span>
+            </span>
+          </a>
+          <a class="door" data-reveal href="#room-5" data-door-open="door-career" aria-haspopup="dialog" aria-controls="door-career">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-purple-trim.png" alt="Pintu Purple — illustrated deep purple exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label">
+              <span class="door__num">03</span>
+              <span class="door__name">The Career</span>
+              <span class="door__meta">Rooms 05 – 07</span>
+            </span>
+          </a>
+          <a class="door" data-reveal href="#room-8" data-door-open="door-perspective" aria-haspopup="dialog" aria-controls="door-perspective">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-gold.png" alt="Pintu Gold — illustrated golden exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label">
+              <span class="door__num">04</span>
+              <span class="door__name">The Perspective</span>
+              <span class="door__meta">Rooms 08 – 10</span>
+            </span>
+          </a>
+        </div>
+        <p class="doors__hint" data-reveal>Select a door to open its rooms.</p>
       </div>
     </section>
 
@@ -871,6 +930,88 @@
       <p class="proj-dialog__sub">AI-Powered Personal Finance Management System</p>
       <div class="proj-dialog__tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Flowise</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
       <div class="proj-dialog__block"><h3>Overview</h3><p>Helps users track expenses, manage monthly budgets, monitor savings goals, analyse financial trends and receive AI-powered financial explanations.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To help Malaysian students and young working adults understand and manage their finances.</p></div><div class="proj-dialog__block"><h3>Development context</h3><p>Developed by a two-member team. Both members worked together on all parts using one shared development laptop.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Worked closely with one team member; we jointly contributed to frontend, backend, financial management features and AI integration.</p></div><div class="proj-dialog__block"><h3>Areas of contribution</h3><ul class="dot-list"><li>AI-assisted development: used GigaLab to generate, refine and test components (dashboard, expense tracker, What-If simulation)</li><li>Frontend: React, Vite and TypeScript interface</li><li>Financial features: transactions, budgets and savings goals</li><li>AI chatbot: Flowise workflows, REST API integration, Document Store references and response testing</li><li>AI agent: explored Hermes Agent and Telegram integration in workshop activities</li></ul></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Expense and transaction tracking</li><li>Monthly budget management</li><li>Savings goal monitoring</li><li>Dashboard and spending summaries</li><li>What-If financial simulation</li><li>AI personal finance chatbot</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>AI-assisted development: GigaLab · Frontend: React, Vite, TypeScript · Backend: Python, FastAPI · Database: SQLite, PostgreSQL · Chatbot: Flowise · Agent: Hermes Agent, Telegram · Migration: Alembic · Containers: Docker Compose · Testing: Pytest</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="door-dialog" id="door-identity" aria-labelledby="door-identity-title">
+    <div class="door-dialog__panel">
+      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
+      <div class="door-dialog__visual" aria-hidden="true">
+        <span class="door-dialog__light"></span>
+        <img class="door-dialog__door" src="assets/img/doors/pintu-pink.png" alt="" width="1024" height="1536">
+      </div>
+      <div class="door-dialog__body">
+        <p class="door-dialog__kicker">Door 01 <span aria-hidden="true">·</span> Rooms 01 – 02 <span aria-hidden="true">·</span> Pintu Pink</p>
+        <h2 class="door-dialog__title" id="door-identity-title">The Identity</h2>
+        <p class="door-dialog__sub">The person behind the work, and the academic journey that shaped it.</p>
+        <ol class="door-sections">
+          <li><a href="#room-1"><span class="door-sections__num">01</span><span class="door-sections__text"><strong>About me</strong><em>The person behind the work.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-2"><span class="door-sections__num">02</span><span class="door-sections__text"><strong>Academic Background</strong><em>My academic journey.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+        </ol>
+        <p class="door-dialog__note">Choose a room to step inside.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="door-dialog" id="door-capabilities" aria-labelledby="door-capabilities-title">
+    <div class="door-dialog__panel">
+      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
+      <div class="door-dialog__visual" aria-hidden="true">
+        <span class="door-dialog__light"></span>
+        <img class="door-dialog__door" src="assets/img/doors/pintu-hijau.png" alt="" width="1024" height="1536">
+      </div>
+      <div class="door-dialog__body">
+        <p class="door-dialog__kicker">Door 02 <span aria-hidden="true">·</span> Rooms 03 – 04 <span aria-hidden="true">·</span> Pintu Hijau</p>
+        <h2 class="door-dialog__title" id="door-capabilities-title">The Capabilities</h2>
+        <p class="door-dialog__sub">The languages, tools and projects that turn curiosity into capability.</p>
+        <ol class="door-sections">
+          <li><a href="#room-3"><span class="door-sections__num">03</span><span class="door-sections__text"><strong>Technical Skills</strong><em>Languages, tools and how I have used them.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-4"><span class="door-sections__num">04</span><span class="door-sections__text"><strong>Projects</strong><em>Things I have built and designed.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+        </ol>
+        <p class="door-dialog__note">Choose a room to step inside.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="door-dialog" id="door-career" aria-labelledby="door-career-title">
+    <div class="door-dialog__panel">
+      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
+      <div class="door-dialog__visual" aria-hidden="true">
+        <span class="door-dialog__light"></span>
+        <img class="door-dialog__door" src="assets/img/doors/pintu-purple-trim.png" alt="" width="1024" height="1536">
+      </div>
+      <div class="door-dialog__body">
+        <p class="door-dialog__kicker">Door 03 <span aria-hidden="true">·</span> Rooms 05 – 07 <span aria-hidden="true">·</span> Pintu Purple</p>
+        <h2 class="door-dialog__title" id="door-career-title">The Career</h2>
+        <p class="door-dialog__sub">Three security pathways, the plan ahead and the developments shaping them.</p>
+        <ol class="door-sections">
+          <li><a href="#room-5"><span class="door-sections__num">05</span><span class="door-sections__text"><strong>Career Exploration</strong><em>Three pathways in security.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-6"><span class="door-sections__num">06</span><span class="door-sections__text"><strong>Career Development Plan</strong><em>Four milestones. One career destination.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-7"><span class="door-sections__num">07</span><span class="door-sections__text"><strong>Future Prospects</strong><em>Developments shaping application security.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+        </ol>
+        <p class="door-dialog__note">Choose a room to step inside.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="door-dialog" id="door-perspective" aria-labelledby="door-perspective-title">
+    <div class="door-dialog__panel">
+      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
+      <div class="door-dialog__visual" aria-hidden="true">
+        <span class="door-dialog__light"></span>
+        <img class="door-dialog__door" src="assets/img/doors/pintu-gold.png" alt="" width="1024" height="1536">
+      </div>
+      <div class="door-dialog__body">
+        <p class="door-dialog__kicker">Door 04 <span aria-hidden="true">·</span> Rooms 08 – 10 <span aria-hidden="true">·</span> Pintu Gold</p>
+        <h2 class="door-dialog__title" id="door-perspective-title">The Perspective</h2>
+        <p class="door-dialog__sub">What I have learned, what stands behind it, and the sources I built on.</p>
+        <ol class="door-sections">
+          <li><a href="#room-8"><span class="door-sections__num">08</span><span class="door-sections__text"><strong>Reflection</strong><em>What I have learned about myself.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-9"><span class="door-sections__num">09</span><span class="door-sections__text"><strong>Supporting Evidence</strong><em>Certificates, screenshots and documents.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="#room-10"><span class="door-sections__num">10</span><span class="door-sections__text"><strong>References</strong><em>Sources behind this portfolio.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
+        </ol>
+        <p class="door-dialog__note">Choose a room to step inside.</p>
+      </div>
     </div>
   </dialog>
 

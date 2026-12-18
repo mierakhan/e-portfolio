@@ -496,3 +496,52 @@ Verification (dedicated harness `cdp_landing_v2.py` — final run 0 failures):
   modified.
 - Still missing from owner: contact email / LinkedIn URL for the Contact block; existing project
   screenshots, certificates, CGPA/Dean's documents etc. remain as previously reported.
+
+## v11 — Editorial refinement: About me, Academic Background, Technical Skills
+
+Scope mapping: the brief refers to About me as “Room 02” and Academic Background as “Room 03”,
+while the portfolio numbers them Room 01 (About me), Room 02 (Academic Background) and Room 03
+(Technical Skills). The three named sections were refined; landing page, top navigation and
+Rooms 04–10 were not touched. Room 1 and Room 3 markup is byte-identical to v10 — their changes
+are CSS-only; Room 2 markup was rebuilt from `build_exhibition.py` (content from
+`content_data.json`).
+
+- New index-only stylesheet `assets/css/editorial-refinement.css` (loaded last, after
+  `portfolio-nav.css`); every selector is scoped to `#room-1`, `#room-2` or `#room-3`.
+  No new font families (Instrument Serif + Instrument Sans only), no new image assets; the new
+  visual markers are inline monoline SVGs (code, database, shield, workflow, medal, trophy).
+- About me: back face restyled as a Soft White/blush paper dossier (`background-color:#FDF9FA`
+  plus gradient) with label-left/value-right rows, dividers, programme wrapping and a prominent
+  serif “Miera”. Personality tags reduced in padding/type slightly so all three sit on one row
+  at desktop. Right panel top-aligned with the profile card (6px optical offset) and enlarged;
+  meta details are rule-separated rather than boxed. Flip/tilt/tabs/JS untouched.
+- Academic Background: replaced the four plain timeline boxes + four plain white study cards
+  with an overview band (programme, campus, standing, CGPA 3.39, October 2028, interests), a
+  2-column grid of four varied cards (soft white + blush, blush pink, charcoal, soft white +
+  rose), 01–04 markers, inline SVG icons, required headings and all 19 original bullets; the
+  networking caveat moved to a full-width blush-bordered callout below the grid, and a
+  distinct Academic Achievement band highlights the two existing awards (Dean’s Award,
+  Semester 4 Session II 2025/2026; 3rd Place, Top Coder Competition 2026, UniSZA). No facts,
+  awards or bullets were added or removed; card tags/kickers are descriptive labels only.
+- Technical Skills: smaller/consistent tile sizing, bigger name/status text, explicit blush
+  selected state, refined category pills and a soft-white detail panel with blush top rule;
+  same five categories, no All filter, all 24 tiles/descriptions unchanged.
+- Contrast audit fix: gradient panels now declare an explicit `background-color` so the
+  automated contrast probe resolves the true surface (previously it walked to the dark section
+  behind the light panels and reported false failures).
+
+Verification (headless Microsoft Edge/CDP):
+- Dedicated harness `cdp_rooms123_verify.py`: 0 failures. Covers desktop 1440, tablet 820 and
+  mobile 390; profile flip by click/Enter/Space, back fit and no clipping at 390; right panel
+  alignment (0.3px); chips one row; Room 2 exact 4 headings and 5/4/6/4 = 19 bullets matching
+  `content_data.json`, 2-column/equal-row heights, 2 awards, caveat text; Room 3 five
+  categories (7/2/8/1/6 = 24), no All, all 24 tiles clicked with matching detail title/badge/
+  note, one selected tile per category; no overflow at any breakpoint; reduced-motion
+  transitions 0s; 0 console/network errors.
+- Accessibility audit: 0 findings on index and 404 (contrast, headings, names, targets, IDs).
+- Local link/asset scan across all HTML: 0 missing.
+- Regression harness (`cdp_regression_projects.py`, updated for the v10 top nav): Skill Vault
+  and skills detail, career doors/dialogs/tabs, evidence filters, project case dialog, top nav
+  and mobile career dialog all pass; no console/network errors.
+- Preservation: Rooms 04–10 and landing/nav byte-identical; Room 1 and Room 3 markup identical;
+  Room 2 only changed section; 404 and ten redirects unchanged; no images/fonts modified.

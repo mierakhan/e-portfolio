@@ -50,10 +50,38 @@ Landing page and navigation (v10):
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology
-  marks, and a beside-grid detail panel (on mobile it moves below the grid) showing exposure
-  status, practical context and what was done. Then **The Skill Vault** with four large
+  marks, and a beside-grid soft-white detail panel (on mobile it moves below the grid) showing
+  exposure status, practical context and what was done. Tiles alternate soft-white and soft
+  blush tints on the charcoal room, with a blush-pink selected state; category pills use the
+  same blush active state and larger readable labels. Then **The Skill Vault** with four large
   category cards (Practical experience · Academic knowledge · Basic exposure · Skills to
   develop) that open item dialogs, followed by transferable skills and competency gap cards.
+- **v11 editorial refinement (About me · Academic Background · Technical Skills)** — a single
+  index-only stylesheet (`assets/css/editorial-refinement.css`, scoped to `#room-1`, `#room-2`,
+  `#room-3`) raises the visual quality of the three learning/profile sections without touching
+  Rooms 04–10, the landing page or navigation:
+  - **About me** — the flip card's back face is now a left-aligned Soft White editorial dossier:
+    “Miera” stays prominent in Instrument Serif, labels sit left / values right with fine
+    dividers, the full programme name wraps naturally, and the three personality tags sit in one
+    neat row under the card. The right introduction panel is top-aligned with the profile card
+    (6px optical alignment), larger and dominant, with a 2-column rule-separated academic detail
+    grid. Flip (click / Enter / Space), tilt, portrait, tabs and all copy are unchanged.
+  - **Academic Background** — new overview band (programme, UniSZA Besut Campus, standing,
+    CGPA 3.39, expected graduation October 2028, academic interests); a 2-column grid of four
+    colour-varied knowledge cards (soft white + blush wash, blush pink, charcoal, soft white +
+    rose wash) with inline monoline icons, 01–04 markers, serif titles and all 19 original bullet
+    items in the new required bold groupings (Programming & Software Development; Database &
+    Data Management; Networking & Security Fundamentals; Software Engineering & Development
+    Practices); a full-width blush-bordered callout states the networking caveat explicitly
+    (academic knowledge and conceptual understanding — not advanced hands-on network
+    configuration experience); and an Academic Achievement band highlighting Dean’s Award
+    (Semester 4, Session II 2025/2026) and 3rd Place (Top Coder Competition 2026, UniSZA) with
+    medal/trophy icons. The old plain timeline boxes are removed; no award or fact was added.
+  - **Technical Skills** — refined tile/card styling (larger tile names and status text, 0.95rem /
+    0.72rem), stronger selected blush state, clearer category pills, and a soft-white detail
+    panel with a blush top rule and brighter label hierarchy. No “All” filter; all 24 skills,
+    real icons, statuses and descriptions are preserved.
+  - Desktop, tablet (820px) and mobile (390px) layouts tested; no horizontal overflow at any size.
 - **Room 04 Projects** — pinned horizontal exhibition showing exactly three large cards per
   desktop viewport; vertical scroll moves the six-project track horizontally, with a subtle
   progress bar/count and a natural hand-off into normal vertical scrolling after the sixth
@@ -93,7 +121,8 @@ Landing page and navigation (v10):
   Academic achievements · Certificates and training · Leadership and extracurricular · Project
   screenshots · Other supporting documents.
 - Other rooms mirror the reference compositions: About (arch plate, chips, meta grid, topic tabs,
-  feature panel), Academic (timeline boxes + study cards), Future (six-row accordion),
+  feature panel), Academic (overview band + four colour-varied knowledge cards + caveat +
+  achievement band), Future (six-row accordion),
   Reflection (left heading + five Q&A rows + commitment), References (APA 7 list). Footer with
   animated GIF atmosphere and “Back to the entrance ↑”.
 
@@ -129,6 +158,7 @@ assets/css/projects.css       ← Room 04 only: 3-up pinned gallery, preview lig
 assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detail dialog
 assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover tilt, doorway cinema + reverse close
 assets/css/portfolio-nav.css  ← index only: landing hero (bg-first-page.png) + shared floating top nav + mobile menu + footer contact anchor
+assets/css/editorial-refinement.css ← index only: v11 editorial refinement for Rooms 01, 02 and 03 (scoped)
 assets/css/print.css
 assets/js/exhibition.js       ← shared modal/dialog helpers · career doors + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals/smooth anchors
 assets/js/portfolio-nav.js    ← shared top navigation: mobile menu, active section state, scroll style, hero pointer parallax/3D depth

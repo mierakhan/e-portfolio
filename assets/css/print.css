@@ -29,3 +29,16 @@
   .door__label { padding-top: 0.35rem !important; }
   .door__name { font-size: 1.1rem !important; }
 }
+
+@media print {
+  .career-dialog, .vault-dialog, .proj-dialog { display: none !important; }
+  .skill-showcase { display: grid !important; grid-template-columns: 1fr 1fr !important; }
+  .skill-tiles { grid-template-columns: repeat(4, 1fr) !important; }
+  .skill-tile { break-inside: avoid; }
+  .vault-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .vault-head h3, .vault-card__title, .vault-card__num, .vault-card__desc { color: #000 !important; }
+  .vault-card { background: #fff !important; border: 1px solid #999 !important; break-inside: avoid; }
+  .career-doors { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; max-width: none !important; gap: 0.5rem !important; }
+  .career-door .door__name { color: #000 !important; }
+  .career-door .door__img { filter: none !important; max-height: 55mm; width: auto; margin: 0 auto; }
+}

@@ -1,9 +1,9 @@
 # THE EXHIBITION — Content Inventory & Accuracy Register
 
-Build status: all ten section pages implemented (see README.md). The gaps listed below
-remain open and are shown as clearly labelled placeholders on the site. Internal status:
-LearnTrace and EZ Rental "my contribution" are still marked **TO CONFIRM** until the owner
-supplies the wording.
+Build status (v4): single-page exhibition with all ten rooms implemented, aligned to the
+latest verified project details. The gaps listed below remain open and are shown as clearly
+labelled placeholder cards on the site (no broken images, no invented evidence). LearnTrace is
+explicitly at design stage; Burp Suite and OWASP ZAP are marked as planned, not possessed.
 
 Source material: portfolio details supplied for this project, recorded in the
 previous exhibition draft (`docs/reference/previous-exhibition-draft.html`), and the
@@ -35,16 +35,17 @@ pending appear on the site as designed placeholder frames, never as broken image
 
 ## 2. Technical skills (PROVIDED — as stated)
 
-- **Practical experience:** Python (Top Coder competition); JavaScript (academic labs
-  and simple applications); PHP CRUD; Dart & Flutter (UniTrade); HTML/CSS; SQL/MySQL;
-  Git & GitHub.
+- **Practical experience:** Python (Top Coder competition and academic work); JavaScript
+  (academic labs and simple applications); PHP CRUD; Java (EZ Rental coursework); Dart &
+  Flutter (UniTrade); HTML/CSS; SQL/MySQL and SQLite; Git & GitHub.
 - **Academic knowledge:** networking and security theory, limited practical
   implementation.
-- **Basic exposure:** Ubuntu Linux (virtual memory assignment); Docker (AI agentic AI
+- **Basic exposure:** Ubuntu Linux (virtual memory assignment); Docker Desktop (AI agentic AI
   training); Bitrix24 manual testing (validation, expected vs actual results); basic
   password protection.
 - **To develop (proposed, not claimed):** web/API security testing; OWASP Top 10,
-  SQL injection and XSS; Burp Suite and OWASP ZAP; practical network security.
+  SQL injection and XSS; Burp Suite and OWASP ZAP (no practical experience yet); practical
+  network security.
 - **Transferable skills:** teamwork (collaborative Git work, UniPass group project);
   attention to detail (recording expected/actual test results); problem solving
   (Top Coder competition).
@@ -56,14 +57,15 @@ pending appear on the site as designed placeholder frames, never as broken image
 | Project | Description | Stack | Status |
 |---|---|---|---|
 | **UniPass** | University Vehicle Access Management System — registration, digital sticker verification, fines, appeals, role-based access. Team contribution: frontend, backend, database, RESTful API integration, testing, Git/GitHub. | Flutter, Dart, CodeIgniter 4, PHP, MySQL, REST | Completed coursework project |
-| **UniTrade** | Student Marketplace and Service Finder for UniSZA — listings, services, payments, admin dashboard. Contribution: UI design and frontend. | Flutter, Dart, Firebase | Completed coursework project |
-| **LearnTrace** | Adaptive Mathematics Learning Platform (Form 4 & 5) using Bayesian Knowledge Tracing — Final Year Project. Design and early development preparation; BKT/EM explored with Eedi NeurIPS 2020 dataset. | Python, MySQL, Figma, Google Colab, Draw.io | Design & early development |
-| **EZ Rental** | Vehicle Rental Management System in Java/JavaFX with automatic duration and cost calculation; OOP demonstration. Contribution wording **to confirm**. | Java, JavaFX, NetBeans | Completed coursework project |
-| **RumahRasa** | Home-Based Food Marketplace — customer, seller and admin roles, cart, checkout, PDF receipts, 10% commission, deployed online. Full-stack contribution. | CodeIgniter 4, PHP, MySQL, Dompdf | Completed, deployed |
-| **MoneyTwin AI** | AI-Powered Personal Finance Management System — expenses, budgets, savings, What-If simulation, AI chatbot. Two-member team; joint contribution across frontend, backend, features and AI integration. | React, Vite, TypeScript, FastAPI, SQLite/PostgreSQL, Flowise, Docker | Completed prototype |
+| **UniTrade** | Student Marketplace and Service Finder for UniSZA — a Flutter and Firebase mobile application for buying and selling items and discovering services. Contribution: UI/UX design and frontend development for student and administrator interfaces. | Flutter, Dart, Firebase | Completed coursework project |
+| **LearnTrace** | Adaptive Mathematics Learning Platform (Form 4 & 5) using Bayesian Knowledge Tracing — Final Year Project. Currently at design stage, not a completed working prototype: requirements, architecture, ERD, DFD and UI mockups prepared; explores BKT and adaptive learning. | Python (planned), MySQL (planned), Figma, Draw.io | Design stage — not a working prototype |
+| **EZ Rental** | Vehicle Rental Management System in Java/JavaFX with vehicle selection, booking, rental duration, cost calculation and booking receipts; OOP coursework project. No separate individual contribution statement supplied. | Java, JavaFX, NetBeans | Completed coursework project |
+| **RumahRasa** | Home-Based Food Marketplace — CodeIgniter 4 and MySQL web application with full-stack CRUD for customers, sellers and administrators: food listings, cart, orders, seller management and admin dashboard. | CodeIgniter 4, PHP, MySQL, HTML/CSS | Coursework project |
+| **MoneyTwin AI** | AI-Powered Personal Finance Management System — dashboards, expense tracking, budgeting, savings goals, What-If simulation and AI chatbot integration using Flowise. Team project developed collaboratively by two members; joint contribution. | React, Vite, TypeScript, FastAPI, SQLite/PostgreSQL, Flowise, Docker | Completed prototype |
 
-**Gaps:** LearnTrace "My contribution" and EZ Rental "My contribution" are recorded
-as `[to confirm]` in the source material. No project screenshots supplied yet.
+**Gaps:** No project screenshots supplied yet. LearnTrace is a design-stage Final Year
+Project (not a working prototype); EZ Rental contribution specifics were not separately
+documented and are not claimed beyond the project scope.
 
 ## 4. Career exploration (PROVIDED)
 
@@ -93,11 +95,13 @@ Selected-career rationale, network-security relevance, degree linkage and
 | 03 Prepare for industry | Graduation, expected Oct 2028 | Targeted CV and portfolio, internship applications |
 | 04 Grow in role | Early career | Supervised industry experience, progress to Senior Application Security Analyst |
 
-## 6. Future prospects (PROVIDED)
+## 6. Future prospects (PROVIDED — v4)
 
-Web and API security; secure software development (NIST SSDF SP 800-218);
-vulnerability management (OWASP Top 10:2025); AI-related application risks
-(NIST SP 800-218A). Each tied to a personal learning action.
+Six developments, each tied to a personal learning action and cited:
+AI-assisted security testing (Booth et al., 2024); cloud-native application security
+(Souppaya & Morello, 2017, NIST SP 800-190); API security (OWASP Top 10:2025);
+DevSecOps (Souppaya et al., 2022, NIST SSDF); secure software development (NIST SP 800-218
+and SP 800-218A); increasing cybersecurity threats (OWASP Foundation, 2025).
 
 ## 7. Reflection (PROVIDED)
 
@@ -109,11 +113,10 @@ Four-paragraph personal reflection plus a "My First Commitment" statement
 | Group | Items | Asset status |
 |---|---|---|
 | Academic achievements | Dean's Award Sem 4; Top Coder 2026 3rd Place; CGPA 3.39 | Documents pending |
-| Certifications & training | Google AI Essentials; Google Prompting Essentials; AI Automation & Agentic AI (UTM KL, 19–23 Oct 2026); Kursus Asas Prajurit Muda (Aug–Sep 2025); KADAR (Feb–Mar 2026); webinar "How Hackers Break into AI" (0day Academy, Nov 2026); webinar "AI-Powered Freelancing Workflow" (Dec 2026) | Certificates pending |
-| Leadership & community | Deputy Director, Suara Wataniah Jiwa Merdeka Aksi Satria (14 Jun 2025); Treasurer roles for four Askar Wataniah programmes (2025–2026); participant CSR Kita Prihatin (21 Dec 2024) | Photos pending |
-| Project evidence | Six screenshots (UniPass, UniTrade, LearnTrace, EZ Rental, RumahRasa, MoneyTwin AI) | Pending |
-| Professional profile | Resume; LinkedIn | Pending / optional |
-| Career research | Job advertisements, role descriptions, skills, certifications | Not yet collected |
+| Certificates and training | Google AI Essentials; Google Prompting Essentials; AI Automation & Agentic AI (UTM KL, 19–23 Oct 2026); Kursus Asas Prajurit Muda (Aug–Sep 2025); KADAR (Feb–Mar 2026); webinar "How Hackers Break into AI" (0day Academy, Nov 2026); webinar "AI-Powered Freelancing Workflow" (Dec 2026) | Certificates pending |
+| Leadership and extracurricular | Deputy Director, Suara Wataniah Jiwa Merdeka Aksi Satria (14 Jun 2025); Treasurer roles for four Askar Wataniah programmes (2025–2026); participant CSR Kita Prihatin (21 Dec 2024) | Photos pending |
+| Project screenshots | Six screenshots (UniPass, UniTrade, LearnTrace, EZ Rental, RumahRasa, MoneyTwin AI) | Pending |
+| Other supporting documents | Resume, LinkedIn, job advertisements, role descriptions, skills and certification research | Pending / not yet collected |
 
 ## 9. References (PROVIDED — APA 7, seven sources)
 
@@ -123,7 +126,8 @@ Four-paragraph personal reflection plus a "My First Commitment" statement
 4. Cybersecurity and Infrastructure Security Agency. (n.d.-c). *Vulnerability analysis*. NICCS. https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis
 5. OWASP Foundation. (2025). *OWASP Top 10:2025*. https://owasp.org/Top10/2025/
 6. Scarfone, K., Souppaya, M., Cody, A., & Orebaugh, A. (2008). *Technical guide to information security testing and assessment* (NIST SP 800-115). NIST. https://doi.org/10.6028/NIST.SP.800-115
-7. Souppaya, M., Scarfone, K., & Dodson, D. (2022). *Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities* (NIST SP 800-218). NIST. https://doi.org/10.6028/NIST.SP.800-218
+7. Souppaya, M., & Morello, J. (2017). *Application container security guide* (NIST SP 800-190). NIST. https://doi.org/10.6028/NIST.SP.800-190
+8. Souppaya, M., Scarfone, K., & Dodson, D. (2022). *Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities* (NIST SP 800-218). NIST. https://doi.org/10.6028/NIST.SP.800-218
 
 ---
 
@@ -163,8 +167,6 @@ is emitted, so no broken image links are possible.
 ## 11. Items to confirm with owner
 
 1. Full name for the wordmark/footer, and contact email / LinkedIn.
-2. LearnTrace contribution wording (currently `[to confirm]`).
-3. EZ Rental contribution wording (currently `[to confirm]`).
-4. Whether LearnTrace should be labelled "Final Year Project — in design and early
-   development" on all pages (current wording says so).
-5. Any newer achievements since the last draft (December 2026).
+2. Project screenshots, certificates, portrait and evidence documents (see section 10).
+3. Any newer achievements since the last draft (December 2026).
+4. If available: specific individual contribution statement for EZ Rental.

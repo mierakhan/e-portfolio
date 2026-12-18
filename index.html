@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/exhibition.css">
+  <link rel="stylesheet" href="assets/css/reference-v4.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -35,6 +36,10 @@
 <symbol id="t0" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></symbol>
 <symbol id="t1" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></symbol>
 <symbol id="t2" viewBox="0 0 24 24"><path d="M4 16c5 0 3-9 9-9M13 7l3-2 2 3M20 16c-5 0-5-4-9-4"/></symbol>
+<symbol id="v0" viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13.5 5l-3 14"/></symbol>
+<symbol id="v1" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h6v18H6a2 2 0 01-2-2zM12 3h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"/></symbol>
+<symbol id="v2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></symbol>
+<symbol id="v3" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></symbol>
 </defs></svg>
 
@@ -63,7 +68,7 @@
           <h1 class="hero__name" id="heroTitle">Miera</h1>
           <p class="hero__subtitle">The Exhibition — A Personal Digital Universe</p>
           <p class="hero__lede">An academic journey through my skills, projects, experiences and future in technology.</p>
-          <p class="hero__cta-row"><a class="hero__cta" href="#doors">Enter the exhibition <span aria-hidden="true">→</span></a></p>
+          <p class="hero__cta-row"><a class="hero__cta" href="#room-1">Enter the exhibition <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="hero__portrait">
           <div class="arch arch--hero" role="img" aria-label="Monogram placeholder for Miera's portrait">
@@ -76,65 +81,6 @@
       <div class="hero__ticker" aria-hidden="true">
         <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
         <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
-      </div>
-    </section>
-
-    <section class="sec doors" id="doors" aria-labelledby="doorsTitle">
-      <div class="doors__ambient" aria-hidden="true"></div>
-      <div class="container">
-        <header class="sec-head doors__head" data-reveal>
-          <p class="sec-kicker">The directory</p>
-          <h2 class="sec-title" id="doorsTitle">Four main exhibition <em>doors</em></h2>
-          <p class="sec-sub">Four doors, ten rooms. Choose a door to see the rooms behind it.</p>
-          <hr class="sec-rule">
-        </header>
-        <div class="doors__grid" data-reveal-group>
-          <a class="door" data-reveal href="#room-1" data-door-open="door-identity" aria-haspopup="dialog" aria-controls="door-identity">
-            <span class="door__frame">
-              <span class="door__halo" aria-hidden="true"></span>
-              <img class="door__img" src="assets/img/doors/pintu-pink.png" alt="Pintu Pink — illustrated pink exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
-            </span>
-            <span class="door__label">
-              <span class="door__num">01</span>
-              <span class="door__name">The Identity</span>
-              <span class="door__meta">Rooms 01 – 02</span>
-            </span>
-          </a>
-          <a class="door" data-reveal href="#room-3" data-door-open="door-capabilities" aria-haspopup="dialog" aria-controls="door-capabilities">
-            <span class="door__frame">
-              <span class="door__halo" aria-hidden="true"></span>
-              <img class="door__img" src="assets/img/doors/pintu-hijau.png" alt="Pintu Hijau — illustrated teal green exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
-            </span>
-            <span class="door__label">
-              <span class="door__num">02</span>
-              <span class="door__name">The Capabilities</span>
-              <span class="door__meta">Rooms 03 – 04</span>
-            </span>
-          </a>
-          <a class="door" data-reveal href="#room-5" data-door-open="door-career" aria-haspopup="dialog" aria-controls="door-career">
-            <span class="door__frame">
-              <span class="door__halo" aria-hidden="true"></span>
-              <img class="door__img" src="assets/img/doors/pintu-purple-trim.png" alt="Pintu Purple — illustrated deep purple exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
-            </span>
-            <span class="door__label">
-              <span class="door__num">03</span>
-              <span class="door__name">The Career</span>
-              <span class="door__meta">Rooms 05 – 07</span>
-            </span>
-          </a>
-          <a class="door" data-reveal href="#room-8" data-door-open="door-perspective" aria-haspopup="dialog" aria-controls="door-perspective">
-            <span class="door__frame">
-              <span class="door__halo" aria-hidden="true"></span>
-              <img class="door__img" src="assets/img/doors/pintu-gold.png" alt="Pintu Gold — illustrated golden exhibition door framed with flowers" width="1024" height="1536" loading="lazy" decoding="async">
-            </span>
-            <span class="door__label">
-              <span class="door__num">04</span>
-              <span class="door__name">The Perspective</span>
-              <span class="door__meta">Rooms 08 – 10</span>
-            </span>
-          </a>
-        </div>
-        <p class="doors__hint" data-reveal>Select a door to open its rooms.</p>
       </div>
     </section>
 
@@ -220,39 +166,49 @@
         <p class="sec-sub">Languages, tools and how I have used them.</p>
         <hr class="sec-rule">
       </header>
-      <div class="vault-grid" data-reveal-group><details class="vault" data-reveal>
-          <summary class="vault__summary">
-            <span class="vault__kicker">01 — Practical experience</span>
-            <span class="vault__title">Practical experience</span>
-            <span class="vault__teaser">Skills I have used in projects, labs and competitions</span>
-            <span class="vault__meta"><span>Open · 7 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
-          </summary>
-          <div class="vault__body"><ul class="dot-list"><li>Python — Top Coder competition</li><li>JavaScript — academic labs and simple applications</li><li>PHP — CRUD operations</li><li>Dart and Flutter — developing UniTrade</li><li>HTML and CSS — website development</li><li>SQL and MySQL — academic labs and projects</li><li>Git and GitHub — individual and collaborative projects</li></ul></div>
-        </details><details class="vault" data-reveal>
-          <summary class="vault__summary">
-            <span class="vault__kicker">02 — Academic knowledge</span>
-            <span class="vault__title">Academic knowledge</span>
-            <span class="vault__teaser">Theory from my Computer Science studies</span>
-            <span class="vault__meta"><span>Open · 6 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
-          </summary>
-          <div class="vault__body"><ul class="dot-list"><li>IP addressing and subnetting</li><li>VLANs and network segmentation</li><li>Firewalls and network security</li><li>Encryption and authentication</li><li>Access control</li><li>Packet analysis and data movement</li></ul><p>Networking and security theory, with limited practical implementation. This is academic understanding, not hands-on configuration.</p></div>
-        </details><details class="vault" data-reveal>
-          <summary class="vault__summary">
-            <span class="vault__kicker">03 — Basic exposure</span>
-            <span class="vault__title">Basic exposure</span>
-            <span class="vault__teaser">Tools I have only briefly used — not claimed as proficiency</span>
-            <span class="vault__meta"><span>Open · 4 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
-          </summary>
-          <div class="vault__body"><ul class="dot-list"><li>Ubuntu Linux — virtual memory assignment</li><li>Docker — used during AI agentic AI training</li><li>Bitrix24 — manual testing; validation and expected-versus-actual results</li><li>Basic password protection implementation</li></ul></div>
-        </details><details class="vault" data-reveal>
-          <summary class="vault__summary">
-            <span class="vault__kicker">04 — To develop (proposed)</span>
-            <span class="vault__title">To develop (proposed)</span>
-            <span class="vault__teaser">Security areas I plan to build next</span>
-            <span class="vault__meta"><span>Open · 4 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
-          </summary>
-          <div class="vault__body"><ul class="dot-list"><li>Web and API security testing</li><li>OWASP Top 10, SQL injection and XSS</li><li>Burp Suite and OWASP ZAP</li><li>Practical network security</li></ul><p>These are learning priorities from my development plan — none is claimed as completed.</p></div>
-        </details></div>
+      <div class="pills skill-pills" role="group" aria-label="Filter skills"><button class="filter-btn pill-btn" type="button" data-skill-filter="all" aria-pressed="true">All</button><button class="filter-btn pill-btn" type="button" data-skill-filter="programming" aria-pressed="false">Programming</button><button class="filter-btn pill-btn" type="button" data-skill-filter="database" aria-pressed="false">Database</button><button class="filter-btn pill-btn" type="button" data-skill-filter="tools" aria-pressed="false">Tools</button><button class="filter-btn pill-btn" type="button" data-skill-filter="os" aria-pressed="false">Operating systems</button><button class="filter-btn pill-btn" type="button" data-skill-filter="developing" aria-pressed="false">Developing</button></div>
+      <div class="skill-showcase" data-reveal-group>
+        <div class="skill-tiles" role="group" aria-label="Skills and tools"><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="python" data-skill-name="Python" data-skill-mono="Py" data-skill-badge="Used in practice" data-skill-status="used" data-skill-context="Top Coder Competition 2026 and academic programming work." data-skill-where="Programming fundamentals, problem solving and small scripts used in coursework and competition preparation." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Py</span><span class="skill-tile__name">Python</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in practice</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="javascript" data-skill-name="JavaScript" data-skill-mono="JS" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="Academic labs and simple web applications." data-skill-where="Coursework labs and straightforward interactive interface tasks." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">JS</span><span class="skill-tile__name">JavaScript</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="php" data-skill-name="PHP" data-skill-mono="PHP" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="RumahRasa and UniPass — CodeIgniter 4 CRUD and backend work." data-skill-where="Built server-side CRUD features, authentication flows and database-backed pages in coursework projects." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">PHP</span><span class="skill-tile__name">PHP</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="java" data-skill-name="Java" data-skill-mono="J" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="EZ Rental — JavaFX object-oriented coursework project." data-skill-where="Applied encapsulation, inheritance, polymorphism and abstraction in a vehicle rental system." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">J</span><span class="skill-tile__name">Java</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="dart" data-skill-name="Dart / Flutter" data-skill-mono="D" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="UniTrade and UniPass mobile frontends." data-skill-where="Built student and admin interfaces in Flutter, connecting to Firebase and REST backends." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">D</span><span class="skill-tile__name">Dart / Flutter</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="programming" data-skill-key="htmlcss" data-skill-name="HTML / CSS" data-skill-mono="&lt;&gt;" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="RumahRasa, UniPass and portfolio interface work." data-skill-where="Structured and styled web interfaces, including this exhibition portfolio." aria-pressed="true"><span class="skill-tile__icon" aria-hidden="true">&lt;&gt;</span><span class="skill-tile__name">HTML / CSS</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="database" data-skill-key="sql" data-skill-name="SQL / MySQL" data-skill-mono="SQL" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="Academic labs and projects using MySQL." data-skill-where="Designed tables, wrote queries and integrated databases with PHP applications." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">SQL</span><span class="skill-tile__name">SQL / MySQL</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="database" data-skill-key="sqlite" data-skill-name="SQLite" data-skill-mono="SQ" data-skill-badge="Academic exposure" data-skill-status="academic" data-skill-context="Introductory database work." data-skill-where="Basic experience with an embedded SQL database in academic and project contexts." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">SQ</span><span class="skill-tile__name">SQLite</span><span class="skill-tile__status"><i aria-hidden="true"></i>Academic exposure</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="git" data-skill-name="Git / GitHub" data-skill-mono="Git" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="Individual and collaborative coursework projects." data-skill-where="Used version control and commits across individual and team projects, including collaborative Git work on UniPass." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Git</span><span class="skill-tile__name">Git / GitHub</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="docker" data-skill-name="Docker Desktop" data-skill-mono="Dk" data-skill-badge="Basic exposure" data-skill-status="basic" data-skill-context="Used during AI agentic AI training." data-skill-where="Ran and explored containers during training; no production container orchestration experience is claimed yet." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Dk</span><span class="skill-tile__name">Docker Desktop</span><span class="skill-tile__status"><i aria-hidden="true"></i>Basic exposure</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="firebase" data-skill-name="Firebase" data-skill-mono="Fb" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="UniTrade mobile application backend services." data-skill-where="Used Firebase-backed services for the student marketplace application as part of coursework." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Fb</span><span class="skill-tile__name">Firebase</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="codeigniter" data-skill-name="CodeIgniter 4" data-skill-mono="CI4" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="RumahRasa and UniPass backend development." data-skill-where="Built MVC web application features with PHP and MySQL." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">CI4</span><span class="skill-tile__name">CodeIgniter 4</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="javafx" data-skill-name="JavaFX" data-skill-mono="JFX" data-skill-badge="Used in projects" data-skill-status="used" data-skill-context="EZ Rental desktop interface." data-skill-where="Developed desktop interface components for the vehicle rental system." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">JFX</span><span class="skill-tile__name">JavaFX</span><span class="skill-tile__status"><i aria-hidden="true"></i>Used in projects</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="tools" data-skill-key="bitrix" data-skill-name="Bitrix24" data-skill-mono="B24" data-skill-badge="Basic exposure" data-skill-status="basic" data-skill-context="Manual software testing exposure." data-skill-where="Recorded validation checks and compared expected versus actual results; not claimed as automated testing experience." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">B24</span><span class="skill-tile__name">Bitrix24</span><span class="skill-tile__status"><i aria-hidden="true"></i>Basic exposure</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="os" data-skill-key="ubuntu" data-skill-name="Ubuntu Linux" data-skill-mono="Ub" data-skill-badge="Basic exposure" data-skill-status="basic" data-skill-context="Virtual memory assignment." data-skill-where="Basic command-line familiarity in an academic operating-systems assignment." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Ub</span><span class="skill-tile__name">Ubuntu Linux</span><span class="skill-tile__status"><i aria-hidden="true"></i>Basic exposure</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="developing" data-skill-key="burp" data-skill-name="Burp Suite" data-skill-mono="Bp" data-skill-badge="Planned — not yet used" data-skill-status="developing" data-skill-context="Planned learning target (Milestone 2); no practical experience yet." data-skill-where="Will be learned through authorised PortSwigger Web Security Academy labs; not claimed as a current skill." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">Bp</span><span class="skill-tile__name">Burp Suite</span><span class="skill-tile__status"><i aria-hidden="true"></i>Planned — not yet used</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="developing" data-skill-key="zap" data-skill-name="OWASP ZAP" data-skill-mono="ZAP" data-skill-badge="Planned — not yet used" data-skill-status="developing" data-skill-context="Planned learning target (Milestone 2); no practical experience yet." data-skill-where="Will be practised alongside Burp Suite in authorised security testing labs." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">ZAP</span><span class="skill-tile__name">OWASP ZAP</span><span class="skill-tile__status"><i aria-hidden="true"></i>Planned — not yet used</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="developing" data-skill-key="webapi" data-skill-name="Web and API security testing" data-skill-mono="{ }" data-skill-badge="Still developing" data-skill-status="developing" data-skill-context="Planned through structured web security learning." data-skill-where="Planned first step: PortSwigger Web Security Academy foundations and organised lab notes." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">{ }</span><span class="skill-tile__name">Web and API security testing</span><span class="skill-tile__status"><i aria-hidden="true"></i>Still developing</span></button><button class="skill-tile" type="button" data-skill-tile data-skill-cat="developing" data-skill-key="owasp" data-skill-name="OWASP Top 10" data-skill-mono="T10" data-skill-badge="Still learning" data-skill-status="developing" data-skill-context="Learning priority for web application vulnerabilities." data-skill-where="Will study common risks such as broken access control, injection and authentication weaknesses; not yet practising on live targets." aria-pressed="false"><span class="skill-tile__icon" aria-hidden="true">T10</span><span class="skill-tile__name">OWASP Top 10</span><span class="skill-tile__status"><i aria-hidden="true"></i>Still learning</span></button></div>
+        <aside class="skill-feature" id="skillFeature" aria-live="polite">
+          <span class="skill-feature__icon" id="skillFeatureMono" aria-hidden="true">&lt;&gt;</span>
+          <h3 id="skillFeatureTitle">HTML / CSS</h3>
+          <p class="skill-feature__badge"><i aria-hidden="true"></i><span id="skillFeatureBadge">Used in projects</span></p>
+          <p class="skill-feature__label">Practical context</p>
+          <p class="skill-feature__text" id="skillFeatureContext">RumahRasa, UniPass and portfolio interface work.</p>
+          <p class="skill-feature__label">Where have I used it?</p>
+          <p class="skill-feature__text" id="skillFeatureWhere">Structured and styled web interfaces, including this exhibition portfolio.</p>
+        </aside>
+      </div>
+
+      <div class="vault-head" data-reveal>
+        <h3>The Skill Vault</h3>
+        <p class="vault-sub"><em>What I know. What I’ve practised. What I’ll develop.</em></p>
+      </div>
+      <div class="vault-grid" data-reveal-group><button class="vault-card" type="button" data-vault-open="vault-0" aria-haspopup="dialog" aria-controls="vault-0">
+          <span class="vault-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#v0"/></svg></span>
+          <span class="vault-card__num">01</span>
+          <span class="vault-card__title">Practical experience</span>
+          <span class="vault-card__desc">Skills I have used in projects, labs and competitions</span>
+          <span class="vault-card__meta"><span>Open · 8 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
+        </button><button class="vault-card" type="button" data-vault-open="vault-1" aria-haspopup="dialog" aria-controls="vault-1">
+          <span class="vault-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#v1"/></svg></span>
+          <span class="vault-card__num">02</span>
+          <span class="vault-card__title">Academic knowledge</span>
+          <span class="vault-card__desc">Theory from my Computer Science studies</span>
+          <span class="vault-card__meta"><span>Open · 6 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
+        </button><button class="vault-card" type="button" data-vault-open="vault-2" aria-haspopup="dialog" aria-controls="vault-2">
+          <span class="vault-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#v2"/></svg></span>
+          <span class="vault-card__num">03</span>
+          <span class="vault-card__title">Basic exposure</span>
+          <span class="vault-card__desc">Tools I have only briefly used — not claimed as proficiency</span>
+          <span class="vault-card__meta"><span>Open · 4 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
+        </button><button class="vault-card" type="button" data-vault-open="vault-3" aria-haspopup="dialog" aria-controls="vault-3">
+          <span class="vault-card__icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#v3"/></svg></span>
+          <span class="vault-card__num">04</span>
+          <span class="vault-card__title">Skills to develop</span>
+          <span class="vault-card__desc">Security areas I plan to build next</span>
+          <span class="vault-card__meta"><span>Open · 4 items</span><span class="v-arrow" aria-hidden="true">→</span></span>
+        </button></div>
 
       <div class="subhead" data-reveal><span class="comp-chip">Assignment component E</span><h3>Transferable skills and competency gaps</h3></div>
       <span class="mini-label" data-reveal>Transferable skills</span>
@@ -299,7 +255,7 @@
           <details class="gap-more">
             <summary>Compare <span aria-hidden="true">→</span></summary>
             <div class="gap-more__body">
-              <p><strong>I have now:</strong> Web and mobile projects show application structure, databases and authentication, but I have not yet tested an application for vulnerabilities in a documented way.</p>
+              <p><strong>I have now:</strong> Web and mobile projects show application structure, databases and authentication, but I have not yet tested an application for vulnerabilities in a documented way. I have not yet used Burp Suite or OWASP ZAP.</p>
               <p><strong>Gap:</strong> No practical security testing portfolio yet.</p>
               <p><strong>Next action:</strong> Complete PortSwigger labs with Burp Suite Community Edition and OWASP ZAP; write three documented lab reports.</p>
             </div>
@@ -350,7 +306,7 @@
             <span class="gal-card__badge">Conceptual cover · not a screenshot</span>
           </span>
           <span class="gal-card__bar"><span class="idx">02 / 02 / Mobile application</span><span class="name">UniTrade</span><span class="go" aria-hidden="true">↗</span></span>
-          <span class="gal-card__meta"><span>A student marketplace and service finder application developed for UniSZA students, to buy and sell items, discover services and manage marketplace ac…</span><span class="gal-card__tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">UI/UX</span></span></span>
+          <span class="gal-card__meta"><span>A Flutter and Firebase mobile application for UniSZA students — a student marketplace and service finder for buying and selling items and discovering …</span><span class="gal-card__tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">UI/UX</span></span></span>
         </button><button class="gal-card" type="button" data-project-open="proj-3" aria-haspopup="dialog" aria-label="Open LearnTrace project details">
           <span class="gal-card__visual gal-card__visual--c">
             <span class="gal-card__ring" aria-hidden="true"></span>
@@ -358,7 +314,7 @@
             <span class="gal-card__badge">Conceptual cover · not a screenshot</span>
           </span>
           <span class="gal-card__bar"><span class="idx">03 / 03 / Final Year Project</span><span class="name">LearnTrace</span><span class="go" aria-hidden="true">↗</span></span>
-          <span class="gal-card__meta"><span>A Final Year Project designed as an adaptive Mathematics learning platform for Form 4 and Form 5 students.</span><span class="gal-card__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Google Colab</span><span class="tag">Figma</span><span class="tag">Draw.io</span></span></span>
+          <span class="gal-card__meta"><span>A Final Year Project: an adaptive Mathematics learning platform designed for Form 4 and Form 5 students.</span><span class="gal-card__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Figma</span><span class="tag">Draw.io</span><span class="tag">BKT</span></span></span>
         </button><button class="gal-card" type="button" data-project-open="proj-4" aria-haspopup="dialog" aria-label="Open EZ Rental project details">
           <span class="gal-card__visual gal-card__visual--d">
             <span class="gal-card__ring" aria-hidden="true"></span>
@@ -374,7 +330,7 @@
             <span class="gal-card__badge">Conceptual cover · not a screenshot</span>
           </span>
           <span class="gal-card__bar"><span class="idx">05 / 05 / Web application</span><span class="name">RumahRasa</span><span class="go" aria-hidden="true">↗</span></span>
-          <span class="gal-card__meta"><span>A web marketplace connecting customers with home-based food sellers. Customers browse food and place orders, sellers manage listings and orders, and a…</span><span class="gal-card__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Dompdf</span><span class="tag">HTML/CSS</span></span></span>
+          <span class="gal-card__meta"><span>A home-based food marketplace built with CodeIgniter 4 and MySQL. Customers browse food listings and place orders; sellers manage listings and orders;…</span><span class="gal-card__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CRUD</span><span class="tag">HTML/CSS</span></span></span>
         </button><button class="gal-card" type="button" data-project-open="proj-6" aria-haspopup="dialog" aria-label="Open MoneyTwin AI project details">
           <span class="gal-card__visual gal-card__visual--f">
             <span class="gal-card__ring" aria-hidden="true"></span>
@@ -382,7 +338,7 @@
             <span class="gal-card__badge">Conceptual cover · not a screenshot</span>
           </span>
           <span class="gal-card__bar"><span class="idx">06 / 06 / AI finance system</span><span class="name">MoneyTwin AI</span><span class="go" aria-hidden="true">↗</span></span>
-          <span class="gal-card__meta"><span>Helps users track expenses, manage monthly budgets, monitor savings goals, analyse financial trends and receive AI-powered financial explanations.</span><span class="gal-card__tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Flowise</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></span></span>
+          <span class="gal-card__meta"><span>An AI-powered personal finance management system with financial dashboards, expense tracking, budgeting, savings goals, What-If simulation and an AI c…</span><span class="gal-card__tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Flowise</span><span class="tag">Docker</span></span></span>
         </button></div>
       </div>
       </div>
@@ -397,47 +353,31 @@
         <p class="sec-sub">Three pathways in security.</p>
         <hr class="sec-rule">
       </header>
-      <div class="career-tabs" data-tabs="career" data-reveal>
-        <div class="career-cards" role="tablist" aria-label="Career pathways"><button class="career-card" type="button" role="tab" id="car-tab-overview" aria-controls="car-panel-overview" aria-selected="false" tabindex="-1" data-career-tab="overview">
-          <span class="arch arch--career" aria-hidden="true"><span class="arch__mono">O</span></span>
-          <span class="career-card__label">Career Overview</span>
-          <span class="career-card__badge">Compare pathways</span>
-        </button><button class="career-card" type="button" role="tab" id="car-tab-path1" aria-controls="car-panel-path1" aria-selected="true" tabindex="0" data-career-tab="path1">
-          <span class="arch arch--career" aria-hidden="true"><span class="arch__mono">A</span></span>
-          <span class="career-card__label">Application Security Analyst</span>
-          <span class="career-card__badge">★ Preferred pathway</span>
-        </button><button class="career-card" type="button" role="tab" id="car-tab-path2" aria-controls="car-panel-path2" aria-selected="false" tabindex="-1" data-career-tab="path2">
-          <span class="arch arch--career" aria-hidden="true"><span class="arch__mono">V</span></span>
-          <span class="career-card__label">VAPT Analyst / Penetration Tester</span>
-          <span class="career-card__badge">Alternative pathway</span>
-        </button><button class="career-card" type="button" role="tab" id="car-tab-path3" aria-controls="car-panel-path3" aria-selected="false" tabindex="-1" data-career-tab="path3">
-          <span class="arch arch--career" aria-hidden="true"><span class="arch__mono">N</span></span>
-          <span class="career-card__label">Network Security Analyst</span>
-          <span class="career-card__badge">Alternative pathway</span>
-        </button></div>
-        <div class="career-panels"><div class="career-panel" id="car-panel-overview" role="tabpanel" aria-labelledby="car-tab-overview" hidden>
-          <p class="career-lead">Three security-related computing pathways, compared on focus, toolkit, industries and progression. Application Security Analyst is my selected career.</p>
-          <div class="table-scroll"><table class="compare"><thead><tr><th scope="col">Pathway</th><th scope="col">Focus</th><th scope="col">Core toolkit</th><th scope="col">Typical industries</th><th scope="col">Selected?</th></tr></thead><tbody><tr><th scope="row">Application Security Analyst</th><td>Finding and fixing weaknesses in applications and APIs</td><td>OWASP Top 10, Burp Suite, OWASP ZAP, secure coding, HTTP and authentication</td><td>Banking and finance, technology, e-commerce, healthcare, government, consulting</td><td class="picked">Selected</td></tr><tr><th scope="row">VAPT Analyst / Penetration Tester</th><td>Authorised simulated attacks that show what can be exploited</td><td>Assessment methodologies, Linux and scripting, security testing tools, controlled exploitation</td><td>Security consultancies, finance, government, telecommunications, cloud providers</td><td>—</td></tr><tr><th scope="row">Network Security Analyst</th><td>Monitoring and defending networks and responding to incidents</td><td>TCP/IP, VLANs, firewalls, IDS/IPS, traffic and log analysis</td><td>Telecommunications, banking, government, healthcare, education, managed security services</td><td>—</td></tr></tbody></table></div>
-        </div><div class="career-panel" id="car-panel-path1" role="tabpanel" aria-labelledby="car-tab-path1">
-          <div class="path-head"><p class="path-head__kicker">Pathway 01 · Selected career</p><h3>Application Security Analyst</h3><p class="path-summary">Finds, assesses and helps fix security weaknesses in web applications and APIs.</p></div>
-          <div class="selected-grid"><article class="sel-card"><p class="sel-card__kicker">01 — Why I selected it</p><h3>Finding weaknesses and making software safer</h3><p>I am interested in finding weaknesses in applications and helping make software more secure. I prefer examining applications, identifying weaknesses and improving their security to building new features every day. I do not yet have professional application security experience; this exhibition sets out how I am preparing for the role.</p></article><article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h3>Where my interests meet</h3><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article><article class="sel-card"><p class="sel-card__kicker">03 — Relation to my academic background</p><h3>Built on my degree and projects</h3><p>My Software Development degree and projects using PHP, CodeIgniter 4, Flutter, Java and databases show me how applications are structured, handle data and behave. That understanding helps me learn where weaknesses can arise — in input handling, authentication and data access — and lets me suggest realistic fixes.</p></article><article class="sel-card"><p class="sel-card__kicker">04 — Where network security is relevant</p><h3>Applications live on networks</h3><p>Applications exchange data across networks. Application security addresses weaknesses inside the software, such as broken access control or injection (OWASP Foundation, 2025). Network security protects the infrastructure, access and traffic around it. An organisation needs both, because a protected network can still carry an attack against a vulnerable application. Secure communication, authentication and access control are shared responsibilities between the two.</p></article><article class="sel-card"><p class="sel-card__kicker">05 — Security responsibilities involved</p><h3>What the role actually does</h3><p>Responsibilities include secure coding practices, authentication and session management, API security, data protection, identifying and documenting vulnerabilities, recommending fixes, and verifying that those fixes work. Secure software development frameworks such as the NIST SSDF build these practices into the development lifecycle (Souppaya et al., 2022).</p></article><article class="sel-card"><p class="sel-card__kicker">06 — Why this rather than daily development</p><h3>Programming still matters</h3><p>I prefer examining applications and improving their security to building new features every day. Programming stays important, because I need to read code, understand behaviour and suggest realistic fixes — not just report problems.</p></article></div>
-          <div class="detail-grid"><div class="detail-block"><h4>Responsibilities</h4><ul><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></div><div class="detail-block"><h4>Technical skills</h4><ul><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></div><div class="detail-block"><h4>Personal &amp; professional skills</h4><ul><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></div><div class="detail-block"><h4>Qualifications &amp; certifications</h4><ul><li>Degree in computing, software or cybersecurity</li><li>Example certification: Burp Suite Certified Practitioner</li><li>Example certification: CompTIA Security+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
-          <div class="detail-grid detail-grid--foot"><div class="detail-block"><h4>ResponsibilitiesTest applications and APIs for vulnerabilitiesAssess risk and prioritise findingsReport findings and recommend fixesSupport developers and retest after fixes Technical skillsWeb application and API testingOWASP Top 10Burp Suite and OWASP ZAPHTTP, databases and authenticationSecure coding principlesVulnerability assessment Personal &amp; professional skillsAnalytical thinkingClear reportingExplaining risks to developersTeamwork Qualifications &amp; certificationsDegree in computing, software or cybersecurityExample certification: Burp Suite Certified PractitionerExample certification: CompTIA Security+Certifications are examples; requirements vary by employer. Possible industries</h4><p>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</p></div><div class="detail-block"><h4>Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div></div>
-          <p class="path-source">Related NICE work role: Software Security Assessment, covering application security analysis, code reviews and vulnerability analysis reports (Cybersecurity and Infrastructure Security Agency [CISA], n.d.-b).</p>
-        </div><div class="career-panel" id="car-panel-path2" role="tabpanel" aria-labelledby="car-tab-path2" hidden>
-          <div class="path-head"><p class="path-head__kicker">Pathway 02 · Alternative pathway</p><h3>VAPT Analyst / Penetration Tester</h3><p class="path-summary">Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</p></div>
-          
-          <div class="detail-grid"><div class="detail-block"><h4>Responsibilities</h4><ul><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></div><div class="detail-block"><h4>Technical skills</h4><ul><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></div><div class="detail-block"><h4>Personal &amp; professional skills</h4><ul><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></div><div class="detail-block"><h4>Qualifications &amp; certifications</h4><ul><li>Degree in computing or cybersecurity</li><li>Example certification: CompTIA PenTest+</li><li>Example certification: OffSec Certified Professional (OSCP)</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
-          <div class="detail-grid detail-grid--foot"><div class="detail-block"><h4>ResponsibilitiesAgree scope, permission and rules of engagementScan, assess and verify vulnerabilitiesTest networks and web applicationsReport evidence and remediation Technical skillsAssessment methodologiesNetwork and web security testingLinux and scriptingSecurity testing toolsControlled exploitation Personal &amp; professional skillsEthical judgementPersistence in problem solvingTechnical report writingPresenting findings to stakeholders Qualifications &amp; certificationsDegree in computing or cybersecurityExample certification: CompTIA PenTest+Example certification: OffSec Certified Professional (OSCP)Certifications are examples; requirements vary by employer. Possible industries</h4><p>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</p></div><div class="detail-block"><h4>Career progression</h4><p>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</p></div></div>
-          <p class="path-source">Penetration testing mimics real-world attacks and requires planning and approval (Scarfone et al., 2008). The related NICE Vulnerability Analysis work role includes authorised penetration testing and remediation advice (CISA, n.d.-c).</p>
-        </div><div class="career-panel" id="car-panel-path3" role="tabpanel" aria-labelledby="car-tab-path3" hidden>
-          <div class="path-head"><p class="path-head__kicker">Pathway 03 · Alternative pathway</p><h3>Network Security Analyst</h3><p class="path-summary">Monitors and protects networks, and responds to suspicious activity.</p></div>
-          
-          <div class="detail-grid"><div class="detail-block"><h4>Responsibilities</h4><ul><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></div><div class="detail-block"><h4>Technical skills</h4><ul><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></div><div class="detail-block"><h4>Personal &amp; professional skills</h4><ul><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></div><div class="detail-block"><h4>Qualifications &amp; certifications</h4><ul><li>Degree in computing, networking or cybersecurity</li><li>Example certification: Cisco CCNA</li><li>Example certification: CompTIA CySA+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
-          <div class="detail-grid detail-grid--foot"><div class="detail-block"><h4>ResponsibilitiesMonitor traffic, alerts and logsManage and review firewall rulesInvestigate and respond to incidentsDocument events and improve controls Technical skillsTCP/IP and network protocolsVLANs and network segmentationFirewall configuration and monitoringIDS/IPSTraffic and log analysis Personal &amp; professional skillsAttention to detailCalm decision-making under pressureIncident documentationCoordination with IT teams Qualifications &amp; certificationsDegree in computing, networking or cybersecurityExample certification: Cisco CCNAExample certification: CompTIA CySA+Certifications are examples; requirements vary by employer. Possible industries</h4><p>Telecommunications, banking, government, healthcare, education and managed security service providers.</p></div><div class="detail-block"><h4>Career progression</h4><p>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</p></div></div>
-          <p class="path-source">Related NICE work role: Defensive Cybersecurity, covering analysis of network traffic anomalies, validation of intrusion detection alerts and incident documentation (CISA, n.d.-a).</p>
-        </div></div>
-      </div>
+      <div class="doors__grid career-doors" data-reveal-group><button class="door career-door" type="button" data-career-open="overview" data-reveal aria-haspopup="dialog" aria-controls="careerDialog">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-pink.png" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label"><span class="door__name">Career Overview</span></span>
+          </button><button class="door career-door" type="button" data-career-open="appsec" data-reveal aria-haspopup="dialog" aria-controls="careerDialog">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-hijau.png" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label"><span class="door__name">Application Security Analyst</span></span>
+          </button><button class="door career-door" type="button" data-career-open="vapt" data-reveal aria-haspopup="dialog" aria-controls="careerDialog">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-purple-trim.png" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label"><span class="door__name">VAPT Analyst / Penetration Tester</span></span>
+          </button><button class="door career-door" type="button" data-career-open="network" data-reveal aria-haspopup="dialog" aria-controls="careerDialog">
+            <span class="door__frame">
+              <span class="door__halo" aria-hidden="true"></span>
+              <img class="door__img" src="assets/img/doors/pintu-gold.png" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+            </span>
+            <span class="door__label"><span class="door__name">Network Security Analyst</span></span>
+          </button></div>
       </div>
     </section>
 
@@ -465,19 +405,19 @@
           <div class="milestone__arch" aria-hidden="true"><span>02</span></div>
           <p class="milestone__kicker">02 — FINAL YEAR</p>
           <h3>Develop practical security skills</h3>
-          <div class="mile-row"><h4>Main goal</h4><p>Move from reading about vulnerabilities to finding and documenting them in authorised environments.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Practise using Burp Suite Community Edition and OWASP ZAP in authorised security testing labs.</li><li>Continue learning web and API security testing.</li><li>Improve basic Python scripting and secure coding knowledge.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Apply security concepts to relevant academic or personal projects.</li><li>Record each lab with methodology, findings, impact and remediation.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Complete several beginner-level authorised security lab exercises.</li><li>Prepare at least three documented lab reports describing the vulnerability, testing approach, potential impact and recommended remediation.</li><li>Include relevant learning outcomes and reports in my professional portfolio.</li></ul></div>
+          <div class="mile-row"><h4>Main goal</h4><p>Move from reading about vulnerabilities to finding and documenting them in authorised environments.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Practise using Burp Suite Community Edition and OWASP ZAP in authorised security testing labs.</li><li>Continue learning web and API security testing.</li><li>Improve basic Python scripting and secure coding knowledge.</li><li>If accessible, begin free CompTIA Security+ preparation resources — a certification target, not yet earned.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Apply security concepts to relevant academic or personal projects.</li><li>Record each lab with methodology, findings, impact and remediation.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Complete several beginner-level authorised security lab exercises.</li><li>Prepare at least three documented lab reports describing the vulnerability, testing approach, potential impact and recommended remediation.</li><li>Include relevant learning outcomes and reports in my professional portfolio.</li><li>Produce at least three documented lab reports with vulnerability, approach, impact and remediation.</li></ul></div>
           <p class="milestone__evidence"><strong>Timeline:</strong> Final year (through 2028). <strong>Expected evidence:</strong> Three lab reports, portfolio entries and tool-practice records.</p>
         </article><article class="milestone" data-reveal>
           <div class="milestone__arch" aria-hidden="true"><span>03</span></div>
           <p class="milestone__kicker">03 — GRADUATION · Oct 2028</p>
           <h3>Prepare for the industry</h3>
-          <div class="mile-row"><h4>Main goal</h4><p>Graduate with a relevant portfolio and the practical foundation to pursue an internship or entry-level role.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Prepare a targeted CV and professional portfolio highlighting relevant projects, technical skills and security learning activities.</li><li>Continue improving practical application security skills.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Seek internship opportunities related to application security, software security, cybersecurity or VAPT.</li><li>Apply for suitable entry-level opportunities when available.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Graduate with a relevant portfolio and practical foundational knowledge.</li><li>Be prepared to pursue an internship or entry-level role related to application security.</li></ul></div>
+          <div class="mile-row"><h4>Main goal</h4><p>Graduate with a relevant portfolio and the practical foundation to pursue an internship or entry-level role.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Prepare a targeted CV and professional portfolio highlighting relevant projects, technical skills and security learning activities.</li><li>Continue improving practical application security skills.</li><li>Certification target: CompTIA Security+ after graduation (self-funded or employer-sponsored); investigate student discounts and training providers.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Seek internship opportunities related to application security, software security, cybersecurity or VAPT.</li><li>Apply for suitable entry-level opportunities when available.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Graduate with a relevant portfolio and practical foundational knowledge.</li><li>Be prepared to pursue an internship or entry-level role related to application security.</li><li>Have a Security+ study and exam plan in place and apply for at least ten relevant internship or entry-level roles.</li></ul></div>
           <p class="milestone__evidence"><strong>Timeline:</strong> Graduation — expected October 2028. <strong>Expected evidence:</strong> Targeted CV, portfolio, application log, internship offer or interview record.</p>
         </article><article class="milestone" data-reveal>
           <div class="milestone__arch" aria-hidden="true"><span>04</span></div>
           <p class="milestone__kicker">04 — EARLY CAREER</p>
           <h3>Grow as an Application Security Analyst</h3>
-          <div class="mile-row"><h4>Main goal</h4><p>Develop into a competent Application Security Analyst, then progress towards a senior position.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Continue professional development through practical training and relevant certifications based on employer requirements.</li><li>Build experience in web application and API security.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Gain supervised industry experience in application security or a related cybersecurity role.</li><li>Participate in vulnerability assessment, security testing, secure code review and remediation activities according to job responsibilities.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Develop into a competent Application Security Analyst.</li><li>Progress towards a Senior Application Security Analyst or Application Security Specialist position after gaining sufficient professional experience.</li></ul></div>
+          <div class="mile-row"><h4>Main goal</h4><p>Develop into a competent Application Security Analyst, then progress towards a senior position.</p></div><div class="mile-row"><h4>Learning activities</h4><ul class="dot-list"><li>Continue professional development through practical training and relevant certifications based on employer requirements.</li><li>Build experience in web application and API security.</li><li>Later certification target: Burp Suite Certified Practitioner or an equivalent practical application-security certification when employer-supported.</li></ul></div><div class="mile-row"><h4>Practical actions</h4><ul class="dot-list"><li>Gain supervised industry experience in application security or a related cybersecurity role.</li><li>Participate in vulnerability assessment, security testing, secure code review and remediation activities according to job responsibilities.</li></ul></div><div class="mile-row"><h4>Measurable outcomes</h4><ul class="dot-list"><li>Develop into a competent Application Security Analyst.</li><li>Progress towards a Senior Application Security Analyst or Application Security Specialist position after gaining sufficient professional experience.</li></ul></div>
           <p class="milestone__evidence"><strong>Timeline:</strong> Early career — first 1–3 years after graduation. <strong>Expected evidence:</strong> Employment record, agreed objectives and appraisal, certifications as required by the employer.</p>
         </article></div>
       </div>
@@ -492,19 +432,25 @@
         <p class="sec-sub">Developments shaping application security.</p>
         <hr class="sec-rule">
       </header>
-      <p class="future-lead" data-reveal>Four developments I am watching as I prepare for application security work — and what each means for the role.</p>
+      <p class="future-lead" data-reveal>Six developments I am watching as I prepare for application security work — and what each means for the role and the skills I should build.</p>
       <div class="accordion"><details class="acc" data-reveal>
-          <summary class="acc__summary"><span class="acc__num">01</span><span class="acc__title">Web and API security</span><span class="acc__icon" aria-hidden="true"></span></summary>
-          <div class="acc__body"><p><strong>What is changing:</strong> Many applications exchange data through APIs, making API security an important part of application security.</p><p><strong>How it may change the role:</strong> More assessment work will focus on API authentication, authorisation and data exposure, alongside web interfaces.</p><p><strong>New skills required:</strong> HTTP and API testing, authentication and access-control analysis, documented API testing.</p><p><strong>My plan:</strong> Study HTTP and API testing in authorised labs.</p><p><strong>Why it matters:</strong> the applications I build and use depend on APIs, and the OWASP Top 10 highlights broken access control as a leading risk (OWASP Foundation, 2025).</p></div>
+          <summary class="acc__summary"><span class="acc__num">01</span><span class="acc__title">AI-assisted security testing</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> Security teams increasingly use AI assistants to help review code, summarise findings and draft repeatable tests, while AI features inside applications introduce new risks addressed by NIST's SSDF community profile for generative AI (Booth et al., 2024).</p><p><strong>How it may change the role:</strong> Analysts will spend less time on routine checks and more on validating AI suggestions, judging false positives and assessing AI-enabled features.</p><p><strong>New skills required:</strong> Critical validation of tool output, secure code review, awareness of AI-specific risks such as prompt injection and data leakage, and clear documentation.</p><p><strong>My plan:</strong> Learn to verify AI-generated findings against evidence, study the NIST SP 800-218A practices, and keep human-reviewed notes for every lab.</p><p><strong>Why it matters:</strong> Efficiency gains only help if findings stay accurate, and my interest in artificial intelligence makes this a natural area to develop.</p></div>
         </details><details class="acc" data-reveal>
-          <summary class="acc__summary"><span class="acc__num">02</span><span class="acc__title">Secure software development</span><span class="acc__icon" aria-hidden="true"></span></summary>
-          <div class="acc__body"><p><strong>What is changing:</strong> The NIST Secure Software Development Framework (SP 800-218) builds security practices into the development lifecycle rather than adding them at the end (Souppaya et al., 2022).</p><p><strong>How it may change the role:</strong> Analysts will work earlier with developers — during design and code review — to prevent vulnerabilities instead of only finding them later.</p><p><strong>New skills required:</strong> Secure coding practices and secure code review.</p><p><strong>My plan:</strong> Apply secure coding practices to my projects and document the review.</p><p><strong>Why it matters:</strong> it matches my software development background and is one of my identified competency gaps.</p></div>
+          <summary class="acc__summary"><span class="acc__num">02</span><span class="acc__title">Cloud-native application security</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> Applications are increasingly deployed as containers and microservices in cloud environments; NIST SP 800-190 sets out container security guidance across the application lifecycle (Souppaya &amp; Morello, 2017).</p><p><strong>How it may change the role:</strong> Analysts will need to assess cloud configuration, container images, identity and secrets alongside application code.</p><p><strong>New skills required:</strong> Container and image security basics, cloud identity and access management, configuration review, and a working understanding of Docker.</p><p><strong>My plan:</strong> Build on my basic Docker exposure by containerising a small project, then reviewing image and configuration hygiene in a controlled environment and studying cloud security fundamentals.</p><p><strong>Why it matters:</strong> Many applications I build already run in containers, so application security increasingly includes the deployment environment.</p></div>
         </details><details class="acc" data-reveal>
-          <summary class="acc__summary"><span class="acc__num">03</span><span class="acc__title">Vulnerability management</span><span class="acc__icon" aria-hidden="true"></span></summary>
-          <div class="acc__body"><p><strong>What is changing:</strong> The OWASP Top 10:2025 highlights risks such as broken access control and injection (OWASP Foundation, 2025), keeping continuous vulnerability management central to the role.</p><p><strong>How it may change the role:</strong> More emphasis on finding, prioritising and explaining risk — then retesting fixes rather than only reporting issues.</p><p><strong>New skills required:</strong> Vulnerability assessment, clear risk communication and remediation verification.</p><p><strong>My plan:</strong> Practise finding, reporting and retesting these vulnerabilities in authorised labs.</p><p><strong>Why it matters:</strong> this is the core of the role I have selected.</p></div>
+          <summary class="acc__summary"><span class="acc__num">03</span><span class="acc__title">API security</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> Applications exchange data through APIs; OWASP Top 10:2025 continues to rank broken access control as a leading risk (OWASP Foundation, 2025), and API endpoints expose authentication and authorisation logic directly.</p><p><strong>How it may change the role:</strong> More assessment work will focus on REST endpoints, tokens, authentication, authorisation and data exposure beyond the browser interface.</p><p><strong>New skills required:</strong> HTTP and REST API testing, authentication and authorisation analysis, input validation, and reviewing API documentation.</p><p><strong>My plan:</strong> Study API security risks alongside the OWASP Top 10 and practise on authorised labs, using my REST API integration experience from UniPass to reason about endpoints safely.</p><p><strong>Why it matters:</strong> My projects already integrate REST APIs, so API security is a direct extension of my software development background.</p></div>
         </details><details class="acc" data-reveal>
-          <summary class="acc__summary"><span class="acc__num">04</span><span class="acc__title">AI-related application risks</span><span class="acc__icon" aria-hidden="true"></span></summary>
-          <div class="acc__body"><p><strong>What is changing:</strong> NIST SP 800-218A sets out secure software development practices for generative AI and dual-use foundation models (Booth et al., 2024).</p><p><strong>How it may change the role:</strong> Applications increasingly include AI features, introducing new application risks that analysts will need to assess alongside traditional ones.</p><p><strong>New skills required:</strong> Understanding secure development practices for AI features and the new risks they bring.</p><p><strong>My plan:</strong> Learn the risks of AI features in applications and how secure development practices apply to them.</p><p><strong>Why it matters:</strong> my interest in artificial intelligence makes this a natural area to grow into.</p></div>
+          <summary class="acc__summary"><span class="acc__num">04</span><span class="acc__title">DevSecOps</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> Security is moving into the development pipeline, with automated checks, dependency scanning and secure configuration built into continuous integration; NIST SSDF recommends integrating security practices throughout the lifecycle (Souppaya et al., 2022).</p><p><strong>How it may change the role:</strong> Analysts will work more closely with developers and operations, reviewing pipeline findings and helping automate checks rather than only testing at the end.</p><p><strong>New skills required:</strong> Git and GitHub workflows, CI/CD concepts, dependency and secret scanning, secure configuration, and collaborative reporting.</p><p><strong>My plan:</strong> Use Git and GitHub in coursework to practise secure commit habits, learn how automated scanning fits a CI pipeline, and document a small secure workflow.</p><p><strong>Why it matters:</strong> I already use Git and GitHub; understanding DevSecOps makes security advice practical for development teams.</p></div>
+        </details><details class="acc" data-reveal>
+          <summary class="acc__summary"><span class="acc__num">05</span><span class="acc__title">Secure software development</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> The NIST Secure Software Development Framework (SP 800-218) describes practices to reduce vulnerability risk across the software lifecycle (Souppaya et al., 2022), supported by the community profile for AI and dual-use foundation models (Booth et al., 2024).</p><p><strong>How it may change the role:</strong> Application security analysts will be involved earlier — in requirements, design, code review and verification — instead of only finding issues after release.</p><p><strong>New skills required:</strong> Secure coding practices, threat modelling basics, secure code review, verification and remediation support.</p><p><strong>My plan:</strong> Apply a secure-coding checklist to a personal project and document the changes, and practise code review using OWASP guidance.</p><p><strong>Why it matters:</strong> My software development degree gives me a foundation to build security into design early, and this closes my secure development competency gap.</p></div>
+        </details><details class="acc" data-reveal>
+          <summary class="acc__summary"><span class="acc__num">06</span><span class="acc__title">Increasing cybersecurity threats</span><span class="acc__icon" aria-hidden="true"></span></summary>
+          <div class="acc__body"><p><strong>What is changing:</strong> Attackers continue to target common weaknesses such as broken access control and injection (OWASP Foundation, 2025), while organisations face pressure to monitor, prioritise and remediate faster.</p><p><strong>How it may change the role:</strong> Demand for application security skills will continue, and analysts must keep up to date, prioritise risk and communicate clearly under time pressure.</p><p><strong>New skills required:</strong> Continuous learning, risk prioritisation, incident-aware communication, evidence-based reporting and retesting fixes.</p><p><strong>My plan:</strong> Follow OWASP updates and security advisories, keep a learning log, and practise writing clear vulnerability reports with impact and remediation.</p><p><strong>Why it matters:</strong> Threats evolve faster than a course syllabus, so consistent, current practice is essential for a trusted security role.</p></div>
         </details></div>
       </div>
     </section>
@@ -585,7 +531,7 @@
             </div>
           </article></div>
         </div><div class="ev-group" data-ev-group="certifications" data-reveal-group>
-          <div class="ev-group__head"><h3>Certifications &amp; professional training</h3><p>Short courses and training that build AI literacy, discipline and professional awareness.</p></div>
+          <div class="ev-group__head"><h3>Certificates and training</h3><p>Short courses and training that build AI literacy, discipline and professional awareness.</p></div>
           <div class="ev-grid"><article class="ev-card" data-reveal>
             <div class="ev-card__media"><span class="init" aria-hidden="true">G</span><span class="media-label">Certificate pending</span></div>
             <div class="ev-card__body">
@@ -644,7 +590,7 @@
             </div>
           </article></div>
         </div><div class="ev-group" data-ev-group="leadership" data-reveal-group>
-          <div class="ev-group__head"><h3>Leadership &amp; community engagement</h3><p>Roles and service that demonstrate responsibility, organisation and financial management.</p></div>
+          <div class="ev-group__head"><h3>Leadership and extracurricular</h3><p>Roles and service that demonstrate responsibility, organisation and financial management.</p></div>
           <div class="ev-grid"><article class="ev-card" data-reveal>
             <div class="ev-card__media"><span class="init" aria-hidden="true">D</span><span class="media-label">Photo pending</span></div>
             <div class="ev-card__body">
@@ -711,7 +657,7 @@
             </div>
           </article></div>
         </div><div class="ev-group" data-ev-group="projects" data-reveal-group>
-          <div class="ev-group__head"><h3>Project evidence</h3><p>Screenshots that will show the six projects described in Section 04 and the skills they demonstrate.</p></div>
+          <div class="ev-group__head"><h3>Project screenshots</h3><p>Screenshots that will show the six projects described in Section 04 and the skills they demonstrate.</p></div>
           <div class="ev-grid"><article class="ev-card" data-reveal>
             <div class="ev-card__media"><span class="init" aria-hidden="true">U</span><span class="media-label">Screenshot pending</span></div>
             <div class="ev-card__body">
@@ -762,7 +708,7 @@
             </div>
           </article></div>
         </div><div class="ev-group" data-ev-group="other" data-reveal-group>
-          <div class="ev-group__head"><h3>Professional profile</h3><p>Documents for employers and professional networks. These are not yet available.</p></div>
+          <div class="ev-group__head"><h3>Other supporting documents</h3><p>Professional profile documents and career research that support the portfolio. None has been supplied yet — each card records what is still to be collected.</p></div>
           <div class="ev-grid"><article class="ev-card" data-reveal>
             <div class="ev-card__media"><span class="init" aria-hidden="true">R</span><span class="media-label">Not available yet</span></div>
             <div class="ev-card__body">
@@ -779,10 +725,7 @@
               <p>To be added. No profile URL has been supplied.</p>
               <p class="ev-card__shows"><strong>Shows:</strong> professional presence and networking, once created.</p>
             </div>
-          </article></div>
-        </div><div class="ev-group" data-ev-group="other" data-reveal-group>
-          <div class="ev-group__head"><h3>Career research</h3><p>The job-market research behind Section 05 and Section 07. These items have not been collected yet.</p></div>
-          <div class="ev-grid"><article class="ev-card" data-reveal>
+          </article><article class="ev-card" data-reveal>
             <div class="ev-card__media"><span class="init" aria-hidden="true">J</span><span class="media-label">Not yet collected</span></div>
             <div class="ev-card__body">
               <p class="ev-card__meta">Application Security Analyst roles</p>
@@ -830,8 +773,8 @@
         <hr class="sec-rule">
       </header>
       <h3 class="sub-serif" data-reveal>References</h3>
-      <ol class="refs" data-reveal><li>Booth, H., Souppaya, M., Vassilev, A., Ogata, M., Stanley, M., &amp; Scarfone, K. (2024). <i>Secure software development practices for generative AI and dual-use foundation models: An SSDF community profile</i> (NIST SP 800-218A). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-218A">https://doi.org/10.6028/NIST.SP.800-218A</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-a). <i>Defensive cybersecurity</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity">https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-b). <i>Software security assessment</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/software-security-assessment">https://niccs.cisa.gov/tools/nice-framework/work-role/software-security-assessment</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-c). <i>Vulnerability analysis</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis">https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis</a></li><li>OWASP Foundation. (2025). <i>OWASP Top 10:2025</i>. <a class="doi" href="https://owasp.org/Top10/2025/">https://owasp.org/Top10/2025/</a></li><li>Scarfone, K., Souppaya, M., Cody, A., &amp; Orebaugh, A. (2008). <i>Technical guide to information security testing and assessment</i> (NIST Special Publication 800-115). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-115">https://doi.org/10.6028/NIST.SP.800-115</a></li><li>Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <i>Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities</i> (NIST SP 800-218). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-218">https://doi.org/10.6028/NIST.SP.800-218</a></li></ol>
-      <p class="refs-note" data-reveal>APA 7th edition. Room 05 cites CISA (n.d.-a, n.d.-b, n.d.-c) for NICE work-role descriptions and Scarfone et al. (2008) for security testing and assessment. Room 07 cites Souppaya et al. (2022), OWASP Foundation (2025) and Booth et al. (2024).</p>
+      <ol class="refs" data-reveal><li>Booth, H., Souppaya, M., Vassilev, A., Ogata, M., Stanley, M., &amp; Scarfone, K. (2024). <i>Secure software development practices for generative AI and dual-use foundation models: An SSDF community profile</i> (NIST SP 800-218A). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-218A">https://doi.org/10.6028/NIST.SP.800-218A</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-a). <i>Defensive cybersecurity</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity">https://niccs.cisa.gov/tools/nice-framework/work-role/defensive-cybersecurity</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-b). <i>Software security assessment</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/software-security-assessment">https://niccs.cisa.gov/tools/nice-framework/work-role/software-security-assessment</a></li><li>Cybersecurity and Infrastructure Security Agency. (n.d.-c). <i>Vulnerability analysis</i>. National Initiative for Cybersecurity Careers and Studies. <a class="doi" href="https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis">https://niccs.cisa.gov/tools/nice-framework/work-role/vulnerability-analysis</a></li><li>OWASP Foundation. (2025). <i>OWASP Top 10:2025</i>. <a class="doi" href="https://owasp.org/Top10/2025/">https://owasp.org/Top10/2025/</a></li><li>Scarfone, K., Souppaya, M., Cody, A., &amp; Orebaugh, A. (2008). <i>Technical guide to information security testing and assessment</i> (NIST SP 800-115). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-115">https://doi.org/10.6028/NIST.SP.800-115</a></li><li>Souppaya, M., &amp; Morello, J. (2017). <i>Application container security guide</i> (NIST SP 800-190). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-190">https://doi.org/10.6028/NIST.SP.800-190</a></li><li>Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <i>Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities</i> (NIST SP 800-218). National Institute of Standards and Technology. <a class="doi" href="https://doi.org/10.6028/NIST.SP.800-218">https://doi.org/10.6028/NIST.SP.800-218</a></li></ol>
+      <p class="refs-note" data-reveal>APA 7th edition. Room 05 cites CISA (n.d.-a, n.d.-b, n.d.-c) for NICE work-role descriptions and Scarfone et al. (2008) for security testing and assessment. Room 07 cites Souppaya and Morello (2017), Souppaya et al. (2022), OWASP Foundation (2025) and Booth et al. (2024).</p>
       </div>
     </section>
   </main>
@@ -884,7 +827,7 @@
       <h2 class="proj-dialog__title" id="projTitle-1">UniPass</h2>
       <p class="proj-dialog__sub">University Vehicle Access Management System</p>
       <div class="proj-dialog__tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">REST API</span><span class="tag">Git</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>A university vehicle access management system designed to streamline vehicle registration, digital sticker verification, fine management and appeal processes within the university campus.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To streamline vehicle registration, sticker verification, fines and appeals.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Collaborated with team members throughout development: frontend, backend, database management, RESTful API integration, system testing, and version control with Git and GitHub.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Vehicle registration and management</li><li>Digital vehicle sticker verification</li><li>Fine management and record tracking</li><li>Simulated payment and appeal management</li><li>Role-based access for different users</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Mobile frontend: Flutter, Dart · Backend: CodeIgniter 4, PHP · Database: MySQL · API: RESTful APIs, HTTP requests · Environment: XAMPP · Version control: Git, GitHub</p></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>A university vehicle access management system designed to streamline vehicle registration, digital sticker verification, fine management and appeal processes within the university campus.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To streamline vehicle registration, sticker verification, fines and appeals.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Collaborated with team members throughout development: frontend, backend, database management, RESTful API integration, system testing, and version control with Git and GitHub.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Vehicle registration and management</li><li>Digital vehicle sticker verification</li><li>Fine management and record tracking</li><li>Simulated payment and appeal management</li><li>Role-based access for different users</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Mobile frontend: Flutter, Dart · Backend: CodeIgniter 4, PHP · Database: MySQL · API: RESTful APIs, HTTP requests · Version control: Git, GitHub</p></div>
     </div>
   </dialog>  <dialog class="proj-dialog" id="proj-2" aria-labelledby="projTitle-2">
     <div class="proj-dialog__panel">
@@ -893,16 +836,16 @@
       <h2 class="proj-dialog__title" id="projTitle-2">UniTrade</h2>
       <p class="proj-dialog__sub">Student Marketplace and Service Finder</p>
       <div class="proj-dialog__tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">UI/UX</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>A student marketplace and service finder application developed for UniSZA students, to buy and sell items, discover services and manage marketplace activities.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To give UniSZA students one platform for items, services and marketplace activities.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Contributed to UI design and frontend development for student and administrator interfaces, including authentication screens, marketplace listings, service advertisements, payment interfaces, order management, student profiles and the admin dashboard.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>User login and registration</li><li>Marketplace browsing, product listings and image uploads</li><li>Service advertisement creation and browsing</li><li>Payment interface and receipt generation</li><li>Purchase history and order details</li><li>Student profile and saved items</li><li>Admin dashboard with platform statistics</li><li>User management and listing/service approval</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Mobile application: Flutter, Dart · Backend services: Firebase · Development focus: UI/UX design and frontend</p></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>A Flutter and Firebase mobile application for UniSZA students — a student marketplace and service finder for buying and selling items and discovering services.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To give UniSZA students one platform to buy and sell items and discover services.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>UI/UX design and frontend development for the student and administrator interfaces.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Student login and registration</li><li>Marketplace browsing and product listings</li><li>Service advertisement browsing</li><li>Student profile</li><li>Admin dashboard and user management</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Mobile application: Flutter, Dart · Backend services: Firebase · Development focus: UI/UX design and frontend</p></div>
     </div>
   </dialog>  <dialog class="proj-dialog" id="proj-3" aria-labelledby="projTitle-3">
     <div class="proj-dialog__panel">
       <button class="proj-dialog__close" type="button" data-project-close aria-label="Close project details">Close <span aria-hidden="true">✕</span></button>
-      <p class="proj-dialog__kicker">03 / 03 / Final Year Project <span class="status-chip">Design &amp; early development</span></p>
+      <p class="proj-dialog__kicker">03 / 03 / Final Year Project <span class="status-chip">Design stage — not yet a working prototype</span></p>
       <h2 class="proj-dialog__title" id="projTitle-3">LearnTrace</h2>
       <p class="proj-dialog__sub">Adaptive Mathematics Learning Platform using Bayesian Knowledge Tracing</p>
-      <div class="proj-dialog__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Google Colab</span><span class="tag">Figma</span><span class="tag">Draw.io</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>A Final Year Project designed as an adaptive Mathematics learning platform for Form 4 and Form 5 students.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To estimate knowledge mastery using Bayesian Knowledge Tracing (BKT) and provide personalised learning recommendations.</p></div><div class="proj-dialog__block"><h3>Current development status</h3><p>Design and early development preparation. Prepared: system requirements, system architecture, ERD, Data Flow Diagrams and UI mockups. BKT and Expectation–Maximisation parameter estimation explored using the Eedi NeurIPS 2020 dataset.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p class="to-confirm">Contribution details to be confirmed — no contribution statement has been supplied for this project yet.</p></div><div class="proj-dialog__block"><h3>Planned features (not yet completed)</h3><ul class="dot-list"><li>Student, teacher and administrator management</li><li>Mathematics quizzes and response tracking</li><li>BKT-based mastery estimation</li><li>Intelligent Study Planner</li><li>AI Mathematics Assistant</li><li>AI-generated Mathematics questions</li></ul></div><div class="proj-dialog__block"><h3>Tools and technologies</h3><p>Visual Studio Code · Python · MySQL · Google Colab (BKT experiments) · Eedi NeurIPS 2020 dataset · Figma (UI/UX) · Draw.io (modelling) · Google Chrome (testing) · External AI API (AI integration)</p></div>
+      <div class="proj-dialog__tags"><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">Figma</span><span class="tag">Draw.io</span><span class="tag">BKT</span></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>A Final Year Project: an adaptive Mathematics learning platform designed for Form 4 and Form 5 students.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To explore how Bayesian Knowledge Tracing (BKT) can estimate knowledge mastery and support adaptive learning recommendations.</p></div><div class="proj-dialog__block"><h3>Current development status</h3><p>Design stage — not yet a completed working prototype. Completed so far: requirements, system architecture, ERD, Data Flow Diagrams (DFD) and UI mockups.</p></div><div class="proj-dialog__block"><h3>My role</h3><p>Final Year Project — prepared the requirements, architecture, ERD, DFD and UI mockups to define the proposed platform. No working prototype or evaluation results exist yet.</p></div><div class="proj-dialog__block"><h3>Planned features (not yet completed)</h3><ul class="dot-list"><li>Student, teacher and administrator accounts</li><li>Mathematics quizzes and response tracking</li><li>BKT-based mastery estimation</li><li>Adaptive learning recommendations</li><li>Study planner and AI assistant</li></ul></div><div class="proj-dialog__block"><h3>Design tools</h3><p>Figma (UI mockups) · Draw.io (ERD, DFD and architecture) · Python and MySQL proposed for future development</p></div>
     </div>
   </dialog>  <dialog class="proj-dialog" id="proj-4" aria-labelledby="projTitle-4">
     <div class="proj-dialog__panel">
@@ -911,16 +854,16 @@
       <h2 class="proj-dialog__title" id="projTitle-4">EZ Rental</h2>
       <p class="proj-dialog__sub">Vehicle Rental Management System</p>
       <div class="proj-dialog__tags"><span class="tag">Java</span><span class="tag">JavaFX</span><span class="tag">NetBeans</span><span class="tag">OOP</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>A Java-based vehicle rental system where customers select cars or motorcycles, choose models, set rental dates and times, and get the cost calculated from duration and hourly rates.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To let customers book a vehicle with automatically calculated duration and cost.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p class="to-confirm">Contribution details to be confirmed — no contribution statement has been supplied for this project yet.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Car or motorcycle category selection</li><li>Model selection with images</li><li>Customer information input</li><li>Rental date and time selection</li><li>Automatic duration and cost calculation</li><li>Booking summary and receipt</li></ul></div><div class="proj-dialog__block"><h3>Technical implementation</h3><ul class="dot-list"><li>Encapsulation: private booking attributes with getter methods</li><li>Inheritance: common properties from an abstract Vehicle superclass</li><li>Polymorphism: method overriding in Car and Motorcycle</li><li>Abstraction: abstract class with calculatePrice()</li><li>Main classes: Vehicle, Car, Motorcycle, Booking, RentalSystem</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Java · JavaFX · NetBeans · Object-Oriented Programming</p></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>A Java-based vehicle rental system where customers select cars or motorcycles, choose models, set rental dates and times, and get the cost calculated from duration and hourly rates.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To let customers book a vehicle with automatically calculated duration and cost.</p></div><div class="proj-dialog__block"><h3>Scope and involvement</h3><p>Java and JavaFX object-oriented coursework project covering vehicle selection, booking, rental duration, automatic cost calculation and booking receipts. No separate individual contribution statement was supplied.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Car or motorcycle category selection</li><li>Model selection with images</li><li>Customer information input</li><li>Rental date and time selection</li><li>Automatic duration and cost calculation</li><li>Booking summary and receipt</li></ul></div><div class="proj-dialog__block"><h3>Technical implementation</h3><ul class="dot-list"><li>Encapsulation: private booking attributes with getter methods</li><li>Inheritance: common properties from an abstract Vehicle superclass</li><li>Polymorphism: method overriding in Car and Motorcycle</li><li>Abstraction: abstract class with calculatePrice()</li><li>Main classes: Vehicle, Car, Motorcycle, Booking, RentalSystem</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Java · JavaFX · NetBeans · Object-Oriented Programming</p></div>
     </div>
   </dialog>  <dialog class="proj-dialog" id="proj-5" aria-labelledby="projTitle-5">
     <div class="proj-dialog__panel">
       <button class="proj-dialog__close" type="button" data-project-close aria-label="Close project details">Close <span aria-hidden="true">✕</span></button>
-      <p class="proj-dialog__kicker">05 / 05 / Web application <span class="status-chip">Deployed online</span></p>
+      <p class="proj-dialog__kicker">05 / 05 / Web application <span class="status-chip">Coursework project</span></p>
       <h2 class="proj-dialog__title" id="projTitle-5">RumahRasa</h2>
       <p class="proj-dialog__sub">Home-Based Food Marketplace</p>
-      <div class="proj-dialog__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Dompdf</span><span class="tag">HTML/CSS</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>A web marketplace connecting customers with home-based food sellers. Customers browse food and place orders, sellers manage listings and orders, and administrators oversee users, products, transactions and platform activity.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To connect customers with home-based food sellers.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Contributed to full-stack development with CodeIgniter 4 and PHP: customer, seller and admin functions including authentication, CRUD, cart, checkout, order management, dashboards, revenue tracking and PDF receipts. Also participated in database configuration and online deployment.</p></div><div class="proj-dialog__block"><h3>Customer features</h3><ul class="dot-list"><li>Registration and login</li><li>Food browsing and searching</li><li>Cart and quantity management</li><li>Checkout and order placement</li><li>Order history and PDF receipts</li></ul></div><div class="proj-dialog__block"><h3>Seller features</h3><ul class="dot-list"><li>Food listing CRUD</li><li>Order management and status updates</li><li>Dashboard of listings, orders and sales revenue</li></ul></div><div class="proj-dialog__block"><h3>Admin and revenue</h3><ul class="dot-list"><li>Platform statistics dashboard</li><li>User, listing and order management with search</li><li>Deletion restricted for records tied to existing orders</li><li>10% platform commission, shown on Admin and Seller dashboards</li></ul></div><div class="proj-dialog__block"><h3>Deployment</h3><p>Application and MySQL database configured for online access and deployed using Once A Month Hosting.</p></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Frontend: HTML5, CSS3, JavaScript · Backend: PHP, CodeIgniter 4 (MVC) · Database: MySQL, phpMyAdmin · PDF: Dompdf · Environment: XAMPP, Visual Studio Code · Hosting: Once A Month Hosting</p></div>
+      <div class="proj-dialog__tags"><span class="tag">CodeIgniter 4</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CRUD</span><span class="tag">HTML/CSS</span></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>A home-based food marketplace built with CodeIgniter 4 and MySQL. Customers browse food listings and place orders; sellers manage listings and orders; administrators oversee the platform.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To connect customers with home-based food sellers through an online marketplace.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Full-stack CRUD features for customers, sellers and administrators, covering food listings, cart, orders, seller management and the admin dashboard.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Food listings and browsing</li><li>Cart and order placement</li><li>Customer account features</li><li>Seller management and order updates</li><li>Admin dashboard with user, listing and order management</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Backend: PHP, CodeIgniter 4 (MVC) · Database: MySQL · Frontend: HTML, CSS, JavaScript</p></div>
     </div>
   </dialog>  <dialog class="proj-dialog" id="proj-6" aria-labelledby="projTitle-6">
     <div class="proj-dialog__panel">
@@ -928,92 +871,168 @@
       <p class="proj-dialog__kicker">06 / 06 / AI finance system <span class="status-chip">Completed prototype</span></p>
       <h2 class="proj-dialog__title" id="projTitle-6">MoneyTwin AI</h2>
       <p class="proj-dialog__sub">AI-Powered Personal Finance Management System</p>
-      <div class="proj-dialog__tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Flowise</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
-      <div class="proj-dialog__block"><h3>Overview</h3><p>Helps users track expenses, manage monthly budgets, monitor savings goals, analyse financial trends and receive AI-powered financial explanations.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To help Malaysian students and young working adults understand and manage their finances.</p></div><div class="proj-dialog__block"><h3>Development context</h3><p>Developed by a two-member team. Both members worked together on all parts using one shared development laptop.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Worked closely with one team member; we jointly contributed to frontend, backend, financial management features and AI integration.</p></div><div class="proj-dialog__block"><h3>Areas of contribution</h3><ul class="dot-list"><li>AI-assisted development: used GigaLab to generate, refine and test components (dashboard, expense tracker, What-If simulation)</li><li>Frontend: React, Vite and TypeScript interface</li><li>Financial features: transactions, budgets and savings goals</li><li>AI chatbot: Flowise workflows, REST API integration, Document Store references and response testing</li><li>AI agent: explored Hermes Agent and Telegram integration in workshop activities</li></ul></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Expense and transaction tracking</li><li>Monthly budget management</li><li>Savings goal monitoring</li><li>Dashboard and spending summaries</li><li>What-If financial simulation</li><li>AI personal finance chatbot</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>AI-assisted development: GigaLab · Frontend: React, Vite, TypeScript · Backend: Python, FastAPI · Database: SQLite, PostgreSQL · Chatbot: Flowise · Agent: Hermes Agent, Telegram · Migration: Alembic · Containers: Docker Compose · Testing: Pytest</p></div>
+      <div class="proj-dialog__tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Flowise</span><span class="tag">Docker</span></div>
+      <div class="proj-dialog__block"><h3>Overview</h3><p>An AI-powered personal finance management system with financial dashboards, expense tracking, budgeting, savings goals, What-If simulation and an AI chatbot.</p></div><div class="proj-dialog__block"><h3>Project objective</h3><p>To help Malaysian students and young working adults understand and manage their personal finances.</p></div><div class="proj-dialog__block"><h3>Development context</h3><p>A team project developed collaboratively by two members.</p></div><div class="proj-dialog__block"><h3>My contribution</h3><p>Joint contribution with my team member across the financial dashboards, expense tracking, budgeting, savings goals, What-If simulation and AI chatbot integration using Flowise.</p></div><div class="proj-dialog__block"><h3>Main features</h3><ul class="dot-list"><li>Financial dashboards</li><li>Expense tracking</li><li>Budgeting</li><li>Savings goals</li><li>What-If simulation</li><li>AI chatbot integration using Flowise</li></ul></div><div class="proj-dialog__block"><h3>Technologies used</h3><p>Frontend: React, Vite, TypeScript · Backend: Python, FastAPI · Database: SQLite, PostgreSQL · AI integration: Flowise · Containers: Docker</p></div>
     </div>
   </dialog>
 
-  <dialog class="door-dialog" id="door-identity" aria-labelledby="door-identity-title">
-    <div class="door-dialog__panel">
-      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
-      <div class="door-dialog__visual" aria-hidden="true">
-        <span class="door-dialog__light"></span>
-        <img class="door-dialog__door" src="assets/img/doors/pintu-pink.png" alt="" width="1024" height="1536">
-      </div>
-      <div class="door-dialog__body">
-        <p class="door-dialog__kicker">Door 01 <span aria-hidden="true">·</span> Rooms 01 – 02 <span aria-hidden="true">·</span> Pintu Pink</p>
-        <h2 class="door-dialog__title" id="door-identity-title">The Identity</h2>
-        <p class="door-dialog__sub">The person behind the work, and the academic journey that shaped it.</p>
-        <ol class="door-sections">
-          <li><a href="#room-1"><span class="door-sections__num">01</span><span class="door-sections__text"><strong>About me</strong><em>The person behind the work.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-2"><span class="door-sections__num">02</span><span class="door-sections__text"><strong>Academic Background</strong><em>My academic journey.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-        </ol>
-        <p class="door-dialog__note">Choose a room to step inside.</p>
-      </div>
+  <dialog class="proj-dialog vault-dialog" id="vault-0" aria-labelledby="vaultTitle-0">
+    <div class="proj-dialog__panel">
+      <button class="proj-dialog__close" type="button" data-project-close aria-label="Close skill vault details">Close <span aria-hidden="true">✕</span></button>
+      <p class="proj-dialog__kicker">The Skill Vault · 01</p>
+      <h2 class="proj-dialog__title" id="vaultTitle-0">Practical experience</h2>
+      <p class="proj-dialog__sub">Skills I have used in projects, labs and competitions</p>
+      <ul class="dot-list vault-dialog__list"><li><strong>Python</strong> — Top Coder competition and academic work</li><li><strong>JavaScript</strong> — academic labs and simple applications</li><li><strong>PHP</strong> — CRUD operations (RumahRasa, UniPass)</li><li><strong>Java</strong> — object-oriented coursework (EZ Rental)</li><li><strong>Dart and Flutter</strong> — UniTrade mobile application</li><li><strong>HTML and CSS</strong> — website and interface development</li><li><strong>SQL and MySQL</strong> — academic labs and projects</li><li><strong>Git and GitHub</strong> — individual and collaborative projects</li></ul>
+      
+    </div>
+  </dialog>
+  <dialog class="proj-dialog vault-dialog" id="vault-1" aria-labelledby="vaultTitle-1">
+    <div class="proj-dialog__panel">
+      <button class="proj-dialog__close" type="button" data-project-close aria-label="Close skill vault details">Close <span aria-hidden="true">✕</span></button>
+      <p class="proj-dialog__kicker">The Skill Vault · 02</p>
+      <h2 class="proj-dialog__title" id="vaultTitle-1">Academic knowledge</h2>
+      <p class="proj-dialog__sub">Theory from my Computer Science studies</p>
+      <ul class="dot-list vault-dialog__list"><li>IP addressing and subnetting</li><li>VLANs and network segmentation</li><li>Firewalls and network security</li><li>Encryption and authentication</li><li>Access control</li><li>Packet analysis and data movement</li></ul>
+      <p class="vault-dialog__note">Networking and security theory, with limited practical implementation. This is academic understanding, not hands-on configuration.</p>
+    </div>
+  </dialog>
+  <dialog class="proj-dialog vault-dialog" id="vault-2" aria-labelledby="vaultTitle-2">
+    <div class="proj-dialog__panel">
+      <button class="proj-dialog__close" type="button" data-project-close aria-label="Close skill vault details">Close <span aria-hidden="true">✕</span></button>
+      <p class="proj-dialog__kicker">The Skill Vault · 03</p>
+      <h2 class="proj-dialog__title" id="vaultTitle-2">Basic exposure</h2>
+      <p class="proj-dialog__sub">Tools I have only briefly used — not claimed as proficiency</p>
+      <ul class="dot-list vault-dialog__list"><li><strong>Ubuntu Linux</strong> — virtual memory assignment</li><li><strong>Docker</strong> — used during AI agentic AI training</li><li><strong>Bitrix24</strong> — manual testing; validation and expected-versus-actual results</li><li>Basic password protection implementation</li></ul>
+      
+    </div>
+  </dialog>
+  <dialog class="proj-dialog vault-dialog" id="vault-3" aria-labelledby="vaultTitle-3">
+    <div class="proj-dialog__panel">
+      <button class="proj-dialog__close" type="button" data-project-close aria-label="Close skill vault details">Close <span aria-hidden="true">✕</span></button>
+      <p class="proj-dialog__kicker">The Skill Vault · 04</p>
+      <h2 class="proj-dialog__title" id="vaultTitle-3">Skills to develop</h2>
+      <p class="proj-dialog__sub">Security areas I plan to build next</p>
+      <ul class="dot-list vault-dialog__list"><li>Web and API security testing</li><li>OWASP Top 10, SQL injection and XSS</li><li>Burp Suite and OWASP ZAP</li><li>Practical network security</li></ul>
+      <p class="vault-dialog__note">These are learning priorities from my development plan — none is claimed as completed.</p>
     </div>
   </dialog>
 
-  <dialog class="door-dialog" id="door-capabilities" aria-labelledby="door-capabilities-title">
-    <div class="door-dialog__panel">
-      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
-      <div class="door-dialog__visual" aria-hidden="true">
-        <span class="door-dialog__light"></span>
-        <img class="door-dialog__door" src="assets/img/doors/pintu-hijau.png" alt="" width="1024" height="1536">
-      </div>
-      <div class="door-dialog__body">
-        <p class="door-dialog__kicker">Door 02 <span aria-hidden="true">·</span> Rooms 03 – 04 <span aria-hidden="true">·</span> Pintu Hijau</p>
-        <h2 class="door-dialog__title" id="door-capabilities-title">The Capabilities</h2>
-        <p class="door-dialog__sub">The languages, tools and projects that turn curiosity into capability.</p>
-        <ol class="door-sections">
-          <li><a href="#room-3"><span class="door-sections__num">03</span><span class="door-sections__text"><strong>Technical Skills</strong><em>Languages, tools and how I have used them.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-4"><span class="door-sections__num">04</span><span class="door-sections__text"><strong>Projects</strong><em>Things I have built and designed.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-        </ol>
-        <p class="door-dialog__note">Choose a room to step inside.</p>
-      </div>
-    </div>
-  </dialog>
 
-  <dialog class="door-dialog" id="door-career" aria-labelledby="door-career-title">
-    <div class="door-dialog__panel">
-      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
-      <div class="door-dialog__visual" aria-hidden="true">
-        <span class="door-dialog__light"></span>
-        <img class="door-dialog__door" src="assets/img/doors/pintu-purple-trim.png" alt="" width="1024" height="1536">
+  <dialog class="career-dialog" id="careerDialog" aria-labelledby="careerTitle">
+    <div class="career-dialog__head">
+      <div class="career-dialog__bar">
+        <h2 class="career-dialog__title" id="careerTitle"></h2>
+        <button class="career-dialog__back" type="button" data-career-close><span aria-hidden="true">←</span> Back to Doors</button>
       </div>
-      <div class="door-dialog__body">
-        <p class="door-dialog__kicker">Door 03 <span aria-hidden="true">·</span> Rooms 05 – 07 <span aria-hidden="true">·</span> Pintu Purple</p>
-        <h2 class="door-dialog__title" id="door-career-title">The Career</h2>
-        <p class="door-dialog__sub">Three security pathways, the plan ahead and the developments shaping them.</p>
-        <ol class="door-sections">
-          <li><a href="#room-5"><span class="door-sections__num">05</span><span class="door-sections__text"><strong>Career Exploration</strong><em>Three pathways in security.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-6"><span class="door-sections__num">06</span><span class="door-sections__text"><strong>Career Development Plan</strong><em>Four milestones. One career destination.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-7"><span class="door-sections__num">07</span><span class="door-sections__text"><strong>Future Prospects</strong><em>Developments shaping application security.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-        </ol>
-        <p class="door-dialog__note">Choose a room to step inside.</p>
-      </div>
+      <div class="career-tabs" id="careerTabs" role="tablist" aria-label="Career detail pages"></div>
+    </div>
+    <div class="career-dialog__body" id="careerBody">
+      <section class="career-page" id="cp-ov" data-career-panel="ov" hidden>
+          <span class="comp-chip">Assignment component B</span>
+          <h3 class="career-page__title">Three security pathways</h3>
+          <p class="career-page__lead">I explored three security-related computing pathways and compared their responsibilities, skills, qualifications, industries and progression. Application Security Analyst is my selected career direction.</p>
+          <div class="path-overview">
+            <article class="path-overview-card is-selected">
+              <div class="path-overview-card__head"><h4>Application Security Analyst</h4><span class="status-chip">Selected career</span></div>
+              <p>Finds, assesses and helps fix security weaknesses in web applications and APIs.</p>
+            </article>
+            <article class="path-overview-card">
+              <div class="path-overview-card__head"><h4>VAPT Analyst / Penetration Tester</h4><span class="status-chip">Alternative pathway</span></div>
+              <p>Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</p>
+            </article>
+            <article class="path-overview-card">
+              <div class="path-overview-card__head"><h4>Network Security Analyst</h4><span class="status-chip">Alternative pathway</span></div>
+              <p>Monitors and protects networks, and responds to suspicious activity.</p>
+            </article>
+          </div>
+        </section>
+      <section class="career-page" id="cp-cmp" data-career-panel="cmp" hidden>
+          <h3 class="career-page__title">Career comparison</h3>
+          <p class="career-page__lead">All three pathways are relevant to network security. The table compares what each role does, the skills and qualifications they ask for, the industries they work in and how each career can progress.</p>
+          <div class="table-scroll"><table class="compare career-compare">
+            <thead><tr><th scope="col"></th><th scope="col">Application Security Analyst</th><th scope="col">VAPT Analyst / Penetration Tester</th><th scope="col">Network Security Analyst</th></tr></thead>
+            <tbody><tr><th scope="row">What the role does</th><td>Finds, assesses and helps fix security weaknesses in web applications and APIs.</td><td>Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</td><td>Monitors and protects networks, and responds to suspicious activity.</td></tr><tr><th scope="row">Responsibilities</th><td><ul class="dot-list"><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></td><td><ul class="dot-list"><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></td><td><ul class="dot-list"><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></td></tr><tr><th scope="row">Technical skills</th><td><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></td><td><ul class="dot-list"><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></td><td><ul class="dot-list"><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></td></tr><tr><th scope="row">Professional skills</th><td><ul class="dot-list"><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></td><td><ul class="dot-list"><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></td><td><ul class="dot-list"><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></td></tr><tr><th scope="row">Qualifications and training</th><td><ul class="dot-list"><li>Degree in computing, software or cybersecurity</li><li>Example certification: Burp Suite Certified Practitioner</li><li>Example certification: CompTIA Security+</li></ul></td><td><ul class="dot-list"><li>Degree in computing or cybersecurity</li><li>Example certification: CompTIA PenTest+</li><li>Example certification: OffSec Certified Professional (OSCP)</li></ul></td><td><ul class="dot-list"><li>Degree in computing, networking or cybersecurity</li><li>Example certification: Cisco CCNA</li><li>Example certification: CompTIA CySA+</li></ul></td></tr><tr><th scope="row">Possible industries</th><td>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</td><td>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</td><td>Telecommunications, banking, government, healthcare, education and managed security service providers.</td></tr><tr><th scope="row">Career progression</th><td>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</td><td>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</td><td>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</td></tr></tbody>
+          </table></div>
+          <p class="career-page__note">Certifications shown are examples; requirements vary by employer. Application Security Analyst is the career direction I have selected.</p>
+        </section>
+      <section class="career-page" id="cp-role" data-career-panel="role" hidden>
+          <div class="career-hero-card">
+            <p class="career-hero-card__kicker"><span aria-hidden="true">★</span> Selected career</p>
+            <h3>Application Security Analyst</h3>
+            <p class="career-hero-card__lede">Finds, assesses and helps fix security weaknesses in web applications and APIs.</p>
+            <p class="career-hero-card__source">Related NICE work role: Software Security Assessment, covering application security analysis, code reviews and vulnerability analysis reports (Cybersecurity and Infrastructure Security Agency [CISA], n.d.-b).</p>
+            <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing, software or cybersecurity</li><li>Example certification: Burp Suite Certified Practitioner</li><li>Example certification: CompTIA Security+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
+          </div>
+          <div class="career-two-col">
+            <div class="detail-block "><h4>Possible industries</h4><p>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</p></div>
+            <div class="detail-block "><h4>Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
+          </div>
+          <span class="comp-chip">Assignment component C</span>
+          <h3 class="career-page__title">My selected career: Application Security Analyst</h3>
+          <p class="career-page__lead">Why this career matches my interests, my degree and my current software development background.</p>
+          <div class="career-card-grid">
+            <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h3>Where my interests meet</h3><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">03 — Relation to my academic background</p><h3>Built on my degree and projects</h3><p>My Software Development degree and projects using PHP, CodeIgniter 4, Flutter, Java and databases show me how applications are structured, handle data and behave. That understanding helps me learn where weaknesses can arise — in input handling, authentication and data access — and lets me suggest realistic fixes.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">04 — Where network security is relevant</p><h3>Applications live on networks</h3><p>Applications exchange data across networks. Application security addresses weaknesses inside the software, such as broken access control or injection (OWASP Foundation, 2025). Network security protects the infrastructure, access and traffic around it. An organisation needs both, because a protected network can still carry an attack against a vulnerable application. Secure communication, authentication and access control are shared responsibilities between the two.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">05 — Security responsibilities involved</p><h3>What the role actually does</h3><p>Responsibilities include secure coding practices, authentication and session management, API security, data protection, identifying and documenting vulnerabilities, recommending fixes, and verifying that those fixes work. Secure software development frameworks such as the NIST SSDF build these practices into the development lifecycle (Souppaya et al., 2022).</p></article>
+          </div>
+        </section>
+      <section class="career-page" id="cp-gap" data-career-panel="gap" hidden>
+          <h3 class="career-page__title">Skills and competency gap</h3>
+          <p class="career-page__lead">A realistic comparison between what the role requires and what I can demonstrate today. Planned skills are marked as developing, not as existing strengths.</p>
+          <div class="gap-columns">
+            <div class="detail-block "><h4>Required technical competencies</h4><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li><li>Network security fundamentals</li><li>Clear reporting and communication</li></ul></div>
+            <div class="detail-block "><h4>My existing foundation</h4><ul class="dot-list"><li>Software development: PHP, CodeIgniter 4, Flutter, Dart, Java, JavaScript</li><li>Databases: MySQL and SQLite</li><li>Web and mobile application development</li><li>Git and GitHub collaboration; manual testing exposure with Bitrix24</li><li>Academic networking and security theory</li></ul></div>
+            <div class="detail-block "><h4>Still to develop</h4><ul class="dot-list"><li>Hands-on vulnerability assessment and web/API security testing</li><li>Burp Suite and OWASP ZAP — no practical experience yet</li><li>Secure code review and remediation verification</li><li>Practical network security: firewall rules, packet capture, segmentation</li><li>Explaining risks and fixes clearly to developers</li></ul></div>
+          </div>
+          <h4 class="career-page__subhead">Transferable skills</h4>
+          <div class="transfer-gap-grid"><div class="transfer-gap"><h4>Teamwork</h4><p>Shown through collaborative Git work and the UniPass group project, where I worked with team members across frontend, backend, database, API integration and testing.</p></div><div class="transfer-gap"><h4>Attention to detail</h4><p>Shown through recording expected and actual test results during manual testing exposure with Bitrix24.</p></div><div class="transfer-gap"><h4>Problem solving</h4><p>Practised in the Top Coder Competition 2026, where I placed third at Universiti Sultan Zainal Abidin (UniSZA).</p></div></div>
+          <h4 class="career-page__subhead">Competency gap comparison</h4>
+          <div class="table-scroll"><table class="compare gap-table">
+            <thead><tr><th scope="col">Requirement</th><th scope="col">Role requires</th><th scope="col">I have now</th><th scope="col">Gap</th><th scope="col">Proposed action</th></tr></thead>
+            <tbody><tr><th scope="row">Secure development</th><td>Secure coding and verification practices (NIST SSDF).</td><td>Programming in Python, PHP, JavaScript and Dart, including authentication, CRUD and role-based access — but no documented security review or secure-coding checklist applied to a project yet.</td><td>Limited security-focused practice.</td><td>Apply an OWASP checklist to one project and document the findings (Milestones 1–2).</td></tr><tr><th scope="row">Network security</th><td>Controlled, verified access to resources.</td><td>Theoretical knowledge of networking and security, with limited practical implementation — academic understanding, not hands-on configuration.</td><td>No hands-on firewall, IDS/IPS or traffic-analysis experience yet.</td><td>In a controlled lab, practise firewall rules, packet capture and VLAN segmentation, and record what happens.</td></tr><tr><th scope="row">Security testing</th><td>Identify and verify application vulnerabilities.</td><td>Web and mobile projects show application structure, databases and authentication, but I have not yet tested an application for vulnerabilities in a documented way. I have not yet used Burp Suite or OWASP ZAP.</td><td>No practical security testing portfolio yet.</td><td>Complete PortSwigger labs with Burp Suite Community Edition and OWASP ZAP; write three documented lab reports.</td></tr><tr><th scope="row">Communication</th><td>Explain risks and fixes to developers.</td><td>Teamwork through collaborative Git work and UniPass; attention to detail from recording expected and actual test results.</td><td>Limited experience presenting technical findings clearly to a non-specialist audience.</td><td>Write up each lab report with vulnerability, approach, impact and remediation, and present findings to peers.</td></tr></tbody>
+          </table></div>
+          <p class="career-page__note">Training targets in my development plan include CompTIA Security+ after graduation and later Burp Suite Certified Practitioner or an equivalent; neither is claimed as earned.</p>
+        </section>
+      <section class="career-page" id="cp-dir" data-career-panel="dir" hidden>
+          <h3 class="career-page__title">My career direction</h3>
+          <div class="selected-grid career-direction-grid">
+            <article class="sel-card"><p class="sel-card__kicker">01 — Why I selected it</p><h3>Finding weaknesses and making software safer</h3><p>I am interested in finding weaknesses in applications and helping make software more secure. I prefer examining applications, identifying weaknesses and improving their security to building new features every day. I do not yet have professional application security experience; this exhibition sets out how I am preparing for the role.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h3>Where my interests meet</h3><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">06 — Why this rather than daily development</p><h3>Programming still matters</h3><p>I prefer examining applications and improving their security to building new features every day. Programming stays important, because I need to read code, understand behaviour and suggest realistic fixes — not just report problems.</p></article>
+          </div>
+          <div class="career-two-col">
+            <div class="detail-block "><h4>Relevance to network security</h4><p>Applications exchange data across networks, so application security depends on network security too: analysts must understand authentication, access control, API traffic and data protection alongside software weaknesses (OWASP Foundation, 2025).</p></div>
+            <div class="detail-block "><h4>Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
+          </div>
+        </section>
+      <section class="career-page" id="cp-va" data-career-panel="va" hidden>
+          <p class="career-page__kicker">02 · Alternative pathway</p>
+          <h3 class="career-page__title">VAPT Analyst / Penetration Tester</h3>
+          <p class="career-page__lead">Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</p>
+          <p class="career-page__source">Penetration testing mimics real-world attacks and requires planning and approval (Scarfone et al., 2008). The related NICE Vulnerability Analysis work role includes authorised penetration testing and remediation advice (CISA, n.d.-c).</p>
+          <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing or cybersecurity</li><li>Example certification: CompTIA PenTest+</li><li>Example certification: OffSec Certified Professional (OSCP)</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
+          <div class="career-two-col">
+            <div class="detail-block "><h4>Possible industries</h4><p>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</p></div>
+            <div class="detail-block "><h4>Career progression</h4><p>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</p></div>
+          </div>
+          <div class="detail-block career-relevance"><h4>Relevance to network security</h4><p>Penetration testing directly assesses network and web security controls within an agreed scope; testers verify whether network segmentation, access rules and applications resist attack (Scarfone et al., 2008).</p></div>
+        </section>
+      <section class="career-page" id="cp-ns" data-career-panel="ns" hidden>
+          <p class="career-page__kicker">03 · Alternative pathway</p>
+          <h3 class="career-page__title">Network Security Analyst</h3>
+          <p class="career-page__lead">Monitors and protects networks, and responds to suspicious activity.</p>
+          <p class="career-page__source">Related NICE work role: Defensive Cybersecurity, covering analysis of network traffic anomalies, validation of intrusion detection alerts and incident documentation (CISA, n.d.-a).</p>
+          <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing, networking or cybersecurity</li><li>Example certification: Cisco CCNA</li><li>Example certification: CompTIA CySA+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
+          <div class="career-two-col">
+            <div class="detail-block "><h4>Possible industries</h4><p>Telecommunications, banking, government, healthcare, education and managed security service providers.</p></div>
+            <div class="detail-block "><h4>Career progression</h4><p>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</p></div>
+          </div>
+          <div class="detail-block career-relevance"><h4>Relevance to network security</h4><p>Network security is the core of this role — monitoring traffic and alerts, managing firewall rules and responding to incidents to protect network infrastructure and services (CISA, n.d.-a).</p></div>
+        </section>
     </div>
   </dialog>
-
-  <dialog class="door-dialog" id="door-perspective" aria-labelledby="door-perspective-title">
-    <div class="door-dialog__panel">
-      <button class="door-dialog__close" type="button" data-door-close aria-label="Close this door">Close <span aria-hidden="true">✕</span></button>
-      <div class="door-dialog__visual" aria-hidden="true">
-        <span class="door-dialog__light"></span>
-        <img class="door-dialog__door" src="assets/img/doors/pintu-gold.png" alt="" width="1024" height="1536">
-      </div>
-      <div class="door-dialog__body">
-        <p class="door-dialog__kicker">Door 04 <span aria-hidden="true">·</span> Rooms 08 – 10 <span aria-hidden="true">·</span> Pintu Gold</p>
-        <h2 class="door-dialog__title" id="door-perspective-title">The Perspective</h2>
-        <p class="door-dialog__sub">What I have learned, what stands behind it, and the sources I built on.</p>
-        <ol class="door-sections">
-          <li><a href="#room-8"><span class="door-sections__num">08</span><span class="door-sections__text"><strong>Reflection</strong><em>What I have learned about myself.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-9"><span class="door-sections__num">09</span><span class="door-sections__text"><strong>Supporting Evidence</strong><em>Certificates, screenshots and documents.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-          <li><a href="#room-10"><span class="door-sections__num">10</span><span class="door-sections__text"><strong>References</strong><em>Sources behind this portfolio.</em></span><span class="door-sections__arrow" aria-hidden="true">→</span></a></li>
-        </ol>
-        <p class="door-dialog__note">Choose a room to step inside.</p>
-      </div>
-    </div>
-  </dialog>
+  <script type="application/json" id="careerConfig">{"overview": {"title": "Career Overview", "tabs": [["ov", "Overview"], ["cmp", "Career comparison"]]}, "appsec": {"title": "Application Security Analyst", "tabs": [["role", "The role"], ["gap", "Skills and competency gap"], ["dir", "My career direction"]]}, "vapt": {"title": "VAPT Analyst / Penetration Tester", "tabs": [["va", "Role overview"]]}, "network": {"title": "Network Security Analyst", "tabs": [["ns", "Role overview"]]}}</script>
 
   <script src="assets/js/exhibition.js"></script>
 </body>

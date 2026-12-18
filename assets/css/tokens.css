@@ -1,35 +1,50 @@
 /* ==========================================================================
-   THE EXHIBITION — Design tokens v2
-   Apple-inspired minimalism × cinematic obsidian / plum / dusty pink
+   THE EXHIBITION — Design tokens v4
+   Reference layout (Portfolio-Example) with the owner's pink / white / black palette
+   Blush #E9AFC3 · Soft White #FDF9FA · Charcoal #171419 · Dusty Rose #C96F91
    ========================================================================== */
 
 :root {
-  /* --- Palette ------------------------------------------------------------ */
-  --obsidian: #100B12;
-  --plum: #251522;
-  --aubergine: #382033;
-  --pink: #D88EAE;
-  --pink-soft: #E7A9C1;
-  --rose: #BC7899;
-  --ivory: #F5EAF0;
-  --muted: #A99DA8;
-  --muted-soft: #C9BCC8;
+  /* --- Core palette (owner supplied) -------------------------------------- */
+  --ink: #171419;
+  --paper: #FDF9FA;
+  --blush: #E9AFC3;
+  --dusty: #C96F91;
 
-  /* --- Semantic roles ----------------------------------------------------- */
+  /* --- Derived support colours (measured for contrast) -------------------- */
+  --ink-deep: #0F0D11;
+  --ink-muted: #5B535C;          /* 7.1:1 on paper */
+  --rose-ink: #A65274;           /* 4.9:1 on paper — small accent text on light */
+  --paper-muted: #C9C2C6;        /* 10:1 on charcoal */
+  --blush-wash: #F7E4EC;         /* tinted panel inside light rooms */
+  --line-light: rgba(23, 20, 25, 0.14);
+  --line-rose: rgba(201, 111, 145, 0.35);
+
+  /* --- Legacy semantic aliases used by existing component styles ---------- */
+  --obsidian: #171419;
+  --plum: #1E181F;
+  --aubergine: #2A222A;
+  --pink: #E9AFC3;
+  --pink-soft: #F4C9D8;
+  --rose: #C96F91;
+  --ivory: #FDF9FA;
+  --muted: #C9C2C6;
+  --muted-soft: #E7DDE2;
+
   --bg: var(--obsidian);
-  --bg-elev: #130D15;
-  --surface: #181018;
-  --surface-2: #1E1320;
+  --bg-elev: #1D171E;
+  --surface: #201A21;
+  --surface-2: #271F28;
   --fg: var(--ivory);
   --fg-muted: var(--muted);
   --accent: var(--pink);
   --accent-2: var(--rose);
 
   /* --- Hairlines & glows --------------------------------------------------- */
-  --line: rgba(245, 234, 240, 0.1);
-  --line-strong: rgba(245, 234, 240, 0.2);
-  --line-pink: rgba(216, 142, 174, 0.36);
-  --glow-pink: rgba(216, 142, 174, 0.16);
+  --line: rgba(253, 249, 250, 0.14);
+  --line-strong: rgba(253, 249, 250, 0.26);
+  --line-pink: rgba(233, 175, 195, 0.42);
+  --glow-pink: rgba(201, 111, 145, 0.16);
 
   /* --- Typography --------------------------------------------------------- */
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -82,7 +97,7 @@
   --dur: 0.45s;
   --dur-slow: 0.9s;
 
-  --shadow-soft: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 30px 80px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 900px) {

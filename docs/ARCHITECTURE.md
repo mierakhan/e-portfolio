@@ -1,9 +1,10 @@
 # THE EXHIBITION — Architecture & Design System Proposal
 
-Status: BUILT — homepage and all ten sections implemented; see README.md
-Version: 1.2 — DESIGN REVISED to Apple-inspired dark obsidian/plum/dusty-pink direction.
-The first-version architecture below is retained as a historical record; the live design
-system is summarised in `docs/DESIGN-NOTES.md` and implemented in `assets/css/`.
+Status: BUILT (v4) — single-page exhibition, all ten rooms implemented; see README.md
+Version: 1.3 — v4 palette (Blush #E9AFC3 · Soft White #FDF9FA · Charcoal #171419 · Dusty Rose #C96F91)
+on the Portfolio-Example reference layout. The earlier architectural notes below are retained
+as a historical record; the live design system and v4 changes are documented in
+`docs/DESIGN-NOTES.md` and implemented in `assets/css/tokens.css`, `exhibition.css` and `reference-v4.css`.
 Project root: `C:\Users\nsham\Documents\The-Exhibition`
 
 Note on terminology: the final build follows the owner's fast-build direction — a

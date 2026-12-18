@@ -1,7 +1,8 @@
 /* ==========================================================================
    THE EXHIBITION — Single-page interactions (vanilla JS, no dependencies)
-   Bar label/clock/progress · dock state · directory dialog · project dialogs ·
-   tabs · evidence filters · scroll reveals · smooth anchor navigation
+   Reference layout: bar label/clock/progress · dock state · index dialog ·
+   project & vault dialogs · career doors + career detail dialog with tabs ·
+   skill showcase filters · evidence filters · scroll reveals · smooth anchors
    ========================================================================== */
 
 (() => {
@@ -29,7 +30,7 @@
   /* ---------------------------------------------------------------------
      Sections, bar label and active dock item
      --------------------------------------------------------------------- */
-  const secEls = Array.from(document.querySelectorAll("section[id^='room-'], #top, #doors"));
+  const secEls = Array.from(document.querySelectorAll("section[id^='room-'], #top"));
   const dock = document.getElementById("dock");
   const dockLinks = dock ? Array.from(dock.querySelectorAll(".dock__link")) : [];
   const labels = {};
@@ -63,8 +64,6 @@
     if (current) {
       if (current.id === "top") {
         if (barLabel) barLabel.textContent = "Entrance";
-      } else if (current.id === "doors") {
-        if (barLabel) barLabel.textContent = "Four doors";
       } else {
         const num = current.id.replace("room-", "");
         const href = "#" + current.id;
@@ -94,66 +93,70 @@
   updateScroll();
 
   /* ---------------------------------------------------------------------
-     Directory dialog
+     Shared modal helpers
      --------------------------------------------------------------------- */
-  const dir = document.getElementById("indexDialog");
-  let dirOpener = null;
-
-  const openDir = (trigger) => {
-    if (!dir || typeof dir.showModal !== "function") return;
-    dirOpener = trigger || null;
-    dir.showModal();
+  const modalOpeners = new WeakMap();
+  const openModal = (dialog, opener) => {
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    if (dialog.open) return;
+    modalOpeners.set(dialog, opener || document.activeElement);
+    dialog.showModal();
     root.classList.add("is-locked");
   };
-
-  const closeDir = () => {
-    if (dir && dir.open) dir.close();
+  const closeModal = (dialog) => {
+    if (dialog && dialog.open) dialog.close();
+  };
+  const closeAllDialogs = () => {
+    document.querySelectorAll("dialog[open]").forEach((d) => closeModal(d));
+    root.classList.remove("is-locked");
   };
 
+  /* ---------------------------------------------------------------------
+     Directory dialog (the >_ index)
+     --------------------------------------------------------------------- */
+  const dir = document.getElementById("indexDialog");
+
   document.querySelectorAll("[data-open-index]").forEach((btn) => {
-    btn.addEventListener("click", () => openDir(btn));
+    btn.addEventListener("click", () => openModal(dir, btn));
   });
 
   if (dir) {
-    dir.querySelectorAll("[data-close-index]").forEach((btn) => btn.addEventListener("click", closeDir));
+    dir.querySelectorAll("[data-close-index]").forEach((btn) => btn.addEventListener("click", () => closeModal(dir)));
     dir.addEventListener("click", (event) => {
-      if (event.target === dir) closeDir();
-      const link = event.target.closest("a");
-      if (link) closeDir();
+      if (event.target === dir) closeModal(dir);
+      if (event.target.closest("a")) closeModal(dir);
     });
     dir.addEventListener("close", () => {
       root.classList.remove("is-locked");
-      if (dirOpener && dirOpener.isConnected) dirOpener.focus({ preventScroll: true });
+      const opener = modalOpeners.get(dir);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
   }
 
   /* ---------------------------------------------------------------------
-     Project dialogs
+     Project + Skill Vault dialogs (all use .proj-dialog)
      --------------------------------------------------------------------- */
-  let projOpener = null;
-  document.querySelectorAll("[data-project-open]").forEach((btn) => {
+  document.querySelectorAll("[data-project-open], [data-vault-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const d = document.getElementById(btn.getAttribute("data-project-open"));
-      if (!d || typeof d.showModal !== "function") return;
-      projOpener = btn;
-      d.showModal();
-      root.classList.add("is-locked");
+      const id = btn.getAttribute("data-project-open") || btn.getAttribute("data-vault-open");
+      openModal(document.getElementById(id), btn);
     });
   });
 
   document.querySelectorAll(".proj-dialog").forEach((d) => {
-    d.querySelectorAll("[data-project-close]").forEach((btn) => btn.addEventListener("click", () => d.close()));
+    d.querySelectorAll("[data-project-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(d)));
     d.addEventListener("click", (event) => {
-      if (event.target === d) d.close();
+      if (event.target === d) closeModal(d);
     });
     d.addEventListener("close", () => {
       root.classList.remove("is-locked");
-      if (projOpener && projOpener.isConnected) projOpener.focus({ preventScroll: true });
+      const opener = modalOpeners.get(d);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
   });
 
   /* ---------------------------------------------------------------------
-     Generic tabs (About topics, Career pathways)
+     Generic tabs (About topics)
      --------------------------------------------------------------------- */
   document.querySelectorAll("[data-tabs]").forEach((rootEl) => {
     const tabs = Array.from(rootEl.querySelectorAll("[role='tab']"));
@@ -200,7 +203,6 @@
       evGroups.forEach((g) => {
         g.hidden = filter !== "all" && g.getAttribute("data-ev-group") !== filter;
       });
-      // reveal newly shown cards
       evGroups.forEach((g) => {
         if (!g.hidden) g.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
       });
@@ -208,34 +210,138 @@
   });
 
   /* ---------------------------------------------------------------------
-     Door dialogs (Four main exhibition doors)
+     Room 05 — Four career doors → full-screen career detail dialog + tabs
      --------------------------------------------------------------------- */
-  const doorDialogs = Array.from(document.querySelectorAll(".door-dialog"));
-  let doorOpener = null;
+  const careerDialog = document.getElementById("careerDialog");
+  if (careerDialog) {
+    const cfgEl = document.getElementById("careerConfig");
+    let cfg = {};
+    try { cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {}; } catch (err) { cfg = {}; }
+    const titleEl = document.getElementById("careerTitle");
+    const tabsEl = document.getElementById("careerTabs");
+    const bodyEl = careerDialog.querySelector(".career-dialog__body");
+    const pages = Array.from(careerDialog.querySelectorAll("[data-career-panel]"));
 
-  document.querySelectorAll("[data-door-open]").forEach((trigger) => {
-    trigger.addEventListener("click", (event) => {
-      const d = document.getElementById(trigger.getAttribute("data-door-open"));
-      if (!d || typeof d.showModal !== "function") return;
-      event.preventDefault();
-      doorOpener = trigger;
-      d.showModal();
-      root.classList.add("is-locked");
-    });
-  });
+    const showPage = (key, focusTab) => {
+      pages.forEach((p) => { p.hidden = p.getAttribute("data-career-panel") !== key; });
+      const tabButtons = tabsEl ? Array.from(tabsEl.querySelectorAll(".career-tab")) : [];
+      tabButtons.forEach((b) => {
+        const selected = b.getAttribute("data-career-tab") === key;
+        b.setAttribute("aria-selected", selected ? "true" : "false");
+        b.setAttribute("tabindex", selected ? "0" : "-1");
+        if (selected && focusTab) b.focus({ preventScroll: true });
+      });
+      if (bodyEl) bodyEl.scrollTop = 0;
+    };
 
-  doorDialogs.forEach((d) => {
-    d.querySelectorAll("[data-door-close]").forEach((btn) => d.addEventListener("click", (event) => {
-      if (event.target.closest("[data-door-close]")) d.close();
-    }));
-    d.addEventListener("click", (event) => {
-      if (event.target === d) d.close();
+    const openCareer = (key, opener) => {
+      const conf = cfg[key];
+      if (!conf) return;
+      if (titleEl) titleEl.textContent = conf.title;
+      if (tabsEl) {
+        tabsEl.innerHTML = "";
+        conf.tabs.forEach(([tabKey, label], idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "career-tab";
+          b.textContent = label;
+          b.setAttribute("role", "tab");
+          b.setAttribute("data-career-tab", tabKey);
+          b.setAttribute("aria-controls", "cp-" + tabKey);
+          b.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+          b.id = "ctab-" + tabKey;
+          b.tabIndex = idx === 0 ? 0 : -1;
+          b.addEventListener("click", () => showPage(tabKey, false));
+          b.addEventListener("keydown", (event) => {
+            const all = Array.from(tabsEl.querySelectorAll(".career-tab"));
+            const i = all.indexOf(b);
+            let next = null;
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") next = all[(i + 1) % all.length];
+            if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = all[(i - 1 + all.length) % all.length];
+            if (event.key === "Home") next = all[0];
+            if (event.key === "End") next = all[all.length - 1];
+            if (next) {
+              event.preventDefault();
+              showPage(next.getAttribute("data-career-tab"), true);
+            }
+          });
+          tabsEl.appendChild(b);
+        });
+        tabsEl.hidden = conf.tabs.length < 2;
+      }
+      pages.forEach((p) => { p.hidden = true; });
+      showPage(conf.tabs[0][0], false);
+      if (bodyEl) bodyEl.scrollTop = 0;
+      openModal(careerDialog, opener);
+      const back = careerDialog.querySelector("[data-career-close]");
+      if (back) back.focus({ preventScroll: true });
+    };
+
+    document.querySelectorAll("[data-career-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openCareer(btn.getAttribute("data-career-open"), btn));
     });
-    d.addEventListener("close", () => {
+
+    careerDialog.querySelectorAll("[data-career-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(careerDialog));
+    });
+
+    careerDialog.addEventListener("close", () => {
       root.classList.remove("is-locked");
-      if (doorOpener && doorOpener.isConnected) doorOpener.focus({ preventScroll: true });
+      const opener = modalOpeners.get(careerDialog);
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
-  });
+  }
+
+  /* ---------------------------------------------------------------------
+     Room 03 — Skill tiles + filters + feature card
+     --------------------------------------------------------------------- */
+  const skillTiles = Array.from(document.querySelectorAll("[data-skill-tile]"));
+  const skillFilterBtns = Array.from(document.querySelectorAll("[data-skill-filter]"));
+  const feat = {
+    mono: document.getElementById("skillFeatureMono"),
+    title: document.getElementById("skillFeatureTitle"),
+    badge: document.getElementById("skillFeatureBadge"),
+    context: document.getElementById("skillFeatureContext"),
+    where: document.getElementById("skillFeatureWhere"),
+  };
+
+  const paintFeature = (tile) => {
+    if (!tile || !feat.title) return;
+    if (feat.mono) feat.mono.textContent = tile.getAttribute("data-skill-mono") || "";
+    feat.title.textContent = tile.getAttribute("data-skill-name") || "";
+    if (feat.badge) feat.badge.textContent = tile.getAttribute("data-skill-badge") || "";
+    if (feat.context) feat.context.textContent = tile.getAttribute("data-skill-context") || "";
+    if (feat.where) feat.where.textContent = tile.getAttribute("data-skill-where") || "";
+  };
+
+  const selectSkill = (tile, focus) => {
+    if (!tile || tile.hidden) return;
+    skillTiles.forEach((t) => t.setAttribute("aria-pressed", t === tile ? "true" : "false"));
+    paintFeature(tile);
+    if (focus) tile.focus({ preventScroll: true });
+  };
+
+  if (skillTiles.length) {
+    skillTiles.forEach((tile) => {
+      tile.addEventListener("click", () => selectSkill(tile, false));
+    });
+
+    skillFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-skill-filter");
+        skillFilterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        skillTiles.forEach((t) => {
+          t.hidden = filter !== "all" && t.getAttribute("data-skill-cat") !== filter;
+        });
+        const current = skillTiles.find((t) => t.getAttribute("aria-pressed") === "true" && !t.hidden);
+        const firstVisible = skillTiles.find((t) => !t.hidden);
+        selectSkill(current || firstVisible, false);
+      });
+    });
+
+    const initial = skillTiles.find((t) => t.getAttribute("aria-pressed") === "true") || skillTiles[0];
+    paintFeature(initial);
+  }
 
   /* ---------------------------------------------------------------------
      Scroll reveals
@@ -268,20 +374,17 @@
   }
 
   /* ---------------------------------------------------------------------
-     Smooth anchor scrolling (CSS smooth + native; close dialogs first)
+     Smooth anchor scrolling (close dialogs first)
      --------------------------------------------------------------------- */
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (event) => {
-      if (event.defaultPrevented || a.hasAttribute("data-door-open")) return;
+      if (event.defaultPrevented) return;
       const id = a.getAttribute("href");
       if (!id || id === "#") return;
       const target = document.querySelector(id);
       if (!target) return;
       event.preventDefault();
-      document.querySelectorAll("dialog[open]").forEach((d) => {
-        if (typeof d.close === "function") d.close();
-      });
-      root.classList.remove("is-locked");
+      closeAllDialogs();
       const scroll = () => {
         const y = target.getBoundingClientRect().top + window.scrollY - (id === "#top" ? 0 : barH);
         window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? "auto" : "smooth" });

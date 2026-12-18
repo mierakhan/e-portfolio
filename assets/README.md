@@ -11,7 +11,7 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `img/profile/` — portrait photograph, e.g. `portrait.webp`
 - `img/icons/` — custom monoline SVG icons
 - `img/doors/` — the four original exhibition door illustrations used by the
-  "Four main exhibition doors" directory. `pintu-pink.png`, `pintu-hijau.png`,
+  "Four main exhibition doors" Career Exploration section (Room 05). `pintu-pink.png`, `pintu-hijau.png`,
   `pintu-purple.png` and `pintu-gold.png` are byte-identical copies of the
   originals in `Downloads/` (1024×1536, never edited). `pintu-purple-trim.png`
   is a derived display copy of Pintu Purple with its baked-in checkerboard

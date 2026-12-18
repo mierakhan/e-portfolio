@@ -23,6 +23,12 @@ Reference layout reproduced:
 - Alternating rooms exactly like the reference: light Soft White rooms (01 About me, 02 Academic
   Background, 04 Projects, 06 Career Development Plan, 08 Reflection, 10 References) and charcoal
   rooms (03 Technical Skills, 05 Career Exploration, 07 Future Prospects, 09 Supporting Evidence).
+- **About Me (Room 01) enhancement** — supplied `about-me-bg.jpg` as a full-section cover
+  background with a slow cinematic drift and readability veil; supplied `miera-picture.jpeg`
+  (actual portrait) in an interactive 3D flip profile card (front portrait + “Click to discover
+  more”; back: Name, Programme, University, Campus, Academic Stage, Current CGPA, Career Goal).
+  Includes gentle floating, desktop pointer tilt, layered glass panels, hover micro-interactions
+  and full `prefers-reduced-motion` support. All rules are scoped to Room 01.
 - **Room 03 Technical Skills** — reference Skill Showcase: filter pills, 19-tile skill grid with
   live selected-skill feature card, then **The Skill Vault** with four large category cards
   (Practical experience · Academic knowledge · Basic exposure · Skills to develop) that open item
@@ -66,10 +72,14 @@ assets/css/tokens.css         ← palette / type / spacing tokens
 assets/css/base.css           ← reset, typography, reveals, reduced motion
 assets/css/exhibition.css     ← reference structure and base components
 assets/css/reference-v4.css   ← v4 palette + Skill Showcase + career doors/dialog + restyle layer
+assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass panels, tilt base
 assets/css/print.css
 assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill filters · evidence filters · reveals
+assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
 assets/img/backgrounds/exhibition-background.gif
+assets/img/backgrounds/about-me-bg.jpg              ← supplied About background (unmodified copy)
+assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmodified copy)
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes

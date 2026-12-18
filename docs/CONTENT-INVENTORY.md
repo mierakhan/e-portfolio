@@ -31,7 +31,7 @@ pending appear on the site as designed placeholder frames, never as broken image
 | Interests | Software Development, Artificial Intelligence, Networking, Cybersecurity | Provided |
 | Career aspiration | Application Security Analyst | Provided |
 | Contact email / LinkedIn | — | **Not supplied** |
-| Portrait photograph | — | **Not supplied** |
+| Portrait photograph | Provided — `miera-picture.jpeg`, used in About Me flip card | Provided |
 
 ## 2. Technical skills (PROVIDED — as stated)
 
@@ -136,7 +136,7 @@ Four-paragraph personal reflection plus a "My First Commitment" statement
 Expected destinations — kebab-case, relative paths from site root:
 
 ```
-assets/img/profile/portrait.webp            (or .jpg)
+assets/img/profile/miera-picture.jpeg        (supplied — used in About Me card)
 assets/img/projects/learntrace-dashboard.webp
 assets/img/projects/moneytwin-dashboard.webp
 assets/img/projects/rumahrasa-home.webp

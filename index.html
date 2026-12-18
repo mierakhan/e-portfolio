@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/reference-v4.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
   <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/about-me.css">
 </head>
 <body class="page-exhibition">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -84,7 +85,13 @@
       </div>
     </section>
 
-    <section class="sec sec--warm" id="room-1" aria-label="About me" data-room>
+    <section class="sec sec--dark about-room" id="room-1" aria-label="About me" data-room>
+      <div class="about-bg" aria-hidden="true">
+        <div class="about-bg__layer">
+          <img class="about-bg__img" src="assets/img/backgrounds/about-me-bg.jpg" alt="" width="1199" height="675" decoding="async">
+        </div>
+        <div class="about-bg__veil"></div>
+      </div>
       <div class="sec__decor" aria-hidden="true"></div>
       <div class="container">
       <header class="sec-head" data-reveal>
@@ -93,13 +100,41 @@
         <p class="sec-sub">The person behind the work.</p>
         <hr class="sec-rule">
       </header>
-      <div class="about-grid">
+      <div class="about-grid" data-reveal-group>
         <div class="about-left" data-reveal>
-          <div class="arch arch--portrait" role="img" aria-label="Monogram placeholder for Miera's portrait">
-            <span class="arch__mono" aria-hidden="true">M</span>
-            <span class="arch__note">Portrait to be supplied</span>
+          <div class="profile-card-wrap">
+            <div class="profile-card" id="profileCard" role="button" tabindex="0" aria-pressed="false" aria-describedby="profileCardDetails" aria-label="Miera profile card — click or press Enter to discover more">
+              <div class="profile-card__float">
+                <div class="profile-card__inner">
+                  <div class="profile-card__face profile-card__front" aria-hidden="false">
+                    <div class="profile-card__photo-frame">
+                      <img class="profile-card__photo" src="assets/img/profile/miera-picture.jpeg" alt="Portrait of Miera" width="1169" height="1280" decoding="async">
+                      <span class="profile-card__shade" aria-hidden="true"></span>
+                      <span class="profile-card__monogram" aria-hidden="true">M</span>
+                      <span class="profile-card__hint">Click to discover more <span class="profile-card__hint-icon" aria-hidden="true">↻</span></span>
+                    </div>
+                  </div>
+                  <div class="profile-card__face profile-card__back" aria-hidden="true">
+                    <div class="profile-back__head">
+                      <span class="profile-back__kicker">Name</span>
+                      <h3 class="profile-back__name">Miera</h3>
+                    </div>
+                    <dl class="profile-back__list">
+                      <div><dt>Programme</dt><dd>Bachelor of Computer Science (Software Development) with Honours</dd></div>
+                      <div><dt>University</dt><dd>Universiti Sultan Zainal Abidin (UniSZA)</dd></div>
+                      <div><dt>Campus</dt><dd>Besut Campus</dd></div>
+                      <div><dt>Academic stage</dt><dd>Year 3, Semester 5</dd></div>
+                      <div><dt>Current CGPA</dt><dd>3.39</dd></div>
+                      <div><dt>Career goal</dt><dd>Application Security Analyst</dd></div>
+                    </dl>
+                    <p class="profile-back__hint">Click to flip back <span aria-hidden="true">↺</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="visually-hidden" id="profileCardDetails">Miera — Bachelor of Computer Science (Software Development) with Honours, Universiti Sultan Zainal Abidin (UniSZA), Besut Campus. Year 3, Semester 5. Current CGPA 3.39. Career goal: Application Security Analyst.</span>
           </div>
-          <div class="chip-row">
+          <div class="chip-row about-chips">
             <span class="chip-pill">Security-minded</span><span class="chip-pill">Team player</span><span class="chip-pill">Detail-oriented</span>
           </div>
         </div>
@@ -1035,5 +1070,6 @@
   <script type="application/json" id="careerConfig">{"overview": {"title": "Career Overview", "tabs": [["ov", "Overview"], ["cmp", "Career comparison"]]}, "appsec": {"title": "Application Security Analyst", "tabs": [["role", "The role"], ["gap", "Skills and competency gap"], ["dir", "My career direction"]]}, "vapt": {"title": "VAPT Analyst / Penetration Tester", "tabs": [["va", "Role overview"]]}, "network": {"title": "Network Security Analyst", "tabs": [["ns", "Role overview"]]}}</script>
 
   <script src="assets/js/exhibition.js"></script>
+  <script src="assets/js/about-me.js"></script>
 </body>
 </html>

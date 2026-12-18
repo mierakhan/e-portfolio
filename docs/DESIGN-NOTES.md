@@ -84,3 +84,40 @@ label colour shift; reduced motion supported. Mobile: 2×2 grid with labels abov
   Escape close with focus return, evidence filters, project dialogs, index dialog, mobile Index,
   bar/dock active states, smooth anchor scroll, redirects.
 - Original Downloads door files and Portfolio-Example.html untouched (SHA-256 checked).
+
+
+## v5 — About Me enhancement (Room 01 only)
+
+Supplied assets located at the project root and copied byte-identical (SHA-256 verified):
+- `about-me-bg.jpg` (1199×675) → `assets/img/backgrounds/about-me-bg.jpg`
+- `miera-picture.jpeg` (1169×1280) → `assets/img/profile/miera-picture.jpeg`
+
+Implementation:
+- Room 01 uses the supplied background as a full-bleed `object-fit: cover` layer behind the
+  section, with a slow 28s drift/zoom animation (`aboutBgDrift`), layered plum/pink readability
+  veil and the existing dashed decor at low opacity. No distortion (cover crop only).
+- The static monogram placeholder is replaced by a premium 3D flip profile card: front shows the
+  actual portrait inside layered paper/blush borders with lighting, shadow, M monogram seal and
+  “Click to discover more” hint; back lists Name (Miera), Programme, University, Campus, Academic
+  Stage, Current CGPA 3.39 and Career Goal.
+- Flip uses `perspective: 1500px`, `transform-style: preserve-3d` and `backface-visibility:
+  hidden`; click/tap or Enter/Space flips, with `aria-pressed`, face `aria-hidden` updates and a
+  visually hidden text description. Fixed 4:5 aspect ratio prevents layout shift.
+- Desktop (fine pointer, hover) pointer tilt ≤ ±6.5° via CSS variables + requestAnimationFrame;
+  gentle floating animation (6.5s), hover shadow/glow, chip/meta/feature hover lifts, entrance via
+  existing reveal system. `prefers-reduced-motion` disables drift, float, tilt and transitions.
+- Scope: all new CSS is under `#room-1` (`assets/css/about-me.css`) and JS is in
+  `assets/js/about-me.js`; rooms 2–10 markup is byte-identical to the previous build and 404.html
+  is unchanged. Other pre-existing CSS/JS files were not edited.
+
+Verification:
+- Background image loads (naturalWidth 1199×675), `object-fit: cover`, computed animation
+  `aboutBgDrift` running and transform sampled at two times differs; reduced-motion gives
+  `animationName: none`.
+- Portrait loads (naturalWidth 1169×1280, complete).
+- Front→back→front via click; Enter flips, Space flips back; focus stays on the card; back content
+  fits desktop (card 336×420), tablet (340×425) and mobile (294×368) with no clipping/overflow.
+- Pointer move sets tilt variables and pointer leave resets to 0deg.
+- Tabs (Interests / Learning Approach / Strengths / Aspirations) still switch correctly.
+- No horizontal overflow at 1440/768/390; missing links/assets none; a11y audit 0 findings;
+  console/network errors none; original Downloads/root files untouched.

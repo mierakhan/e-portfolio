@@ -61,8 +61,8 @@ A zip of the site (without `.git`, reference files, `docs/reference/` and test f
 
 `C:\Users\nsham\Documents\The-Exhibition\The-Exhibition-GitHub-Pages.zip`
 
-It contains 44 entries (12 HTML pages, four site stylesheets plus font declarations, JavaScript,
-four font files, background and door image assets, licences, docs) and passes a zip integrity check. It is ignored by git and not deployed.
+It contains 48 entries (12 HTML pages, six stylesheets, two JavaScript files,
+four font files, background, door and portrait image assets, licences, docs) and passes a zip integrity check. It is ignored by git and not deployed.
 
 ## Post-deployment checks
 

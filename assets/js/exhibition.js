@@ -156,9 +156,10 @@
   });
 
   /* ---------------------------------------------------------------------
-     Project case study dialogs (animated open/close, Escape, backdrop)
+     Project case study + preview lightbox dialogs
+     (animated open/close, Escape, backdrop click, focus return)
      --------------------------------------------------------------------- */
-  const closeCaseDialog = (dialog) => {
+  const closeAnimatedDialog = (dialog) => {
     if (!dialog || !dialog.open || dialog.classList.contains("is-closing")) return;
     if (reduceMotion.matches) {
       dialog.close();
@@ -170,27 +171,36 @@
     }, 230);
   };
 
+  const openAnimatedDialog = (dialog, opener) => {
+    if (!dialog) return;
+    dialog.classList.remove("is-closing");
+    const scroller = dialog.querySelector("[data-case-scroll]");
+    if (scroller) scroller.scrollTop = 0;
+    openModal(dialog, opener);
+  };
+
   document.querySelectorAll("[data-case-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const dialog = document.getElementById(btn.getAttribute("data-case-open"));
-      if (!dialog) return;
-      dialog.classList.remove("is-closing");
-      const scroller = dialog.querySelector("[data-case-scroll]");
-      if (scroller) scroller.scrollTop = 0;
-      openModal(dialog, btn);
+      openAnimatedDialog(document.getElementById(btn.getAttribute("data-case-open")), btn);
     });
   });
 
-  document.querySelectorAll(".case-dialog").forEach((dialog) => {
-    dialog.querySelectorAll("[data-case-close]").forEach((btn) => {
-      btn.addEventListener("click", () => closeCaseDialog(dialog));
+  document.querySelectorAll("[data-lightbox-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openAnimatedDialog(document.getElementById(btn.getAttribute("data-lightbox-open")), btn);
+    });
+  });
+
+  document.querySelectorAll(".case-dialog, .lightbox-dialog").forEach((dialog) => {
+    dialog.querySelectorAll("[data-case-close], [data-lightbox-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeAnimatedDialog(dialog));
     });
     dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) closeCaseDialog(dialog);
+      if (event.target === dialog) closeAnimatedDialog(dialog);
     });
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
-      closeCaseDialog(dialog);
+      closeAnimatedDialog(dialog);
     });
     dialog.addEventListener("close", () => {
       dialog.classList.remove("is-closing");
@@ -431,6 +441,7 @@
     const pjNow = pjSection.querySelector("[data-pj-now]");
     const pjTotal = pjSection.querySelector("[data-pj-total]");
     const pjHint = pjSection.querySelector("[data-pj-hint]");
+    const pjCount = pjSection.querySelector("[data-pj-count]");
     const mqNarrow = window.matchMedia("(max-width: 900px)");
     const mqTouch = window.matchMedia("(hover: none) and (pointer: coarse)");
     let pjPinned = false;
@@ -451,6 +462,7 @@
       if (pjNow && count !== lastCount) {
         lastCount = count;
         pjNow.textContent = String(count).padStart(2, "0");
+        if (pjCount) pjCount.setAttribute("aria-label", "Project " + count + " of " + pjCards.length);
       }
       if (pjHint) {
         if (clamped >= 0.985) pjHint.textContent = "Continue to the next room ↓";
@@ -490,8 +502,11 @@
       pjSection.classList.add("pj--pinned");
       pjStage.style.setProperty("--pj-vh", window.innerHeight + "px");
       const vw = pjViewport.clientWidth;
-      const tw = pjTrack.scrollWidth;
-      const distance = Math.max(0, Math.round(tw - vw));
+      const trackStyle = window.getComputedStyle(pjTrack);
+      const gap = parseFloat(trackStyle.columnGap || trackStyle.gap) || 0;
+      const cardsWidth = pjCards.reduce((sum, card) => sum + card.getBoundingClientRect().width, 0);
+      const contentWidth = cardsWidth + Math.max(0, pjCards.length - 1) * gap;
+      const distance = Math.max(0, Math.round(contentWidth - vw));
       if (distance < 40) {
         pjSection.classList.remove("pj--pinned");
         pjPinned = false;
@@ -580,6 +595,38 @@
         }
       });
     }
+
+    // Subtle pointer-driven 3D tilt on cards (desktop fine pointer, motion allowed).
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const resetTilt = (card) => {
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--pj-rx");
+      card.style.removeProperty("--pj-ry");
+    };
+    pjCards.forEach((card) => {
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        if (!finePointer.matches || reduceMotion.matches) return;
+        card.classList.add("is-tilting");
+      });
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        if (!finePointer.matches || reduceMotion.matches) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (event.clientX - rect.left) / rect.width - 0.5;
+        const py = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--pj-ry", (px * 4.2).toFixed(2) + "deg");
+        card.style.setProperty("--pj-rx", (-py * 3.2).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", () => resetTilt(card));
+      card.addEventListener("pointercancel", () => resetTilt(card));
+    });
+    const onMotionPrefChange = () => {
+      if (reduceMotion.matches) pjCards.forEach(resetTilt);
+      scheduleMeasure();
+    };
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionPrefChange);
 
     measureProjects();
     window.setTimeout(scheduleMeasure, 250);

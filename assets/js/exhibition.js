@@ -11,7 +11,9 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const bar = document.getElementById("bar");
-  const barH = bar ? bar.getBoundingClientRect().height : 56;
+  const barH = bar
+    ? bar.getBoundingClientRect().height
+    : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 56;
 
   /* ---------------------------------------------------------------------
      Clock (reference top bar: "08:00 AM")

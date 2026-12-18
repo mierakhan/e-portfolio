@@ -400,3 +400,99 @@ Verification (headless Edge CDP, dedicated harness `cdp_doors_v2.py` — 0 failu
 - A11y audit 0 findings (index + 404); missing site links/assets none; regression pass for Skill
   Vault, evidence filters, project case dialog, index dialog, other rooms, dock/nav; `404.html`
   unchanged and does not load `career-doors.css`; no image files modified.
+
+## v10 — Portfolio landing page + shared top navigation
+
+Scope: landing page, shared navigation (index only), page title/meta, footer copy/contact anchor.
+All ten room sections in `index.html` are byte-identical to v9; all project/career/milestone
+dialogs except the removed old `indexDialog` are unchanged; `404.html` and the ten redirect stubs
+are unchanged.
+
+Assets:
+- Supplied `bg-first-page.png` (1457×1079 RGB PNG) copied byte-identically to
+  `assets/img/backgrounds/bg-first-page.png` (SHA-256 ac234ae0…eab); project-root original left
+  untouched and added to `.gitignore` (source-only, excluded from deployment zip).
+- No other image, font or third-party asset added; only existing Instrument Serif + Instrument
+  Sans remain.
+
+Implementation:
+- New `assets/css/portfolio-nav.css` (index only, loaded after room styles):
+  - `:root { --bar-h: 84px; }` on index for nav clearance; exhibition.js `barH` now falls back to
+    the CSS variable when the old `#bar` is absent so anchor offsets and Projects pinned layout
+    stay correct.
+  - Floating fixed pill `.site-nav-wrap/.site-nav`: soft-white translucent (`rgba(253,249,250,.78)`),
+    backdrop blur, radius 999px, top 17–20px desktop; brand “Miera” in serif 1.55rem; six links +
+    outlined “Let's Connect” CTA; rose-ink `#8F3F60` active pill with dot; hover blush wash;
+    `.is-scrolled` raises opacity to 0.94 and shadow. Nav entrance animation + reduced-motion off.
+  - Mobile ≤760px: full-width pill with 44px hamburger toggle; dropdown card absolute under pill;
+    closed menu `visibility:hidden; inert`; open transitions opacity/transform; all links min-height
+    46px; CTA becomes solid charcoal block.
+  - `.hero.hero--portfolio`: full 100svh; background layer uses `bg-first-page.png` with
+    `background-size: cover`, `background-position: center 52%` desktop, `62% 54%` ≤900px and
+    `68% 56%` ≤760px; slow 34s drift; soft radial local glow behind `.hero__copy` plus subtle
+    overlay for readability; charcoal serif name (clamp 6.4–15.5rem), two role lines, lede,
+    primary/secondary buttons; stagger entrance (`heroNameIn`, `heroFadeUp` .48/.64/.8s);
+    pointer parallax/3D via `--bg-x/--bg-y/--copy-x/--copy-y/--copy-rx/--copy-ry`; reduced-motion
+    disables all transforms/animations. Old gif, portrait arch and ticker no longer in hero.
+  - Footer `.site-contact#contact` anchor + reduced bottom padding (dock removed).
+- New `assets/js/portfolio-nav.js`: mobile menu toggle (touch/keyboard, Escape + focus toggle,
+  outside pointerdown, inert closed, closes on link click and breakpoint change); scroll style
+  `.is-scrolled`; active link mapping to `#top`, `#room-1`, `#room-3`, `#room-4`, `#room-5`,
+  `#contact` with `aria-current="location"`; pointer parallax/3D only when fine pointer and motion
+  allowed, resets on leave/blur and when reduced motion turns on.
+- `build_exhibition.py`: new `nav` markup replaces `{bar}`, `{dock}` and `{index_dialog}` on index
+  only; new hero/footer; title/meta/OG updated for index only via HEAD_INDEX replacements; preload
+  for `bg-first-page.png`; new CSS/JS links. `bar`, `dock`, `index_dialog` variables kept only for
+  404 generation so 404 stays byte-identical.
+- Landing copy: title “Miera”; roles “Computer Science Student” / “Aspiring Application Security
+  Analyst”; intro “Building digital solutions, exploring technology, and developing my skills in
+  application security.”; CTA “Explore My Portfolio” → `#room-1`; secondary “View My Projects” →
+  `#room-4`; skip link “Skip to content”; title “Miera — Computer Science Student”; footer “Back
+  to top” + “Miera · Computer Science Student”. No exhibition/gallery/Digital Universe wording in
+  landing, nav, title/meta or footer (room content inside Rooms 01–10 untouched, including two
+  pre-existing sentences that use the word “exhibition”).
+- Navigation destinations: Home `#top`, About `#room-1`, Skills `#room-3`, Projects `#room-4`,
+  Career `#room-5`, Contact `#contact`, Let's Connect `#contact`. No contact email or LinkedIn URL
+  exists in the project (`docs/CONTENT-INVENTORY.md`: not supplied), so `#contact` is an honest
+  footer anchor stating details are being finalised; no address/URL was invented. Contact details remain the owner's to supply.
+
+Verification (dedicated harness `cdp_landing_v2.py` — final run 0 failures):
+- Desktop 1366×768: title/meta/OG correct; no old `#bar`, `#dock`, `.mobile-index`, `#indexDialog`
+  or `[data-open-index]`; exactly one `<nav>`; nav order = Miera, Home, About, Skills, Projects,
+  Career, Contact, Let's Connect; href list = #top, #room-1, #room-3, #room-4, #room-5, #contact,
+  #contact; every target exists. Nav 642×57 at x362–1004, y17–74, radius 999px, rgba background,
+  backdrop blur, brand 24.8px > link 13.44px, desktop links one row (CTA 1px taller, centered).
+  Hero copy exact; no hero `<img>`/portrait/arch/ticker/eyebrow; bg computed `url(.../bg-first-page.png)`,
+  size cover, position 50% 52%; network resource fetched 2,345,439 bytes; hero 768px tall, copy top
+  214 > nav bottom 74; h1=1; no overflow; fonts only Instrument Serif/Sans.
+- Motion: entrance names `navEnter`, `heroNameIn`, `heroFadeUp` with staggered delays
+  (.48/.64/.8s); 34s `portfolioBgDrift` transform changes over 1.1s; pointer at (1100,220) vs
+  (260,600) flips `--bg-x`, `--copy-ry` signs and produces matrix3d on copy; synthetic
+  pointerleave clears vars and returns copy to identity; nav link hover turns rose-ink; CTA hover
+  computes `translateY(-3px)`, stronger shadow and arrow shift; CTA click scrolls to room-1
+  (top 84 > navBottom 74), active About, hash #room-1, is-scrolled true (nav bg rgba .94).
+- Nav links clicked through: Home (y0, Home active), About (top 84), Skills (84), Projects
+  (room-4 top 0; `.pj-kicker` 10px below nav), Career (84), Contact + Let's Connect (#contact
+  visible, Contact active, block text present), brand returns home. Room-2 → About active;
+  rooms 6/9/10 → Career active; nav stays fixed at y17 in all. Keyboard Tab reaches links with
+  visible 2px rose outline; Enter opens Skills. No console/network errors.
+- Tablet 820×1024: full pill 572px (x124–696), hamburger hidden, menu flex, one row, no overflow;
+  hero 1024px, copy 379–724; bg pos 62% 54% cover; Projects nav link works.
+- Mobile 390×844 touch: pill 366px (x12–378) at y10–69; toggle 44×44; menu hidden + inert; hero
+  844px, copy 288–646, no overflow; bg pos 68% 56%; CTA 320×53 and secondary 320×48; no hero
+  image; fine pointer false; pointermove does not set parallax vars. Touch tap opens menu
+  (364px wide, y78–440, all labels, min link height 46); Escape closes and focuses toggle; Space
+  opens; outside click closes; About link closes menu, scrolls top 84 > nav bottom, active About;
+  Home returns top; Let's Connect reaches contact & closes menu.
+- Reduced motion (1366): nav/hero/bg animation names none, drift transform none, title opacity 1
+  and transform none; pointermove sets no parallax/tilt vars; CTA/link navigation still works;
+  mobile menu still opens/closes without issue.
+- Regression spot checks: Room 03 Database category/detail (MySQL, 2 tiles), Room 04 case-study
+  dialog, Room 05 door open/close with nav still fixed after close, Room 06 milestone dialog,
+  Room 09 evidence filter all pass; a11y audit 0 findings on index + 404; link/asset scan 0
+  missing; no console/network errors; 404 and redirect stubs diff empty.
+- Section preservation check (git HEAD vs new index): all ten room sections byte-identical
+  (122,581 chars); all dialogs identical except intended removal of `indexDialog`; no images
+  modified.
+- Still missing from owner: contact email / LinkedIn URL for the Contact block; existing project
+  screenshots, certificates, CGPA/Dean's documents etc. remain as previously reported.

@@ -1,28 +1,46 @@
-# The Exhibition — A Personal Digital Universe
+# Miera — Computer Science Student Portfolio
 
-The academic e-portfolio of **Miera**, a Bachelor of Computer Science (Software Development)
+The personal portfolio of **Miera**, a Bachelor of Computer Science (Software Development)
 with Honours student at Universiti Sultan Zainal Abidin (UniSZA), Besut Campus — CSA30203
 Special Topics in Computer Network Security.
 
 Built in plain HTML5, CSS3 and vanilla JavaScript. No frameworks, no build step, no external
 requests at runtime. Relative paths only.
 
-## Design direction (v4 — Portfolio-Example layout, pink / white / black palette)
+## Design direction (Portfolio-Example room layout, pink / white / black palette)
 
-The layout and composition of **Portfolio-Example.html** (the owner's previous portfolio) is the
-blueprint, recoloured into the owner's palette:
+Rooms 01–10 follow the layout logic of **Portfolio-Example.html** (the owner's previous
+portfolio) recoloured into the owner's palette; the landing page and shared top navigation were
+refined separately in v10 (see below):
 
 - Blush Pink `#E9AFC3` · Soft White `#FDF9FA` · Charcoal `#171419` · Dusty Rose `#C96F91`
 
-Reference layout reproduced:
+Landing page and navigation (v10):
 
-- White 56px top bar: contextual section label (left) + live clock, `>_` index and progress % (right).
-- Split hero: serif name, subtitle, lede and pill CTA left; arched frame right; animated
-  `exhibition-background.gif` atmosphere; horizontal section ticker.
-- White floating dock with the reference's 11 icons and dark active circle; **Index** pill on mobile.
-- Alternating rooms exactly like the reference: light Soft White rooms (01 About me, 02 Academic
-  Background, 04 Projects, 06 Career Development Plan, 08 Reflection, 10 References) and charcoal
-  rooms (03 Technical Skills, 05 Career Exploration, 07 Future Prospects, 09 Supporting Evidence).
+- **Landing page** — full-screen supplied landscape `bg-first-page.png` (original 1457×1079
+  PNG, copied to `assets/img/backgrounds/`, used with `background-size: cover` and no
+  distortion). Centered charcoal serif “Miera”, two-line role subtitle (“Computer Science
+  Student” / “Aspiring Application Security Analyst”), the short introduction, primary button
+  **Explore My Portfolio** (`#room-1`) and secondary link **View My Projects** (`#room-4`). No
+  portrait, avatar, arched frame or ticker. Subtle load stagger, 34s background drift,
+  desktop pointer parallax and gentle 3D content response (pointer effects disabled on touch and
+  `prefers-reduced-motion`).
+- **Shared top navigation** — one fixed translucent soft-white pill centred near the top on every
+  room: `Miera | Home · About · Skills · Projects · Career · Contact · Let's Connect`. Miera is
+  more prominent (serif); links are compact Instrument Sans with a dusty-rose active accent;
+  “Let's Connect” is a refined outlined pill. The bar subtly increases opacity/blur on scroll and
+  updates the active link to Home / About (`#room-1`) / Skills (`#room-3`) / Projects (`#room-4`) /
+  Career (`#room-5`) / Contact (`#contact`). At ≤760px it becomes a 44px hamburger opening an
+  accessible dropdown (touch, keyboard, Escape, outside click, focus return, inert when closed).
+  The previous top status bar, bottom icon dock, mobile Index pill and directory dialog were
+  removed from index.html so only this one navigation system remains.
+- **Contact destination** — no contact email or LinkedIn URL has been supplied, so Contact and
+  “Let's Connect” scroll to the existing footer contact anchor (`#contact`), which states honestly
+  that contact details are still to be added. No address, email or profile URL was invented.
+- Room 01–10 layout still reproduces the reference compositions: alternating light Soft White
+  rooms (01 About me, 02 Academic Background, 04 Projects, 06 Career Development Plan,
+  08 Reflection, 10 References) and charcoal rooms (03 Technical Skills, 05 Career Exploration,
+  07 Future Prospects, 09 Supporting Evidence).
 - **About Me (Room 01) enhancement** — supplied `about-me-bg.jpg` as a full-section cover
   background with a slow cinematic drift and readability veil; supplied `miera-picture.jpeg`
   (actual portrait) in an interactive 3D flip profile card (front portrait + “Click to discover
@@ -96,7 +114,7 @@ transparency is used on the page. No replacement doors were generated.
 ## Files
 
 ```
-index.html                    ← complete single-page exhibition (hero + 10 rooms + dialogs)
+index.html                    ← single-page portfolio (landing + 10 rooms + dialogs)
 404.html                      ← styled not-found page
 about.html … references.html  ← lightweight redirects to index.html#room-N (old links still work)
 Portfolio-Example.html        ← READ-ONLY layout reference (not modified, git-ignored, not deployed)
@@ -110,11 +128,14 @@ assets/css/technical-skills.css ← Room 03 only: skill categories, compact tile
 assets/css/projects.css       ← Room 04 only: 3-up pinned gallery, preview lightbox, case-study dialog
 assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detail dialog
 assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover tilt, doorway cinema + reverse close
+assets/css/portfolio-nav.css  ← index only: landing hero (bg-first-page.png) + shared floating top nav + mobile menu + footer contact anchor
 assets/css/print.css
-assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors (cinematic open/close) + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals
+assets/js/exhibition.js       ← shared modal/dialog helpers · career doors + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals/smooth anchors
+assets/js/portfolio-nav.js    ← shared top navigation: mobile menu, active section state, scroll style, hero pointer parallax/3D depth
 assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
-assets/img/backgrounds/exhibition-background.gif
+assets/img/backgrounds/bg-first-page.png            ← supplied landing landscape (unmodified copy, 1457×1079 PNG)
+assets/img/backgrounds/exhibition-background.gif    ← footer atmosphere only (no longer used on landing)
 assets/img/backgrounds/about-me-bg.jpg              ← supplied About background (unmodified copy)
 assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmodified copy)
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)

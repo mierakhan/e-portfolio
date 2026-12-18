@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Exhibition — A Personal Digital Universe · Miera</title>
-  <meta name="description" content="The Exhibition — the academic e-portfolio of Miera, a Computer Science (Software Development) student at UniSZA. Ten sections on background, projects, career direction and evidence.">
+  <title>Miera — Computer Science Student</title>
+  <meta name="description" content="Personal portfolio of Miera, a Computer Science student and aspiring Application Security Analyst — background, technical skills, projects, career direction and supporting evidence.">
   <meta name="theme-color" content="#100B12">
-  <meta property="og:title" content="The Exhibition — A Personal Digital Universe">
-  <meta property="og:description" content="The academic e-portfolio of Miera — Computer Science, Software Development.">
+  <meta property="og:title" content="Miera — Computer Science Student">
+  <meta property="og:description" content="Computer Science student and aspiring Application Security Analyst.">
   <link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/img/backgrounds/exhibition-background.gif">
   <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,11 +19,13 @@
   <link rel="stylesheet" href="assets/css/reference-v4.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
   <script>document.documentElement.classList.add("js");</script>
+  <link rel="preload" as="image" href="assets/img/backgrounds/bg-first-page.png">
   <link rel="stylesheet" href="assets/css/about-me.css">
   <link rel="stylesheet" href="assets/css/technical-skills.css">
   <link rel="stylesheet" href="assets/css/projects.css">
   <link rel="stylesheet" href="assets/css/career-plan.css">
   <link rel="stylesheet" href="assets/css/career-doors.css">
+  <link rel="stylesheet" href="assets/css/portfolio-nav.css">
 </head>
 <body class="page-exhibition">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -48,44 +50,41 @@
 <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></symbol>
 </defs></svg>
 
-  <a class="skip-link" href="#main">Skip to the exhibition</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="bar" id="bar">
-    <span class="bar__label" id="barLabel">Entrance</span>
-    <div class="bar__right">
-      <span class="bar__clock" id="clock">00:00 AM</span>
-      <span class="bar__sep" aria-hidden="true">·</span>
-      <button class="bar__index" type="button" data-open-index aria-haspopup="dialog" aria-controls="indexDialog" aria-label="Open the section index">&gt;_</button>
-      <span class="bar__pct" id="pct">0%</span>
-    </div>
-    <div class="bar__progress" aria-hidden="true"><span id="barProgress"></span></div>
+  <header class="site-nav-wrap">
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <a class="site-nav__brand" href="#top" aria-label="Miera — home">Miera</a>
+      <span class="site-nav__divider" aria-hidden="true"></span>
+      <button class="site-nav__toggle" type="button" aria-controls="siteNavMenu" aria-expanded="false" aria-label="Open navigation menu">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </button>
+      <div class="site-nav__menu" id="siteNavMenu">
+        <a class="site-nav__link" href="#top">Home</a>
+        <a class="site-nav__link" href="#room-1">About</a>
+        <a class="site-nav__link" href="#room-3">Skills</a>
+        <a class="site-nav__link" href="#room-4">Projects</a>
+        <a class="site-nav__link" href="#room-5">Career</a>
+        <a class="site-nav__link" href="#contact">Contact</a>
+        <a class="site-nav__link site-nav__link--cta" href="#contact">Let's Connect</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="hero__bg" aria-hidden="true">
-        <img class="hero__gif" src="assets/img/backgrounds/exhibition-background.gif" alt="" width="552" height="309">
-        <div class="hero__veil"></div>
-      </div>
+    <section class="hero hero--portfolio" id="top" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="hero__eyebrow">A Personal Digital Universe</p>
           <h1 class="hero__name" id="heroTitle">Miera</h1>
-          <p class="hero__subtitle">The Exhibition — A Personal Digital Universe</p>
-          <p class="hero__lede">An academic journey through my skills, projects, experiences and future in technology.</p>
-          <p class="hero__cta-row"><a class="hero__cta" href="#room-1">Enter the exhibition <span aria-hidden="true">→</span></a></p>
-        </div>
-        <div class="hero__portrait">
-          <div class="arch arch--hero" role="img" aria-label="Monogram placeholder for Miera's portrait">
-            <span class="arch__mono" aria-hidden="true">M</span>
-            <span class="arch__note">Portrait to be supplied</span>
+          <p class="hero__roles"><span class="hero__role hero__role--lead">Computer Science Student</span><span class="hero__role hero__role--focus">Aspiring Application Security Analyst</span></p>
+          <p class="hero__lede">Building digital solutions, exploring technology, and developing my skills in application security.</p>
+          <div class="hero__actions">
+            <a class="hero__cta" href="#room-1">Explore My Portfolio <span aria-hidden="true">→</span></a>
+            <a class="hero__secondary" href="#room-4">View My Projects <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero__caption"><span>Year 3 · Computer Science</span><span>Software Development · UniSZA</span></p>
         </div>
-      </div>
-      <div class="hero__ticker" aria-hidden="true">
-        <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
-        <div class="ticker__track"><span>The Exhibition — A Personal Digital Universe</span><span>01 About me</span><span>02 Academic Background</span><span>03 Technical Skills</span><span>04 Projects</span><span>05 Career Exploration</span><span>06 Career Development Plan</span><span>07 Future Prospects</span><span>08 Reflection</span><span>09 Supporting Evidence</span><span>10 References</span></div>
       </div>
     </section>
 
@@ -929,43 +928,15 @@
   <footer class="site-end">
     <div class="site-end__bg" aria-hidden="true"><img src="assets/img/backgrounds/exhibition-background.gif" alt=""></div>
     <div class="container site-end__inner">
-      <h2><a href="#top">Back to the entrance <span aria-hidden="true">↑</span></a></h2>
-      <p>The Exhibition — A Personal Digital Universe · Miera</p>
+      <h2><a href="#top">Back to top <span aria-hidden="true">↑</span></a></h2>
+      <p>Miera · Computer Science Student</p>
+      <div class="site-contact" id="contact" aria-label="Contact">
+        <p class="site-contact__kicker">Contact</p>
+        <p class="site-contact__note">Let’s connect — contact details are being finalised and will be added here.</p>
+      </div>
       <p class="site-end__legal">Bachelor of Computer Science (Software Development) with Honours, UniSZA · CSA30203 Special Topics in Computer Network Security · © 2026 Miera</p>
     </div>
   </footer>
-
-  <nav class="dock" id="dock" aria-label="Exhibition sections">
-    <a class="dock__link" href="#top" data-label="Back to top" aria-label="Back to top"><svg class="ic" aria-hidden="true" focusable="false"><use href="#up"/></svg></a><span class="dock__sep" aria-hidden="true"></span><a class="dock__link" href="#room-1" data-label="About me" aria-label="Section 01: About me"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i0"/></svg></a><a class="dock__link" href="#room-2" data-label="Academic Background" aria-label="Section 02: Academic Background"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i1"/></svg></a><a class="dock__link" href="#room-3" data-label="Technical Skills" aria-label="Section 03: Technical Skills"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i2"/></svg></a><a class="dock__link" href="#room-4" data-label="Projects" aria-label="Section 04: Projects"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i3"/></svg></a><a class="dock__link" href="#room-5" data-label="Career Exploration" aria-label="Section 05: Career Exploration"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i4"/></svg></a><a class="dock__link" href="#room-6" data-label="Career Development Plan" aria-label="Section 06: Career Development Plan"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i5"/></svg></a><a class="dock__link" href="#room-7" data-label="Future Prospects" aria-label="Section 07: Future Prospects"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i6"/></svg></a><a class="dock__link" href="#room-8" data-label="Reflection" aria-label="Section 08: Reflection"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i7"/></svg></a><a class="dock__link" href="#room-9" data-label="Supporting Evidence" aria-label="Section 09: Supporting Evidence"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i8"/></svg></a><a class="dock__link" href="#room-10" data-label="References" aria-label="Section 10: References"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i9"/></svg></a>
-  </nav>
-  <button class="mobile-index" type="button" data-open-index aria-haspopup="dialog" aria-controls="indexDialog">
-    <span class="mobile-index__bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Index</span>
-  </button>
-
-  <dialog class="dir" id="indexDialog" aria-labelledby="dirTitle">
-    <div class="dir__inner">
-      <div class="dir__head">
-        <div>
-          <p class="dir__kicker">Directory</p>
-          <h2 class="dir__title" id="dirTitle">Ten sections, <em>one practice.</em></h2>
-        </div>
-        <button class="dir__close" type="button" data-close-index>Close <span aria-hidden="true">✕</span></button>
-      </div>
-      <ol class="dir__list">
-        <li><a href="#room-1"><span class="dir__num">01</span><span><span class="dir__name">About me</span><span class="dir__desc">The person behind the work.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-2"><span class="dir__num">02</span><span><span class="dir__name">Academic Background</span><span class="dir__desc">My academic journey.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-3"><span class="dir__num">03</span><span><span class="dir__name">Technical Skills</span><span class="dir__desc">Languages, tools and how I have used them.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-4"><span class="dir__num">04</span><span><span class="dir__name">Projects</span><span class="dir__desc">Things I have built and designed.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-5"><span class="dir__num">05</span><span><span class="dir__name">Career Exploration</span><span class="dir__desc">Three pathways in security.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-6"><span class="dir__num">06</span><span><span class="dir__name">Career Development Plan</span><span class="dir__desc">Four milestones. One career destination.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-7"><span class="dir__num">07</span><span><span class="dir__name">Future Prospects</span><span class="dir__desc">Developments shaping application security.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-8"><span class="dir__num">08</span><span><span class="dir__name">Reflection</span><span class="dir__desc">What I have learned about myself.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-9"><span class="dir__num">09</span><span><span class="dir__name">Supporting Evidence</span><span class="dir__desc">Certificates, screenshots and documents.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-        <li><a href="#room-10"><span class="dir__num">10</span><span><span class="dir__name">References</span><span class="dir__desc">Sources behind this portfolio.</span></span><span class="dir__arrow" aria-hidden="true">→</span></a></li>
-      </ol>
-      <p class="dir__foot"><span>Miera — Computer Science · Software Development</span><a href="#top" data-close-index>Back to the entrance ↑</a></p>
-    </div>
-  </dialog>
 
 
   <dialog class="case-dialog" id="case-1" aria-labelledby="caseTitle-1">
@@ -1645,5 +1616,6 @@
 
   <script src="assets/js/exhibition.js"></script>
   <script src="assets/js/about-me.js"></script>
+  <script src="assets/js/portfolio-nav.js"></script>
 </body>
 </html>

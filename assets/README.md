@@ -5,7 +5,7 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `css/` — design tokens, base styles, components, page compositions, print styles
 - `js/` — vanilla JavaScript (no frameworks): navigation, overlays, motion, project dialogs
 - `fonts/` — self-hosted woff2 files (Instrument Serif, Instrument Sans) with licences
-- `img/backgrounds/` — background assets; includes `about-me-bg.jpg` (supplied About Me background, unmodified copy of project-root original) and the animated exhibition GIF
+- `img/backgrounds/` — background assets; includes `about-me-bg.jpg` (supplied About Me background, unmodified copy of project-root original), `bg-first-page.png` (supplied landing-page landscape, unmodified copy of project-root `bg-first-page.png`, 1457×1079 RGB PNG) and the animated exhibition GIF used only in the footer
 - `img/projects/` — real project screenshots, e.g. `learntrace-dashboard.webp`. The folder is
   currently empty (`.gitkeep` only), so Room 04 shows explicit “Screenshot required”
   placeholders for: `unipass-dashboard.webp`, `unitrade-marketplace.webp`,

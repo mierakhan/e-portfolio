@@ -51,8 +51,19 @@ Reference layout reproduced:
   is not present as an image file (only a saved `bg-page-project.html` page exists), so a
   charcoal/dusty-rose fallback is used until `bg-page-project.jpg/png/webp` is supplied.
 - **Room 05 Career Exploration** — centred room header and the four original door illustrations
-  (see mapping below) opening a full-screen career detail page with Back to Doors and tab
-  navigation, mirroring the reference career pages.
+  (see mapping below) in a horizontal row, each on a wrapper-based idle float with a soft ground
+  shadow that shrinks/fades as the door rises. Desktop hover lifts the frame and tilts it toward
+  the cursor without interrupting the float; float and tilt are separate elements.
+  Clicking/Enter/Space plays a cinematic doorway sequence (other doors dim and recede, the door
+  settles centrally, its leaf swings open from the left hinge with a subtle charcoal shade, a
+  soft blush/warm-white portal glow and light spill reveal behind it, the camera zooms through,
+  then the career room fades and rises in with a short stagger). “Back to Doors” / Escape plays
+  the reverse (room fades out, camera pulls back, leaf closes with a soft settle, portal fades,
+  door returns to its grid slot, other doors brighten and float resumes); clicking again or
+  Escape during the opening cancels safely. The full-screen career dialog keeps its Back to
+  Doors control and tab navigation. Floating and 3D tilt are disabled and open/close becomes a
+  simple fade under `prefers-reduced-motion`; touch devices keep the 2×2 grid, float, and no
+  hover tilt. All four door PNGs are used unmodified at their original aspect ratio.
 - **Room 06 Career Development Plan** — four compact milestone cards on a fine horizontal
   timeline on desktop (four columns; two per row on tablet; stacked compact cards on mobile).
   Each card shows only the large milestone number, period, short title, one introductory sentence
@@ -98,8 +109,9 @@ assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass 
 assets/css/technical-skills.css ← Room 03 only: skill categories, compact tiles, detail panel
 assets/css/projects.css       ← Room 04 only: 3-up pinned gallery, preview lightbox, case-study dialog
 assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detail dialog
+assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover tilt, doorway cinema + reverse close
 assets/css/print.css
-assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals
+assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors (cinematic open/close) + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals
 assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
 assets/img/backgrounds/exhibition-background.gif

@@ -326,3 +326,77 @@ Verification:
   missing local links/assets none; console/network errors none; regression pass for Skill Vault,
   4 career doors + tabs, evidence filters, project case dialog, index dialog, mobile Index and
   dock anchors.
+
+## v9 — Room 05 door animation refinement
+
+Scope: only Room 05 door motion and its career-dialog enter/leave choreography. Files changed:
+`assets/css/career-doors.css` (new, linked from `HEAD_INDEX`), the Room 05 block of
+`assets/js/exhibition.js`, generated `index.html` (one `<link>` line), README and this note.
+`404.html` unchanged; no door image, label, career content or other room changed.
+
+Implementation:
+- Each `.career-door` gets a `.door__float` wrapper around the existing `.door__frame` and a
+  `.door__shadow` sibling (created once by JS), so idle float (`doorFloat`, 6.4/5.8/6.9/6.1 s,
+  negative delays -0.5/-1.7/-2.9/-3.7 s, bob 8/9/7/6 px) never shares a transform with the
+  hover/tilt on `.door__frame`. Shadow (`doorShadow`) counters the float with scaleX/opacity.
+- Desktop pointer-only tilt uses CSS variables `--tilt-x/--tilt-y` (≤3.5°/4.5°), hover lift -6 px
+  on the frame, and leaves the float animation running. Touch/reduced-motion guards in CSS + JS.
+- Opening: `#room-5.is-cinema` pauses all floats and dims/recedes the three unselected doors;
+  after pausing, the selected image rect is measured and a `.door-cinema` overlay travels from
+  that rect to a centred 2:3 doorway. Leaf swings `rotateY(-108deg)` from `left center` over
+  0.64 s with a charcoal shade overlay; portal, light spill and 5 subtle motes reveal; stage
+  zooms to 2.4×; a soft warm flash plays; careerDialog opens at ~1.22 s with staggered header/
+  body/content rise; cinema hides at ~1.58 s. Total click → settled room ~2.0 s.
+- Closing: Back to Doors/Escape fades the room, reveals the zoomed-open doorway behind it
+  (dialog + backdrop made transparent while children fade), pulls the camera back, closes the
+  leaf with a 0.6 s keyframe (small 2.2° settle), fades portal/spill, returns the doorway to
+  the original measured rect, brightens other doors via `.is-finishing`, then closes the dialog
+  (~1.23 s measured to dialog close; transitions settle ~1.6 s). Focus returns to the opener.
+- Interruptions: second click/overlay click/Escape during opening cancels and unlocks; Escape
+  during closing completes immediately; rapid alternating clicks end in a clean open room.
+- Portal uses a soft-edged radial light panel (explicit ellipse mask, no hard rectangular slab)
+  and lowered glow/spill strengths; palette uses existing tokens (`--blush`, `--dusty`, `--ink`,
+  `--paper`) with warm-white light spills.
+- Short desktop viewports (≤820 px high, then ≤740 px high) compact Room 05 doors (max-width
+  920/820 px) and paddings so all four labels stay above the floating dock at 1366×768 and
+  1280×720; 1440×900 layout unchanged.
+- Reduced motion: no float/tilt/cinema; doors open via a 0.18 s opacity fade and close via a
+  0.16 s fade; focus/lock behavior preserved.
+- `will-change: transform` is set only on the three cinema transform layers during the
+  sequence and cleared when it ends.
+
+Verification (headless Edge CDP, dedicated harness `cdp_doors_v2.py` — 0 failures):
+- Desktop 1366×768: 4 doors, originals loaded 1024×1536 rendered ratio 0.667, one float wrapper
+  + shadow each; durations 6.4/5.8/6.9/6.1 s, delays -0.5/-1.7/-2.9/-3.7 s; all four float and
+  shadows animate; labels end at y=653 vs dock top 694; no overflow; two font families only.
+- Hover: frame `matrix3d` includes -6 px lift and 3D rotation; tilt signs flip at opposite corners
+  (`--tilt-x` 0.56°→ opposite; `--tilt-y` ±); float transform continues changing during hover;
+  reset matrix `matrix(1,0,0,1,0,0)` on leave.
+- Each of the 4 doors at 1366: opening shows dimmed doors opacity 0.36 / scale 0.965,
+  selected opacity 0, all floats paused, leaf transform origin `0px 261.1px` (left hinge),
+  portal opacity rising, 5 motes + spill, matching original image src, dialog waits until the
+  sequence finishes (measured click → dialog 1.26–1.28 s; settled room ~2.0 s). Open room titles,
+  tabs, panels, focus on Back, lock, hidden cinema and cleared will-change all correct; tab
+  switching verified; reverse close measured via probe 1.23 s to dialog close, focus returned to
+  the exact door, button rect drift 0 px, scroll/height unchanged, all floats running, all door
+  opacities 1, cinema hidden, no overflow.
+- Interruptions: Escape during opening cancels (no late open, focus restored, float running);
+  double click cancels; overlay click cancels; Enter/Space keyboard open, Escape cancels opening
+  or reverses open room; Escape mid-closing completes safely; 5 rapid alternating clicks end in
+  the correct open room, then close cleanly.
+- Tablet 820×1024: 2×2 grid (352 px cards, two rows), floats running, all 4 doors open/close with
+  no dialog overflow, focus restored, rect drift 0 px.
+- Mobile 390×844 touch: 2×2 grid (137 px cards), floats running, `(hover:hover) and
+  (pointer:fine)` false, touch tap opens, doorway rect 280×420 inside 390×844 during opening,
+  leaf animates, all 4 open/close with no dialog/body overflow, focus restored, labels end at
+  y=720 vs Index pill top 780, no pointer tilt.
+- Reduced motion: float/shadow `animation-name: none`, transforms none, hover tilt empty; all 4
+  doors open directly with `is-reduced-enter` (no `.door-cinema`) and close with
+  `is-reduced-leave` fade; Escape closes; focus correct.
+- Extra probe: leaf shade opacity 0.41 mid-open / 0.55 open; portal opacity 0.82 mid / 1 open;
+  `will-change: transform` present on stage/doorway/leaf during open and close, empty at rest;
+  close-mid leaf animation `doorLeafClose`, stage scale 1.55 pulling, portal 0.27 fading, floats
+  paused; mobile labels clear of Index pill; no errors.
+- A11y audit 0 findings (index + 404); missing site links/assets none; regression pass for Skill
+  Vault, evidence filters, project case dialog, index dialog, other rooms, dock/nav; `404.html`
+  unchanged and does not load `career-doors.css`; no image files modified.

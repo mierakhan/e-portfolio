@@ -272,10 +272,13 @@
   });
 
   /* ---------------------------------------------------------------------
-     Room 05 — Four career doors → full-screen career detail dialog + tabs
+     Room 05 — Four career doors → cinematic doorway → career detail dialog
+     Float is isolated on a wrapper; tilt/lift live on the frame; the
+     original door PNGs are never modified. Career tabs/content unchanged.
      --------------------------------------------------------------------- */
   const careerDialog = document.getElementById("careerDialog");
   if (careerDialog) {
+    const section5 = document.getElementById("room-5");
     const cfgEl = document.getElementById("careerConfig");
     let cfg = {};
     try { cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {}; } catch (err) { cfg = {}; }
@@ -283,6 +286,73 @@
     const tabsEl = document.getElementById("careerTabs");
     const bodyEl = careerDialog.querySelector(".career-dialog__body");
     const pages = Array.from(careerDialog.querySelectorAll("[data-career-panel]"));
+    const doors = Array.from(document.querySelectorAll("#room-5 [data-career-open]"));
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    let phase = "idle"; // idle | opening | open | closing | closing
+    let seq = 0;
+    let timers = [];
+    let activeDoor = null;
+    let savedGeometry = null;
+    let cinema = null;
+    let cinemaParts = null;
+
+    /* Idle float wrapper + ground shadow (created once around the existing frame) */
+    doors.forEach((door) => {
+      const frame = door.querySelector(".door__frame");
+      if (!frame) return;
+      if (frame.parentElement && frame.parentElement.classList.contains("door__float")) return;
+      const floatWrap = document.createElement("span");
+      floatWrap.className = "door__float";
+      frame.parentNode.insertBefore(floatWrap, frame);
+      floatWrap.appendChild(frame);
+      const shadow = document.createElement("span");
+      shadow.className = "door__shadow";
+      shadow.setAttribute("aria-hidden", "true");
+      floatWrap.appendChild(shadow);
+    });
+
+    const resetDoorTilt = (door) => {
+      if (!door) return;
+      door.classList.remove("is-tilting");
+      door.style.removeProperty("--tilt-x");
+      door.style.removeProperty("--tilt-y");
+    };
+    const resetAllTilt = () => doors.forEach(resetDoorTilt);
+
+    /* Pointer-only 3D tilt (no hover/tilt on touch devices or reduced motion) */
+    doors.forEach((door) => {
+      let raf = 0;
+      let lastEvent = null;
+      const applyTilt = () => {
+        raf = 0;
+        if (!lastEvent) return;
+        const rect = door.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.max(0, Math.min(1, (lastEvent.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (lastEvent.clientY - rect.top) / rect.height));
+        door.style.setProperty("--tilt-y", ((px - 0.5) * 9).toFixed(2) + "deg");
+        door.style.setProperty("--tilt-x", ((0.5 - py) * 7).toFixed(2) + "deg");
+        door.classList.add("is-tilting");
+      };
+      door.addEventListener("pointermove", (event) => {
+        if (phase !== "idle" || reduceMotion.matches || !finePointer.matches) return;
+        if (event.pointerType === "touch") return;
+        lastEvent = event;
+        if (!raf) raf = window.requestAnimationFrame(applyTilt);
+      });
+      const clearTilt = () => {
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        lastEvent = null;
+        resetDoorTilt(door);
+      };
+      door.addEventListener("pointerleave", clearTilt);
+      door.addEventListener("pointercancel", clearTilt);
+      door.addEventListener("blur", clearTilt);
+    });
 
     const showPage = (key, focusTab) => {
       pages.forEach((p) => { p.hidden = p.getAttribute("data-career-panel") !== key; });
@@ -296,9 +366,9 @@
       if (bodyEl) bodyEl.scrollTop = 0;
     };
 
-    const openCareer = (key, opener) => {
+    const prepareCareer = (key) => {
       const conf = cfg[key];
-      if (!conf) return;
+      if (!conf) return null;
       if (titleEl) titleEl.textContent = conf.title;
       if (tabsEl) {
         tabsEl.innerHTML = "";
@@ -334,20 +404,347 @@
       pages.forEach((p) => { p.hidden = true; });
       showPage(conf.tabs[0][0], false);
       if (bodyEl) bodyEl.scrollTop = 0;
-      openModal(careerDialog, opener);
-      const back = careerDialog.querySelector("[data-career-close]");
-      if (back) back.focus({ preventScroll: true });
+      return conf;
     };
 
-    document.querySelectorAll("[data-career-open]").forEach((btn) => {
-      btn.addEventListener("click", () => openCareer(btn.getAttribute("data-career-open"), btn));
+    const stopTimers = () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers = [];
+    };
+    const nextSeq = () => {
+      stopTimers();
+      seq += 1;
+      return seq;
+    };
+    const after = (token, ms, fn) => {
+      timers.push(window.setTimeout(() => { if (token === seq) fn(); }, ms));
+    };
+
+    const ensureCinema = () => {
+      if (cinema) return;
+      cinema = document.createElement("div");
+      cinema.className = "door-cinema";
+      cinema.setAttribute("aria-hidden", "true");
+      cinema.innerHTML = `
+        <div class="door-cinema__veil"></div>
+        <div class="door-cinema__stage">
+          <div class="door-cinema__doorway">
+            <div class="door-cinema__portal">
+              <div class="door-cinema__glow"></div>
+              <div class="door-cinema__spill"></div>
+              <div class="door-cinema__motes">
+                <i style="--mx:31%;--md:0.14s;--mx-drift:-12px"></i>
+                <i style="--mx:44%;--md:0.22s;--mx-drift:9px"></i>
+                <i style="--mx:58%;--md:0.3s;--mx-drift:-8px"></i>
+                <i style="--mx:69%;--md:0.18s;--mx-drift:14px"></i>
+                <i style="--mx:50%;--md:0.38s;--mx-drift:4px"></i>
+              </div>
+            </div>
+            <div class="door-cinema__leaf">
+              <img class="door-cinema__leaf-img" alt="" decoding="async">
+              <span class="door-cinema__leaf-shade"></span>
+            </div>
+          </div>
+        </div>
+        <div class="door-cinema__flash"></div>
+      `;
+      document.body.appendChild(cinema);
+      cinemaParts = {
+        stage: cinema.querySelector(".door-cinema__stage"),
+        doorway: cinema.querySelector(".door-cinema__doorway"),
+        leaf: cinema.querySelector(".door-cinema__leaf"),
+        leafImg: cinema.querySelector(".door-cinema__leaf-img"),
+      };
+      cinema.addEventListener("click", () => {
+        if (phase === "opening") cancelOpening();
+        else if (phase === "closing") finishClosing();
+      });
+    };
+
+    const clearCinemaWillChange = () => {
+      if (!cinemaParts) return;
+      cinemaParts.stage.style.willChange = "";
+      cinemaParts.doorway.style.willChange = "";
+      cinemaParts.leaf.style.willChange = "";
+    };
+
+    const resetCinema = () => {
+      if (!cinema) return;
+      cinema.classList.add("is-resetting");
+      cinema.classList.remove("is-active", "is-leaving", "is-centred", "is-portal", "is-open", "is-zooming", "is-pulling", "is-closing-leaf", "is-fading-portal", "is-flashing", "is-returning");
+      void cinema.offsetWidth;
+      cinema.classList.remove("is-resetting");
+      clearCinemaWillChange();
+    };
+
+    /* Freeze float (paused by #room-5.is-cinema) BEFORE measuring the door. */
+    const measureDoor = (door) => {
+      const img = door.querySelector(".door__img");
+      const rect = (img || door).getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const aspect = img && img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : (rect.width && rect.height ? rect.width / rect.height : 2 / 3);
+      const maxW = vw * (vw <= 640 ? 0.72 : 0.5);
+      const maxH = vh * (vw <= 640 ? 0.56 : 0.68);
+      let toH = Math.min(maxH, vw <= 640 ? 420 : 600);
+      let toW = toH * aspect;
+      if (toW > maxW) {
+        toW = maxW;
+        toH = toW / aspect;
+      }
+      const toLeft = (vw - toW) / 2;
+      let toTop = Math.max(18, (vh - toH) / 2 - (vh > 700 ? 6 : 0));
+      if (toTop + toH > vh - 18) toTop = Math.max(18, vh - 18 - toH);
+      return {
+        rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+        toLeft,
+        toTop,
+        toW,
+        toH,
+        travelX: rect.left - toLeft,
+        travelY: rect.top - toTop,
+        travelS: rect.width ? rect.width / toW : 1,
+      };
+    };
+
+    const applyGeometry = (geo) => {
+      if (!cinema) return;
+      const st = cinema.style;
+      st.setProperty("--to-left", `${geo.toLeft}px`);
+      st.setProperty("--to-top", `${geo.toTop}px`);
+      st.setProperty("--to-w", `${geo.toW}px`);
+      st.setProperty("--to-h", `${geo.toH}px`);
+      st.setProperty("--travel-x", `${geo.travelX}px`);
+      st.setProperty("--travel-y", `${geo.travelY}px`);
+      st.setProperty("--travel-s", `${geo.travelS}`);
+    };
+
+    const openReduced = (key, door) => {
+      if (!cfg[key]) return;
+      activeDoor = door;
+      phase = "opening";
+      openModal(careerDialog, door);
+      careerDialog.classList.add("is-reduced-enter", "is-room-enter");
+      const back = careerDialog.querySelector("[data-career-close]");
+      if (back) back.focus({ preventScroll: true });
+      phase = "open";
+      const token = nextSeq();
+      after(token, 230, () => careerDialog.classList.remove("is-reduced-enter", "is-room-enter"));
+    };
+
+    const startOpen = (key, door) => {
+      if (!cfg[key]) return;
+      if (!prepareCareer(key)) return;
+      activeDoor = door;
+      resetAllTilt();
+      if (reduceMotion.matches) {
+        openReduced(key, door);
+        return;
+      }
+      phase = "opening";
+      const token = nextSeq();
+      ensureCinema();
+
+      /* Pause the idle float and dim the siblings; then measure the frozen door. */
+      if (section5) section5.classList.add("is-cinema");
+      section5.classList.remove("is-finishing");
+      doors.forEach((d) => d.classList.remove("is-launching"));
+      door.classList.add("is-launching");
+      void section5.offsetWidth;
+      const geo = measureDoor(door);
+      savedGeometry = geo;
+
+      cinema.classList.add("is-resetting");
+      cinema.classList.remove("is-hidden", "is-active", "is-leaving", "is-centred", "is-portal", "is-open", "is-zooming", "is-pulling", "is-closing-leaf", "is-fading-portal", "is-flashing", "is-returning");
+      const imgEl = door.querySelector(".door__img");
+      const src = imgEl ? imgEl.getAttribute("src") : "";
+      if (src && cinemaParts.leafImg) cinemaParts.leafImg.src = src;
+      applyGeometry(geo);
+      void cinema.offsetWidth;
+      cinema.classList.remove("is-resetting");
+      cinemaParts.stage.style.willChange = "transform";
+      cinemaParts.doorway.style.willChange = "transform";
+      cinemaParts.leaf.style.willChange = "transform";
+
+      root.classList.add("is-locked");
+      cinema.classList.add("is-active");
+      void cinema.offsetWidth;
+
+      after(token, 20, () => cinema.classList.add("is-centred"));
+      after(token, 360, () => cinema.classList.add("is-open", "is-portal"));
+      after(token, 900, () => cinema.classList.add("is-zooming"));
+      after(token, 1040, () => cinema.classList.add("is-flashing"));
+      after(token, 1220, () => {
+        if (phase !== "opening") return;
+        openModal(careerDialog, door);
+        careerDialog.classList.add("is-room-enter");
+        phase = "open";
+        const back = careerDialog.querySelector("[data-career-close]");
+        if (back) back.focus({ preventScroll: true });
+        after(token, 1100, () => careerDialog.classList.remove("is-room-enter"));
+      });
+      after(token, 1580, () => {
+        if (!cinema) return;
+        cinema.classList.remove("is-flashing", "is-active");
+        cinema.classList.add("is-hidden");
+        clearCinemaWillChange();
+      });
+    };
+
+    const cancelOpening = () => {
+      if (phase !== "opening") return;
+      stopTimers();
+      seq += 1;
+      const opener = activeDoor;
+      if (cinema) {
+        cinema.classList.add("is-hidden");
+        resetCinema();
+      }
+      careerDialog.classList.remove("is-room-enter", "is-closing", "is-reduced-leave", "is-reduced-enter");
+      if (careerDialog.open) closeModal(careerDialog);
+      if (section5) section5.classList.remove("is-cinema", "is-finishing");
+      doors.forEach((d) => d.classList.remove("is-launching"));
+      root.classList.remove("is-locked");
+      activeDoor = null;
+      phase = "idle";
+      resetAllTilt();
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+
+    const finishClosing = () => {
+      stopTimers();
+      seq += 1;
+      const opener = modalOpeners.get(careerDialog) || activeDoor;
+      if (cinema) {
+        cinema.classList.add("is-hidden");
+        resetCinema();
+      }
+      if (section5) section5.classList.remove("is-cinema", "is-finishing");
+      doors.forEach((d) => d.classList.remove("is-launching"));
+      careerDialog.classList.remove("is-closing", "is-reduced-leave", "is-reduced-enter", "is-room-enter");
+      root.classList.remove("is-locked");
+      activeDoor = null;
+      phase = "idle";
+      if (careerDialog.open) closeModal(careerDialog);
+      resetAllTilt();
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+
+    const startClose = () => {
+      if (phase === "opening") {
+        cancelOpening();
+        return;
+      }
+      if (phase !== "open") return;
+      if (reduceMotion.matches) {
+        phase = "closing";
+        const token = nextSeq();
+        careerDialog.classList.remove("is-room-enter", "is-reduced-enter");
+        careerDialog.classList.add("is-closing", "is-reduced-leave");
+        after(token, 170, finishClosing);
+        return;
+      }
+
+      phase = "closing";
+      const token = nextSeq();
+      careerDialog.classList.remove("is-room-enter");
+      careerDialog.classList.add("is-closing");
+      ensureCinema();
+
+      if (activeDoor) {
+        const fresh = measureDoor(activeDoor);
+        savedGeometry = fresh;
+        applyGeometry(fresh);
+      }
+
+      /* Restore the zoomed-open doorway behind the fading room, then reverse. */
+      cinema.classList.add("is-resetting");
+      cinema.classList.remove("is-hidden", "is-leaving", "is-flashing", "is-pulling", "is-closing-leaf", "is-fading-portal", "is-returning");
+      cinema.classList.add("is-active", "is-centred", "is-portal", "is-open", "is-zooming");
+      if (activeDoor && cinemaParts.leafImg) {
+        const im = activeDoor.querySelector(".door__img");
+        const src = im ? im.getAttribute("src") : "";
+        if (src) cinemaParts.leafImg.src = src;
+      }
+      void cinema.offsetWidth;
+      cinema.classList.remove("is-resetting");
+      cinemaParts.stage.style.willChange = "transform";
+      cinemaParts.doorway.style.willChange = "transform";
+      cinemaParts.leaf.style.willChange = "transform";
+      root.classList.add("is-locked");
+
+      after(token, 200, () => {
+        cinema.classList.remove("is-zooming");
+        cinema.classList.add("is-pulling", "is-closing-leaf", "is-fading-portal");
+      });
+      after(token, 660, () => {
+        if (!savedGeometry) return;
+        const st = cinema.style;
+        st.setProperty("--travel-x", `${savedGeometry.travelX}px`);
+        st.setProperty("--travel-y", `${savedGeometry.travelY}px`);
+        st.setProperty("--travel-s", `${savedGeometry.travelS}`);
+        cinema.classList.remove("is-centred");
+        cinema.classList.add("is-returning");
+      });
+      after(token, 900, () => {
+        cinema.classList.add("is-leaving");
+        if (section5) section5.classList.add("is-finishing");
+      });
+      after(token, 960, () => { if (activeDoor) activeDoor.classList.remove("is-launching"); });
+      after(token, 1180, finishClosing);
+    };
+
+    doors.forEach((door) => {
+      door.addEventListener("click", () => {
+        if (phase === "opening") {
+          cancelOpening();
+          return;
+        }
+        if (phase === "closing") {
+          finishClosing();
+          return;
+        }
+        if (phase !== "idle") return;
+        startOpen(door.getAttribute("data-career-open"), door);
+      });
     });
 
     careerDialog.querySelectorAll("[data-career-close]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(careerDialog));
+      btn.addEventListener("click", () => {
+        if (phase === "open") startClose();
+        else if (phase === "closing") finishClosing();
+      });
     });
 
+    careerDialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      if (phase === "open") startClose();
+      else if (phase === "closing") finishClosing();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (phase === "opening") {
+        event.preventDefault();
+        cancelOpening();
+      } else if (phase === "closing") {
+        event.preventDefault();
+        finishClosing();
+      }
+    });
+
+    document.addEventListener("pointerdown", () => {
+      if (phase === "closing" && !reduceMotion.matches) finishClosing();
+    }, true);
+
     careerDialog.addEventListener("close", () => {
+      if (phase !== "idle") return;
+      if (cinema) {
+        cinema.classList.add("is-hidden");
+        resetCinema();
+      }
+      if (section5) section5.classList.remove("is-cinema", "is-finishing");
+      doors.forEach((d) => d.classList.remove("is-launching"));
       root.classList.remove("is-locked");
       const opener = modalOpeners.get(careerDialog);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });

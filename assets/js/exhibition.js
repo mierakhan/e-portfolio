@@ -293,54 +293,80 @@
   }
 
   /* ---------------------------------------------------------------------
-     Room 03 — Skill tiles + filters + feature card
+     Room 03 — Skill categories, compact tiles, detail panel
      --------------------------------------------------------------------- */
   const skillTiles = Array.from(document.querySelectorAll("[data-skill-tile]"));
-  const skillFilterBtns = Array.from(document.querySelectorAll("[data-skill-filter]"));
-  const feat = {
-    mono: document.getElementById("skillFeatureMono"),
-    title: document.getElementById("skillFeatureTitle"),
-    badge: document.getElementById("skillFeatureBadge"),
-    context: document.getElementById("skillFeatureContext"),
-    where: document.getElementById("skillFeatureWhere"),
+  const skillCats = Array.from(document.querySelectorAll("[data-skill-category]"));
+  const skillTilesWrap = document.getElementById("skillTiles");
+  const skillDetail = document.getElementById("skillDetail");
+  const detail = {
+    icon: document.getElementById("skillDetailIcon"),
+    cat: document.getElementById("skillDetailCat"),
+    name: document.getElementById("skillDetailName"),
+    badgeRow: document.getElementById("skillDetailBadgeRow"),
+    badge: document.getElementById("skillDetailBadge"),
+    note: document.getElementById("skillDetailNote"),
+    context: document.getElementById("skillDetailContext"),
+    where: document.getElementById("skillDetailWhere"),
   };
 
-  const paintFeature = (tile) => {
-    if (!tile || !feat.title) return;
-    if (feat.mono) feat.mono.textContent = tile.getAttribute("data-skill-mono") || "";
-    feat.title.textContent = tile.getAttribute("data-skill-name") || "";
-    if (feat.badge) feat.badge.textContent = tile.getAttribute("data-skill-badge") || "";
-    if (feat.context) feat.context.textContent = tile.getAttribute("data-skill-context") || "";
-    if (feat.where) feat.where.textContent = tile.getAttribute("data-skill-where") || "";
+  const retrigger = (el, cls) => {
+    if (!el || reduceMotion.matches) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+
+  const paintSkill = (tile) => {
+    if (!tile || !detail.name) return;
+    const tileIcon = tile.querySelector(".skill-tile__icon");
+    if (detail.icon && tileIcon) detail.icon.innerHTML = tileIcon.innerHTML;
+    if (detail.cat) detail.cat.textContent = tile.getAttribute("data-skill-catname") || "";
+    detail.name.textContent = tile.getAttribute("data-skill-name") || "";
+    if (detail.badge) detail.badge.textContent = tile.getAttribute("data-skill-badge") || "";
+    if (detail.badgeRow) detail.badgeRow.setAttribute("data-status", tile.getAttribute("data-skill-status") || "");
+    if (detail.note) detail.note.textContent = tile.getAttribute("data-skill-note") || "";
+    if (detail.context) detail.context.textContent = tile.getAttribute("data-skill-context") || "";
+    if (detail.where) detail.where.textContent = tile.getAttribute("data-skill-where") || "";
   };
 
   const selectSkill = (tile, focus) => {
     if (!tile || tile.hidden) return;
     skillTiles.forEach((t) => t.setAttribute("aria-pressed", t === tile ? "true" : "false"));
-    paintFeature(tile);
+    paintSkill(tile);
+    retrigger(skillDetail, "is-updating");
     if (focus) tile.focus({ preventScroll: true });
+  };
+
+  const showCategory = (cat) => {
+    skillCats.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-skill-category") === cat ? "true" : "false"));
+    skillTiles.forEach((t) => {
+      t.hidden = t.getAttribute("data-skill-cat") !== cat;
+    });
+    const visible = skillTiles.filter((t) => !t.hidden);
+    visible.forEach((t, i) => t.style.setProperty("--i", i));
+    const chosen = skillCats.find((b) => b.getAttribute("data-skill-category") === cat);
+    if (skillTilesWrap && chosen) {
+      const name = chosen.querySelector(".skill-cat__label");
+      if (name) skillTilesWrap.setAttribute("aria-label", name.textContent.trim() + " skills");
+      retrigger(skillTilesWrap, "is-switching");
+    }
+    const current = visible.find((t) => t.getAttribute("aria-pressed") === "true");
+    selectSkill(current || visible[0], false);
   };
 
   if (skillTiles.length) {
     skillTiles.forEach((tile) => {
       tile.addEventListener("click", () => selectSkill(tile, false));
     });
-
-    skillFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-skill-filter");
-        skillFilterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        skillTiles.forEach((t) => {
-          t.hidden = filter !== "all" && t.getAttribute("data-skill-cat") !== filter;
-        });
-        const current = skillTiles.find((t) => t.getAttribute("aria-pressed") === "true" && !t.hidden);
-        const firstVisible = skillTiles.find((t) => !t.hidden);
-        selectSkill(current || firstVisible, false);
-      });
+    skillCats.forEach((btn) => {
+      btn.addEventListener("click", () => showCategory(btn.getAttribute("data-skill-category")));
     });
-
-    const initial = skillTiles.find((t) => t.getAttribute("aria-pressed") === "true") || skillTiles[0];
-    paintFeature(initial);
+    const initial =
+      skillTiles.find((t) => t.getAttribute("aria-pressed") === "true" && !t.hidden) ||
+      skillTiles.find((t) => !t.hidden) ||
+      skillTiles[0];
+    paintSkill(initial);
   }
 
   /* ---------------------------------------------------------------------

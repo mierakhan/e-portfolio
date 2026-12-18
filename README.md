@@ -29,10 +29,13 @@ Reference layout reproduced:
   more”; back: Name, Programme, University, Campus, Academic Stage, Current CGPA, Career Goal).
   Includes gentle floating, desktop pointer tilt, layered glass panels, hover micro-interactions
   and full `prefers-reduced-motion` support. All rules are scoped to Room 01.
-- **Room 03 Technical Skills** — reference Skill Showcase: filter pills, 19-tile skill grid with
-  live selected-skill feature card, then **The Skill Vault** with four large category cards
-  (Practical experience · Academic knowledge · Basic exposure · Skills to develop) that open item
-  dialogs, followed by transferable skills and competency gap cards.
+- **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
+  categories (Programming Languages · Database · Development Tools · Operating Systems ·
+  Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology
+  marks, and a beside-grid detail panel (on mobile it moves below the grid) showing exposure
+  status, practical context and what was done. Then **The Skill Vault** with four large
+  category cards (Practical experience · Academic knowledge · Basic exposure · Skills to
+  develop) that open item dialogs, followed by transferable skills and competency gap cards.
 - **Room 04 Projects** — sticky intro + horizontal snap gallery of six project cards with detail
   dialogs.
 - **Room 05 Career Exploration** — centred room header and the four original door illustrations
@@ -73,14 +76,16 @@ assets/css/base.css           ← reset, typography, reveals, reduced motion
 assets/css/exhibition.css     ← reference structure and base components
 assets/css/reference-v4.css   ← v4 palette + Skill Showcase + career doors/dialog + restyle layer
 assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass panels, tilt base
+assets/css/technical-skills.css ← Room 03 only: skill categories, compact tiles, detail panel
 assets/css/print.css
-assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill filters · evidence filters · reveals
+assets/js/exhibition.js       ← bar/dock/clock/progress · dialogs · career doors/tabs · skill categories/detail · evidence filters · reveals
 assets/js/about-me.js         ← Room 01 only: flip card (click/Enter/Space) + desktop tilt
 assets/fonts/                 ← Instrument Serif + Instrument Sans (self-hosted, OFL licences)
 assets/img/backgrounds/exhibition-background.gif
 assets/img/backgrounds/about-me-bg.jpg              ← supplied About background (unmodified copy)
 assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmodified copy)
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)
+assets/img/icons/tech/                              ← technology marks used by Room 03 (inlined into index.html)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist

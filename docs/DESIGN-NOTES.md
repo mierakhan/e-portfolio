@@ -16,10 +16,12 @@ Measured structure:
   colours are NOT copied.
 - Room headers: top hairline, small ROOM 0X kicker, large serif title (~104px), subtitle; Career
   Exploration header is centred.
-- Room 03: filter pills (All, Programming, Database, Tools, Operating systems), a 4-column tile
-  grid with a selected-skill feature card, then “The Skill Vault” with four large category cards
-  (Practical experience 7 items, Academic knowledge 6, Basic exposure 4, Skills to develop 4),
-  then transferable skills and competency gaps.
+- Room 03: five clickable skill categories (Programming Languages, Database, Development Tools,
+  Operating Systems, Security & Networking; no All filter), a compact 4-column tile grid with
+  real monochrome technology marks, and a selected-skill detail panel beside the grid (below the
+  grid on mobile); then “The Skill Vault” with four large category cards (Practical experience
+  7 items, Academic knowledge 6, Basic exposure 4, Skills to develop 4), then transferable skills
+  and competency gaps.
 - Room 04: sticky intro + horizontal project showcase; six projects with conceptual covers and
   detail previews.
 - Room 05: four illustrated image doors (Career Overview, Application Security Analyst, VAPT
@@ -121,3 +123,48 @@ Verification:
 - Tabs (Interests / Learning Approach / Strengths / Aspirations) still switch correctly.
 - No horizontal overflow at 1440/768/390; missing links/assets none; a11y audit 0 findings;
   console/network errors none; original Downloads/root files untouched.
+
+## v6 — Technical Skills refinement (Room 03 only)
+
+Scope: only Room 03's Skill Showcase markup, styles and scripts changed; Skill Vault,
+transferable skills, competency gaps, navigation, dock and all other rooms are untouched.
+
+Implementation:
+- Removed the old "All / Programming / Database / Tools / Operating systems / Developing"
+  pill filter and the old text-monogram tiles. Replaced with five clickable categories:
+  Programming Languages (7), Database (2), Development Tools (8), Operating Systems (1),
+  Security & Networking (6) — 24 tiles in total. Default category on load: Programming
+  Languages with Python selected.
+- Tiles are compact 4-column cards (≈97px tall at 1440) with a consistent 32px icon
+  holder and 20px monochrome technology SVG mark, name and exposure badge. Icons use the
+  actual brand marks inlined from `tech_icons.json` (Simple Icons, MySQL dolphin from
+  Iconify `logos`, OWASP ZAP official bolt; three original monoline marks for conceptual
+  security skills). Only charcoal / blush / dusty-rose colours are used — no brand neon.
+- Selection updates a detail panel beside the grid (330px at 1440) showing category,
+  technology name and icon, exposure badge + explanation, Practical context and What I
+  have done. Stacks below the grid at ≤900px.
+- Category switches use staggered `skillTileIn` animation and detail panel `skillDetailIn`
+  fade; both are disabled under `prefers-reduced-motion`.
+- Hover: slight lift/scale (`translateY(-3px) scale(1.012)`), soft shadow and dusty-rose
+  border; selected tile gets a dusty-rose ring and blush icon chip.
+- Statuses kept factual: Used in projects / Used in practice (Python only) / Academic
+  exposure / Basic exposure / Skills to develop; Android Studio, SQLite, Figma and
+  networking theory are academic exposure, Docker Desktop and Ubuntu basic exposure;
+  Burp Suite, OWASP ZAP, OWASP Top 10 and practical security testing are marked as skills
+  to develop (not claimed experience). Bitrix24, JavaFX and other previously verified
+  items remain represented in the Skill Vault rather than given invented logos.
+
+Verification:
+- 5 category buttons, 24 tiles, 0 old `data-skill-filter` elements, 0 "All" filter;
+  initial view shows 7 Programming Languages tiles and detail panel Python.
+- All five categories toggled; each shows correct names and detail title/badge; PHP tile
+  selection updates title, badge, note, context and icon; aria-pressed updates.
+- Desktop 1440: detail panel beside grid (`x=1024` vs grid right `1002`), tile 221×97,
+  icon 20×20, no overflow. Tablet 768: 4-column grid, detail below grid; Mobile 390:
+  2-column grid, detail below grid; no horizontal overflow at either width.
+- Hover computed transform `matrix(1.012, 0, 0, 1.012, 0, -3)`, shadow and border colour
+  applied. Reduced motion: animation names `none`.
+- Regression checks: Skill Vault dialogs (4), all 4 career doors + tabs, evidence filters,
+  project dialog, index dialog, dock and anchors still work; console/network errors none;
+  a11y audit 0 findings; missing local links/assets none; 404.html unchanged (does not
+  load `technical-skills.css`).

@@ -10,6 +10,14 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `img/evidence/` — certificates, award documents, event photos, resume (PDF or JPG/WebP)
 - `img/profile/` — portrait photograph; `miera-picture.jpeg` is the supplied actual portrait (unmodified copy) used by the About Me flip card
 - `img/icons/` — custom monoline SVG icons
+- `img/icons/tech/` — verified technology marks used by the Room 03 Technical Skills
+  grid. Brand marks are from [Simple Icons](https://simpleicons.org/) (CC0 1.0),
+  with the MySQL dolphin mark from the Iconify `logos` set and the OWASP ZAP bolt
+  derived from the official logo at `zaproxy.org`; these paths are
+  inlined into the generated `index.html` so icons inherit the site's charcoal and
+  dusty-rose palette. `network.svg`, `webapi.svg` and `netsec.svg` are original monoline
+  icons for conceptual skills, not brand logos. All trademarks remain the property of
+  their respective owners and are used here for identification only.
 - `img/doors/` — the four original exhibition door illustrations used by the
   "Four main exhibition doors" Career Exploration section (Room 05). `pintu-pink.png`, `pintu-hijau.png`,
   `pintu-purple.png` and `pintu-gold.png` are byte-identical copies of the

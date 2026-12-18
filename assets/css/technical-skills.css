@@ -1,0 +1,337 @@
+/* ==========================================================================
+   THE EXHIBITION — Room 03 Technical Skills
+   Scoped under #room-3 so no other room is affected.
+   Compact category-driven skill grid + real technology logos + detail panel.
+   ========================================================================== */
+
+/* Keep the rest of the room untouched; only the skill showcase changes */
+
+#room-3 .skill-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.05rem;
+}
+
+#room-3 .skill-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.8rem;
+  border: 1px solid rgba(253, 249, 250, 0.22);
+  border-radius: 8px;
+  background: rgba(23, 20, 25, 0.32);
+  color: #E7DDE2;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+#room-3 .skill-cat:hover {
+  border-color: rgba(233, 175, 195, 0.62);
+  color: #FDF9FA;
+  transform: translateY(-1px);
+}
+#room-3 .skill-cat:focus-visible {
+  outline: 2px solid #E9AFC3;
+  outline-offset: 3px;
+}
+#room-3 .skill-cat[aria-pressed="true"] {
+  background: #E9AFC3;
+  border-color: #E9AFC3;
+  color: #171419;
+  font-weight: 600;
+}
+#room-3 .skill-cat__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.1rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  background: rgba(253, 249, 250, 0.12);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#room-3 .skill-cat[aria-pressed="true"] .skill-cat__count {
+  background: rgba(23, 20, 25, 0.14);
+}
+
+#room-3 .skill-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 330px);
+  gap: clamp(0.9rem, 1.8vw, 1.35rem);
+  align-items: start;
+}
+
+#room-3 .skill-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.7rem;
+}
+
+#room-3 .skill-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  min-height: 94px;
+  padding: 0.78rem 0.75rem 0.72rem;
+  border: 1px solid rgba(23, 20, 25, 0.1);
+  border-radius: 12px;
+  background: #FDF9FA;
+  color: #171419;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+#room-3 .skill-tile[hidden] {
+  display: none !important;
+}
+#room-3 .skill-tile:hover {
+  transform: translateY(-3px) scale(1.012);
+  border-color: rgba(201, 111, 145, 0.65);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+#room-3 .skill-tile:focus-visible {
+  outline: 2px solid #E9AFC3;
+  outline-offset: 3px;
+}
+#room-3 .skill-tile[aria-pressed="true"] {
+  border-color: #C96F91;
+  box-shadow: 0 0 0 1px #C96F91, 0 10px 22px rgba(201, 111, 145, 0.18);
+  transform: translateY(-2px);
+}
+
+#room-3 .skill-tile__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0.12rem;
+  border-radius: 9px;
+  background: #F7E4EC;
+  color: #171419;
+  transition: background 0.28s var(--ease), color 0.28s var(--ease), transform 0.3s var(--ease);
+}
+#room-3 .skill-tile:hover .skill-tile__icon {
+  background: #E9AFC3;
+  transform: translateY(-1px);
+}
+#room-3 .skill-tile[aria-pressed="true"] .skill-tile__icon {
+  background: #E9AFC3;
+  color: #171419;
+}
+
+#room-3 .tech-logo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
+#room-3 .tech-logo--line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#room-3 .skill-tile__name {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: #171419;
+}
+#room-3 .skill-tile__status {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #5B535C;
+}
+#room-3 .skill-tile__status i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C96F91;
+}
+#room-3 .skill-tile[data-skill-status="academic"] .skill-tile__status i { background: #A65274; }
+#room-3 .skill-tile[data-skill-status="basic"] .skill-tile__status i { background: #A99DA8; }
+#room-3 .skill-tile[data-skill-status="planned"] .skill-tile__status i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.2px #A99DA8;
+}
+
+/* --- Detail panel --------------------------------------------------------- */
+#room-3 .skill-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 1.3rem 1.25rem;
+  border: 1px solid rgba(201, 111, 145, 0.32);
+  border-radius: 16px;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    #F7E4EC;
+  color: #171419;
+  align-self: start;
+}
+#room-3 .skill-detail__head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+#room-3 .skill-detail__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(201, 111, 145, 0.28);
+  border-radius: 12px;
+  background: #FDF9FA;
+  color: #171419;
+  box-shadow: 0 6px 14px rgba(23, 20, 25, 0.08);
+}
+#room-3 .skill-detail__icon .tech-logo {
+  width: 26px;
+  height: 26px;
+}
+#room-3 .skill-detail__cat {
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+#room-3 .skill-detail__title h3 {
+  margin-top: 0.16rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #171419;
+}
+#room-3 .skill-detail__badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  padding: 0.26rem 0.58rem;
+  border: 1px solid rgba(201, 111, 145, 0.36);
+  border-radius: 999px;
+  background: rgba(253, 249, 250, 0.75);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+#room-3 .skill-detail__badge i {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C96F91;
+}
+#room-3 .skill-detail__badge[data-status="basic"] i { background: #8A7D87; }
+#room-3 .skill-detail__badge[data-status="planned"] i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.2px #8A7D87;
+}
+#room-3 .skill-detail__note {
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: #5B535C;
+}
+#room-3 .skill-detail__block {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(23, 20, 25, 0.12);
+}
+#room-3 .skill-detail__block h4 {
+  margin-bottom: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+#room-3 .skill-detail__block p {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #302A31;
+}
+
+/* --- Category switch + detail transitions --------------------------------- */
+@keyframes skillTileIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes skillDetailIn {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+#room-3 .skill-tiles.is-switching .skill-tile:not([hidden]) {
+  animation: skillTileIn 0.4s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+#room-3 .skill-detail.is-updating {
+  animation: skillDetailIn 0.32s var(--ease) backwards;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 1100px) {
+  #room-3 .skill-showcase { grid-template-columns: minmax(0, 1fr) 290px; }
+  #room-3 .skill-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  #room-3 .skill-showcase { grid-template-columns: 1fr; }
+  #room-3 .skill-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #room-3 .skill-detail { width: 100%; }
+}
+@media (max-width: 760px) {
+  #room-3 .skill-categories { gap: 0.38rem; margin-bottom: 0.9rem; }
+  #room-3 .skill-cat { padding: 0.46rem 0.68rem; font-size: 0.75rem; gap: 0.38rem; }
+  #room-3 .skill-cat__count { min-width: 1.15rem; height: 1rem; font-size: 0.54rem; }
+  #room-3 .skill-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+  #room-3 .skill-tile { min-height: 88px; padding: 0.68rem 0.65rem 0.64rem; }
+  #room-3 .skill-tile__name { font-size: 0.78rem; }
+  #room-3 .skill-detail { padding: 1.1rem 1.1rem 1.15rem; }
+}
+@media (max-width: 520px) {
+  #room-3 .skill-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #room-3 .skill-tile { min-height: 86px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #room-3 .skill-tile,
+  #room-3 .skill-tile__icon,
+  #room-3 .skill-cat { transition: none !important; }
+  #room-3 .skill-tiles.is-switching .skill-tile:not([hidden]),
+  #room-3 .skill-detail.is-updating { animation: none !important; }
+  #room-3 .skill-tile:hover,
+  #room-3 .skill-tile[aria-pressed="true"] { transform: none; }
+}

@@ -97,8 +97,8 @@
 }
 
 #room-1 .profile-back__list dt {
-  padding-top: 0.12rem;
-  font-size: 0.67rem;
+  padding-top: 0.1rem;
+  font-size: 0.7rem;
   font-weight: 600;
   line-height: 1.42;
   letter-spacing: 0.1em;
@@ -121,7 +121,7 @@
 }
 
 #room-1 .profile-card__hint {
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   padding: 0.5rem 0.85rem;
 }
 
@@ -150,7 +150,7 @@
 /* Right introduction panel: top-aligned, dominant, structured academic details */
 #room-1 .about-main {
   align-self: start;
-  margin-top: 6px;
+  margin-top: 0;
   padding: clamp(1.9rem, 2.9vw, 3rem);
   border: 1px solid rgba(253, 249, 250, 0.16);
   border-radius: 24px;
@@ -283,20 +283,20 @@
     padding: 0.34rem 0;
   }
   #room-1 .profile-back__list dt {
-    font-size: 0.61rem;
-    letter-spacing: 0.08em;
-    padding-top: 0.1rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    padding-top: 0.08rem;
   }
   #room-1 .profile-back__list dd {
-    font-size: 0.79rem;
-    line-height: 1.4;
+    font-size: 0.81rem;
+    line-height: 1.38;
   }
   #room-1 .profile-back__hint {
-    font-size: 0.61rem;
-    padding-top: 0.18rem;
+    font-size: 0.63rem;
+    padding-top: 0.16rem;
   }
   #room-1 .profile-card__hint {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
     padding: 0.44rem 0.7rem;
   }
   #room-1 .about-main {
@@ -397,7 +397,7 @@
 
 #room-2 .acad-fact dt {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.71rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -541,7 +541,7 @@
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.12em;
@@ -556,7 +556,7 @@
   border-radius: 999px;
   background: #F7E4EC;
   color: #8F3F60;
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
 }
 
@@ -731,7 +731,7 @@
 
 #room-2 .award-item__kicker {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -859,12 +859,12 @@
 }
 
 #room-3 .skill-cat__count {
-  min-width: 1.4rem;
-  height: 1.15rem;
-  padding: 0 0.3rem;
+  min-width: 1.45rem;
+  height: 1.2rem;
+  padding: 0 0.32rem;
   background: rgba(253, 249, 250, 0.14);
   color: #F4ECF0;
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 600;
 }
 
@@ -1010,7 +1010,7 @@
 
 #room-3 .skill-detail__cat {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1027,11 +1027,11 @@
 }
 
 #room-3 .skill-detail__badge {
-  padding: 0.34rem 0.68rem;
+  padding: 0.36rem 0.7rem;
   border: 1px solid rgba(201, 111, 145, 0.35);
   background: #FDF9FA;
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   color: #8F3F60;
 }
 
@@ -1050,7 +1050,7 @@
 #room-3 .skill-detail__block h4 {
   margin-bottom: 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;

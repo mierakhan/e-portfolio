@@ -545,3 +545,16 @@ Verification (headless Microsoft Edge/CDP):
   and mobile career dialog all pass; no console/network errors.
 - Preservation: Rooms 04–10 and landing/nav byte-identical; Room 1 and Room 3 markup identical;
   Room 2 only changed section; 404 and ten redirects unchanged; no images/fonts modified.
+
+### v11.1 — readability and wording polish
+
+- Raised remaining small labels on the refined sections: profile-back labels 0.70rem desktop /
+  0.64rem mobile, values 0.81rem mobile, flip hints 0.63–0.68rem, academic fact labels 0.71rem,
+  card tags 0.72rem, award kickers 0.72rem, skill category counts 0.70rem, detail category
+  labels/block headings 0.72rem and detail badges 0.70rem. Profile-back still fits exactly
+  (456/456 desktop, 412/412 mobile) with no clipping at 390px.
+- Software Engineering & Development Practices bullet 2 now reads “Recording expected and
+  actual test results (basic manual testing with Bitrix24)” per the brief; the other 18 bullets
+  and all facts remain unchanged.
+- Re-verified: `cdp_rooms123_verify.py` 0 failures; `cdp_a11y_new.py` 0 findings; screenshots
+  re-checked at 1440 and 390; no console/network errors.

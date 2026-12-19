@@ -56,6 +56,12 @@ Landing page and navigation (v10):
   same blush active state and larger readable labels. Then **The Skill Vault** with four large
   category cards (Practical experience · Academic knowledge · Basic exposure · Skills to
   develop) that open item dialogs, followed by transferable skills and competency gap cards.
+- **v11.1 polish** — final readability pass on the same three sections: profile-card labels
+  raised to 0.7rem (mobile 0.64rem) / values 0.81rem, hint and skill-detail labels/badges
+  raised to 0.70–0.72rem, category counts to 0.7rem, academic card tags/kickers to 0.71–0.72rem,
+  and the Software Engineering testing bullet aligned to the brief's exact wording
+  “Recording expected and actual test results (basic manual testing with Bitrix24)”.
+  No layout, navigation or other-room changes; Room 01/02/03 checks re-run green.
 - **v11 editorial refinement (About me · Academic Background · Technical Skills)** — a single
   index-only stylesheet (`assets/css/editorial-refinement.css`, scoped to `#room-1`, `#room-2`,
   `#room-3`) raises the visual quality of the three learning/profile sections without touching

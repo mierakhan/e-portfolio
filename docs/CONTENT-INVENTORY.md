@@ -20,7 +20,7 @@ pending appear on the site as designed placeholder frames, never as broken image
 
 | Item | Value | Status |
 |---|---|---|
-| Name | Miera (surname / full name not supplied) | Partial |
+| Name | Nur Shamiera Jan — displayed as **NUR SHAMIERA JAN** in About Me (short form “Miera” used in nav/hero) | Supplied |
 | Programme | Bachelor of Computer Science (Software Development) with Honours | Provided |
 | Institution | Universiti Sultan Zainal Abidin (UniSZA), Besut Campus, Terengganu | Provided |
 | Standing | Year 3, Semester 5 | Provided |

@@ -877,3 +877,41 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   present, each opens in the lightbox with contain and hidden single-image arrows, pending
   duplicate removed (13), 1920/390 layouts no overflow, 0 console errors.
   `cdp_evidence_verify.py` (23 galleries / 60 images / 13 pending): 0 failures; a11y 0.
+
+## v19 — About Me (Room 01) refinement
+
+- **Viewport / anchor**: `#room-1.about-room` now has `min-height: 100vh; min-height: 100svh`
+  and `padding-top: calc(var(--bar-h) + clamp(0.55rem, 1.2vw, 1.05rem))` (overridden on mobile
+  to `calc(var(--bar-h) + 0.85rem)`). The shared smooth-anchor handler in `exhibition.js` now
+  uses offset `0` for `#room-1` (other anchors keep `barH`), and `portfolio-nav.js` adds a
+  scoped `#room-1` handler plus hash/load alignment so the browser never lands at the old
+  `barH` offset. Clicking **About** (or loading `#room-1` directly) now puts the section top
+  exactly at the viewport top: no landing-hero strip, fixed nav floats over the section's own
+  background, and the heading starts below it (kicker at y=129 vs nav bottom y=74 at 1366).
+  At 1920 the grid bottom is 811 of 1080; at 1366 it is 754 of 768, so the profile card,
+  introduction and chips fit above the laptop fold. Other nav links are unchanged (Skills
+  still lands at `t=84`).
+- **Name**: profile card back heading, introduction heading, card `aria-label`, hidden
+  description and portrait alt now say **NUR SHAMIERA JAN** / Nur Shamiera Jan. Instrument Serif
+  at `clamp(2.5rem, 4.3vw, 4.25rem)` for the intro, `clamp(1.55rem, 1.9vw, 1.9rem)` on the card
+  back so the longer name stays one line; card-back rows tightened (padding, gaps, label column
+  6.4rem, dd 0.82rem) so all six rows fit at the smaller card height (back 407 = 407 at 1366;
+  mobile 412 = 412). The nav brand and landing hero still say “Miera” as before.
+- **Introduction**: kept the “Hello, I am” eyebrow; added `.about-headline` (Instrument Serif,
+  clamp 1.8–2.45rem, max-width 21ch, “Inspired to secure.” in italic blush) and rewrote
+  `.about-intro` with the supplied description (max-width 62ch, line-height 1.76). Removed
+  `.about-hr` and the `.about-meta` programme/university/stage/career-goal grid from the main
+  panel so it no longer repeats the card back; tabs and all other content remain.
+- **Badge**: the `<span class="profile-card__monogram">M</span>` markup and both its CSS rules
+  (desktop + mobile) were removed. Photo frame, portrait, shade and “Click to discover more”
+  hint are unchanged.
+- **Layout**: profile column `minmax(300px, clamp(320px, 25vw, 380px))`; chips compacted
+  (0.36rem 0.62rem, 0.72rem) to stay on one row under the smaller card; About `sec-title`
+  clamp 2.6–4.8rem and header margin reduced so the main content fits 768 px height at 1366.
+- **Verification**: `cdp_about_verify.py` — 0 failures across 1366×768, 1920×1080, 820 and 390:
+  exact top-0 landing, no hero strip, section min-height, nav clearance, name/headline/
+  description exact text, meta removed, monogram absent, photo loaded, flip click + keyboard,
+  back fit, tabs, other nav unaffected, direct `#room-1`, no console errors.
+  `cdp_rooms123_verify.py` 0 failures; `cdp_a11y_new.py` 0 findings; project regression
+  harness errors none; local link/asset scan 0 missing; only Room 01 section markup changed;
+  `404.html` and all 10 redirect pages unchanged.

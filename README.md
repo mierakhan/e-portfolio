@@ -70,6 +70,16 @@ Landing page and navigation (v10):
   more”; back: Name, Programme, University, Campus, Academic Stage, Current CGPA, Career Goal).
   Includes gentle floating, desktop pointer tilt, layered glass panels, hover micro-interactions
   and full `prefers-reduced-motion` support. All rules are scoped to Room 01.
+- **v19 About Me refinement (Room 01)** — the About anchor now lands exactly at the top of
+  Room 01 (`#room-1` offset 0) so no strip of the landing hero shows above it; the section has
+  `min-height: 100svh` with top padding that clears the fixed nav. The displayed name in the
+  About section is **NUR SHAMIERA JAN** (profile card front/back and introduction heading),
+  set in Instrument Serif. The introduction is now the headline “Curious by nature. Driven to
+  build. Inspired to secure.” followed by a single personal description paragraph, with the
+  repeated programme/university/stage/career-goal grid removed from the main panel (those
+  facts remain on the card back). The circular “M” monogram is completely removed from the
+  portrait; the photograph, framing, 3D flip interaction, tabs, background and animations are
+  preserved. Verified at 1366×768, 1920×1080, 820 and 390 (see docs/DESIGN-NOTES.md v19).
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology

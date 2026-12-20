@@ -1332,7 +1332,7 @@
       event.preventDefault();
       closeAllDialogs();
       const scroll = () => {
-        const offset = id === "#top" || id === "#room-4" ? 0 : barH;
+        const offset = id === "#top" || id === "#room-4" || id === "#room-1" ? 0 : barH;
         const y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion.matches ? "auto" : "smooth" });
         if (history.pushState) history.pushState(null, "", id);

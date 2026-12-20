@@ -114,6 +114,61 @@
   updateNav();
 
   /* ---------------------------------------------------------------------
+     About anchor: land exactly at the top of Room 01 so the floating nav
+     never leaves a strip of the landing hero above the section. Scoped to
+     #room-1 only; every other anchor keeps the native scroll behaviour.
+     --------------------------------------------------------------------- */
+  const aboutSection = document.getElementById("room-1");
+  const aboutOffsetTop = () =>
+    aboutSection
+      ? aboutSection.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0)
+      : 0;
+  const goToAbout = (smooth) => {
+    if (!aboutSection) return;
+    window.scrollTo({
+      top: aboutOffsetTop(),
+      left: 0,
+      behavior: smooth && !reduceMotion.matches ? "smooth" : "auto",
+    });
+  };
+
+  document.addEventListener("click", (event) => {
+    if (!event.target || !event.target.closest) return;
+    const link = event.target.closest('a[href="#room-1"]');
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    goToAbout(true);
+    if (window.history && window.history.pushState) {
+      window.history.pushState(null, "", "#room-1");
+    } else {
+      window.location.hash = "#room-1";
+    }
+    requestNavUpdate();
+  });
+
+  const alignAboutHash = () => {
+    if (!aboutSection || window.location.hash !== "#room-1") return;
+    goToAbout(false);
+    requestNavUpdate();
+  };
+
+  window.addEventListener("hashchange", alignAboutHash);
+  window.addEventListener("popstate", alignAboutHash);
+  window.addEventListener("load", alignAboutHash);
+  window.addEventListener("pageshow", alignAboutHash);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignAboutHash);
+
+  /* ---------------------------------------------------------------------
      Landing hero: subtle pointer parallax + 3D depth (desktop, motion-safe)
      --------------------------------------------------------------------- */
   const hero = document.getElementById("top");

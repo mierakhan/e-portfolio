@@ -770,3 +770,52 @@ Verification:
   remain unsupplied (honest placeholder kept).
 - Published to https://github.com/mierakhan/e-portfolio (`main`, root). Live Pages verified at
   https://mierakhan.github.io/e-portfolio/ after pushing.
+
+## v16 — Projects action hierarchy + evidence card rebalance
+
+Scope: Room 04 project cards/case-study gallery, Room 09 evidence card layout, and the shared
+Room 04/09 JavaScript. Other rooms, navigation, palette, typography and content unchanged;
+404 and redirect stubs unchanged from `f4bfd76`.
+
+Room 04 main page:
+- `project_card_media_html` now emits a static `<div class="pj-card__preview-btn">` (no button,
+  no `data-lightbox-open`, no `aria-haspopup`, no “Enlarge/zoom” badge) for all six cards. The
+  old `.pj-card__zoom` markup is gone; cursor is default; `#room-4 .pj-card__zoom { display:none }`
+  guards the legacy style. Carousel arrows, counter, hover tilt and 2.5% hover zoom stay.
+- Lightbox triggers now exist only in the five case-study Interface Screenshots galleries
+  (`case-gallery__enlarge`, 44px, beside the caption, `data-lightbox-open="lightbox-N"`).
+  `pjGalleryApi.setLightboxFromCard` reads the current index from the enclosing gallery so the
+  lightbox opens on the screenshot currently shown in the case study.
+- Nested dialog handling: on any animated dialog `close`, `html.is-locked` is removed only when
+  no other `dialog[open]` remains, so closing the lightbox over an open case study keeps the
+  page locked and focus returns to the case study's Enlarge button. Case remains open; Escape
+  closes only the top lightbox.
+
+Room 09 Supporting Evidence:
+- `.eg-grid` is 3 columns on desktop (1366: ~389px cards; stage ~389×291; project cards
+  ~661px tall vs 590×789 before). Single-card groups (`data-eg-count="1"`) use a centred
+  horizontal spotlight max-width 980px (1366: 980×356; media 372×354; stage 371×278 vs 588×441)
+  with vertically centred body content; two-card groups (`data-eg-count="2"`, workshops) use
+  two full-width horizontal cards (~593×320 vs 590×789). At ≤900px grids are 2 columns (single
+  spotlight stays horizontal; two-card group stacks internally); at ≤700px one column with all
+  cards vertical. Body typography/padding, captions, bars and stages were tightened; arrows
+  remain 44px; all evidence text and interactions are unchanged.
+
+Verification (`cdp_ui_polish_verify.py`, 0 failures):
+- Main Projects: 6 cards, 0 zoom badges, 0 preview buttons, 0 card lightbox triggers; clicking a
+  screenshot opens no dialog; arrows/counter/keyboard and hover tilt/zoom work; Read Case Study
+  remains the labelled action.
+- Case studies: all 6 open with 8 sections; 1–5 carry the Enlarge button inside the caption row;
+  Lightbox opens at the current screenshot (tested 2/4 after thumbnail switch; LearnTrace 1/6),
+  contain + fit + 44px arrows; next/prev/ArrowLeft/Escape/backdrop/dark-stage/Close all work;
+  Escape from lightbox leaves case open, locked, focus on Enlarge; closing case unlocks and
+  returns focus to Read Case Study; MoneyTwin case keeps placeholder with no Enlarge.
+- Evidence: 3-column desktop, 2-up horizontal workshops, centred 980×356 solo card with matched
+  left/right gaps and 371×278 image stage, 389px project cards with no overlap; carousel and
+  lightbox still work; 1920/1366/820/390 responsive grids (3/3/2/1), no overflow, 44px controls;
+  reduced motion still opens the case lightbox.
+- `cdp_evidence_verify.py` (updated compact-layout expectations): 0 failures; existing
+  `cdp_regression_projects.py`: pass; `cdp_a11y_new.py`: 0 findings; link scan: 0 missing.
+- Visual review: Room 04 at 1366 (no zoom badge), case study + Enlarge + nested lightbox at
+  1366/390, evidence academic spotlight at 1366/1920/820/390, projects 3-up at 1366/1920,
+  workshops 2-up at 1366.

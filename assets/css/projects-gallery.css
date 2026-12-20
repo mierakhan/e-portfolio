@@ -22,6 +22,15 @@
 
 #room-4 .pj-card__preview-btn {
   aspect-ratio: 4 / 3;
+  cursor: default;
+}
+
+#room-4 .pj-card__preview-btn:focus-visible {
+  outline: none;
+}
+
+#room-4 .pj-card__zoom {
+  display: none;
 }
 
 #room-4 .pj-card__body {
@@ -244,16 +253,63 @@
   left: 0.9rem;
 }
 
-.case-gallery__caption {
-  min-height: 2.9em;
-  margin: 0;
-  padding: 0.8rem 1.1rem;
+.case-gallery__captionrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.6rem;
+  padding: 0.65rem 0.9rem 0.65rem 1.1rem;
   border-top: 1px solid rgba(253, 249, 250, 0.09);
   background: #171419;
+}
+
+.case-gallery__caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.8em;
+  margin: 0;
   color: #FDF9FA;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.45;
+}
+
+.case-gallery__enlarge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 44px;
+  padding: 0.45rem 0.72rem;
+  border: 1px solid rgba(253, 249, 250, 0.24);
+  border-radius: 8px;
+  background: rgba(253, 249, 250, 0.06);
+  color: #FDF9FA;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease);
+}
+
+.case-gallery__enlarge .pj-zoom-glyph {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.case-gallery__enlarge:hover {
+  border-color: #E9AFC3;
+  background: #E9AFC3;
+  color: #171419;
+}
+
+.case-gallery__enlarge:focus-visible {
+  outline: 2px solid #E9AFC3;
+  outline-offset: 2px;
 }
 
 .case-gallery__thumbs {
@@ -460,9 +516,17 @@
   .case-gallery__stage {
     height: clamp(240px, 38vh, 340px);
   }
+  .case-gallery__captionrow {
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem 0.65rem 0.82rem;
+  }
   .case-gallery__caption {
-    padding: 0.72rem 0.85rem;
-    font-size: 0.86rem;
+    font-size: 0.83rem;
+  }
+  .case-gallery__enlarge {
+    padding: 0.42rem 0.58rem;
+    font-size: 0.74rem;
   }
   .lightbox-dialog--gallery .lightbox-dialog__panel {
     padding-top: 3.55rem;

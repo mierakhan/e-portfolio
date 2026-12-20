@@ -220,7 +220,7 @@
     });
     dialog.addEventListener("close", () => {
       dialog.classList.remove("is-closing");
-      root.classList.remove("is-locked");
+      if (!document.querySelector("dialog[open]")) root.classList.remove("is-locked");
       const opener = modalOpeners.get(dialog);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
@@ -1226,7 +1226,7 @@
         const cap = slides[index].getAttribute("data-caption") || "";
         if (counter) counter.textContent = (index + 1) + " / " + count;
         if (captionEl) captionEl.textContent = cap;
-        if (preview) preview.setAttribute("aria-label", "Enlarge " + title + " screenshot " + (index + 1) + " of " + count + ": " + cap);
+        if (preview && preview.tagName === "BUTTON") preview.setAttribute("aria-label", "Enlarge " + title + " screenshot " + (index + 1) + " of " + count + ": " + cap);
         const active = slides[index];
         if (active && active.loading === "lazy") active.loading = "eager";
         galleryRoot.setAttribute("data-pj-index", String(index));

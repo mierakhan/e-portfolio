@@ -15,6 +15,21 @@ requests at runtime. Relative paths only.
 - Deployment source: `main` branch, repository root (`.nojekyll` included). Latest build pushed from
   the local project at `C:\Users\nsham\Documents\The-Exhibition`.
 
+## Latest UI refinement (v16)
+
+- **Room 04 main Projects page** — removed the “Enlarge” badge and all image-enlargement
+  triggers from project cards. Previews are now static; carousel arrows/counters, hover tilt/zoom
+  and **Read Case Study** remain. Clicking a project image on the main page opens nothing.
+- **Project case studies** — each Interface Screenshots gallery keeps its carousel, thumbnails,
+  captions and lightbox, with a compact 44px **Enlarge** button beside the current caption. The
+  lightbox opens at the case study's current screenshot, layers above the case study, and closes
+  back to it without unlocking the page.
+- **Room 09 Supporting Evidence** — evidence cards were reduced and rebalanced for laptops:
+  3-column grid on desktop, single-card groups use a centred horizontal spotlight (max 980px,
+  image left / text right), two-card groups use a balanced 2-up horizontal layout, 2 columns at
+  ≤900px and 1 column at ≤700px. Image stages are smaller, cards are tighter, and existing
+  filters, carousels, enlarge/lightbox and all evidence content are unchanged.
+
 ## Design direction (Portfolio-Example room layout, pink / white / black palette)
 
 Rooms 01–10 follow the layout logic of **Portfolio-Example.html** (the owner's previous

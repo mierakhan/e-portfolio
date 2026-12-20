@@ -145,9 +145,30 @@ Landing page and navigation (v10):
   Main goal, Learning activities, Practical actions, Measurable outcomes plus the preserved
   Timeline and Expected evidence note. Esc, close button and backdrop dismissal all work, scroll is
   locked in the background, and full activities/outcomes are no longer shown on the main page.
-- **Room 09 Supporting Evidence** — category filter pills and cream evidence cards on charcoal:
-  Academic achievements · Certificates and training · Leadership and extracurricular · Project
-  screenshots · Other supporting documents.
+- **Room 09 Supporting Evidence (v13)** — the owner's 54 supplied JPEGs plus one PDF certificate
+  are integrated into a curated evidence gallery with filters: Academic achievements ·
+  Competitions & recognition · Military training & Wataniah · Leadership & community · Workshops
+  & seminars · Certificates & documents · Project screenshots · Pending uploads. 19 gallery
+  collections across 8 groups (15 multi-image, 4 single-image, 53 display items after skipping
+  two byte-identical duplicate JPEGs): Dean’s Award (2), Top Coders 2026 (3), APMS (3), KADAR
+  (6 incl. certificate), Kawad Teras Disiplin (2), Perbarisan Bulanan (3), Latihan Kem Tahunan
+  (3), Perarakan Hari Kemerdekaan ke-68 (1), Suara Wataniah (2), Kehidupan Wataniah (1), Serikan
+  Harapan (2), CSR Kita Prihatin (2), CIMIC (3), Webinar: How Hackers Break into AI (1),
+  UTM/MDEC digital-skills workshop (3), Introduction to AI — Google / Coursera (1, from the
+  supplied PDF), EZ Rental (2), RumahRasa (7) and LearnTrace (6). Cards are large 2-column
+  editorial panels with dark matte image stages (object-fit: contain, no cropping), fixed 4:3
+  stage to prevent layout shift, a caption bar with 44px previous/next arrows (hidden when only
+  one image) and a counter such as “1 / 6”. Hover adds a gentle pointer-following 3D tilt and
+  subtle image zoom; keyboard ArrowLeft/ArrowRight switches images; selecting an image opens a
+  large `.lightbox-dialog` viewer (contain, close button, arrows, counter, caption,
+  Escape/backdrop/stage-outside close, focus return). The existing 14 pending records (CGPA
+  result, Google/AI certificates, three project screenshots, professional documents) remain
+  unchanged in a quieter “Pending uploads” archive. All 52 unique supplied JPEGs and the supplied
+  PDF are kept in `assets/img/evidence/<collection>/`; the JPEGs and PDF are byte-identical
+  copies of the root originals, which were never renamed, edited or deleted. Two further root
+  files (LEARNTRACE 2 and LEARNTRACE 5) are byte-identical duplicates of shown screenshots and
+  were deliberately not repeated. The PDF certificate is displayed as an uncropped 170 dpi PNG
+  render with a link to the original PDF.
 - Other rooms mirror the reference compositions: About (arch plate, chips, meta grid, topic tabs,
   feature panel), Academic (overview band + four colour-varied knowledge cards + caveat +
   achievement band), Future (six-row accordion),
@@ -188,6 +209,7 @@ assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover ti
 assets/css/portfolio-nav.css  ← index only: landing hero (bg-first-page.png) + shared floating top nav + mobile menu + footer contact anchor
 assets/css/editorial-refinement.css ← index only: v11 editorial refinement for Rooms 01, 02 and 03 (scoped)
 assets/css/career-card.css    ← index only: v12 centred Room 05 career information card, artwork, sections, responsive + motion styles
+assets/css/evidence-gallery.css ← index only: v13 Room 09 evidence cards, galleries, lightbox, motion + responsive styles
 assets/css/print.css
 assets/js/exhibition.js       ← shared modal/dialog helpers · career doors + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals/smooth anchors
 assets/js/portfolio-nav.js    ← shared top navigation: mobile menu, active section state, scroll style, hero pointer parallax/3D depth
@@ -200,6 +222,7 @@ assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmod
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)
 assets/img/icons/tech/                              ← technology marks used by Room 03 (inlined into index.html)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
+assets/img/evidence/<19 collections>/               ← 52 unique supplied JPEGs + 1 PDF certificate (+ PNG display render); see assets/README.md
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist
 docs/DEPLOYMENT.md            ← GitHub Pages steps + backup archive

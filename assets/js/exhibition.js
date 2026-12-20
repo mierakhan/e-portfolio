@@ -274,6 +274,143 @@
   });
 
   /* ---------------------------------------------------------------------
+     Room 09 — Evidence galleries: per-card image collections, 3D tilt,
+     keyboard arrows and the enlarged image viewer (lightbox).
+     --------------------------------------------------------------------- */
+  const egCards = Array.from(document.querySelectorAll("[data-eg-gallery]"));
+  const egLightbox = document.getElementById("evidenceLightbox");
+  if (egCards.length && egLightbox) {
+    const egFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const lbImg = egLightbox.querySelector("#egLightboxImg");
+    const lbTitle = egLightbox.querySelector("#egLightboxTitle");
+    const lbCaption = egLightbox.querySelector("[data-eg-lb-caption]");
+    const lbCounter = egLightbox.querySelector("[data-eg-lb-counter]");
+    const lbPrev = egLightbox.querySelector("[data-eg-lb-prev]");
+    const lbNext = egLightbox.querySelector("[data-eg-lb-next]");
+    const lbStage = egLightbox.querySelector("[data-eg-lb-stage]");
+
+    const egSlides = (card) => Array.from(card.querySelectorAll(".eg-slide"));
+    const egShow = (card, index, dir) => {
+      const slides = egSlides(card);
+      if (!slides.length) return;
+      const total = slides.length;
+      const next = ((index % total) + total) % total;
+      slides.forEach((slide, i) => {
+        const active = i === next;
+        slide.classList.toggle("is-active", active);
+        if (active) slide.removeAttribute("aria-hidden");
+        else slide.setAttribute("aria-hidden", "true");
+      });
+      const counter = card.querySelector("[data-eg-counter]");
+      const captionEl = card.querySelector(".eg-caption");
+      const stageBtn = card.querySelector("[data-eg-open]");
+      const caption = slides[next].getAttribute("data-eg-caption") || "";
+      if (counter) counter.textContent = (next + 1) + " / " + total;
+      if (captionEl) captionEl.textContent = caption;
+      if (stageBtn) stageBtn.setAttribute("aria-label", "Open larger image: " + caption);
+      card.dataset.egIndex = String(next);
+      card.dataset.egDir = String(dir || 1);
+    };
+
+    let lbCard = null;
+    let lbIndex = 0;
+    let lbTotal = 0;
+
+    const egLbUpdate = () => {
+      if (!lbCard) return;
+      const slides = egSlides(lbCard);
+      lbTotal = slides.length;
+      lbIndex = ((lbIndex % lbTotal) + lbTotal) % lbTotal;
+      const slide = slides[lbIndex];
+      const titleEl = lbCard.querySelector(".eg-body h4");
+      lbImg.setAttribute("src", slide.getAttribute("src") || "");
+      lbImg.setAttribute("alt", slide.getAttribute("alt") || "");
+      lbTitle.textContent = titleEl ? titleEl.textContent : "Supporting evidence";
+      lbCaption.textContent = slide.getAttribute("data-eg-caption") || "";
+      lbCounter.textContent = (lbIndex + 1) + " / " + lbTotal;
+      const single = lbTotal <= 1;
+      lbPrev.hidden = single;
+      lbNext.hidden = single;
+    };
+
+    const egLbStep = (delta) => {
+      if (!lbCard || !egLightbox.open) return;
+      lbIndex += delta;
+      egLbUpdate();
+    };
+
+    const egLbOpen = (card, index, opener) => {
+      lbCard = card;
+      lbIndex = index;
+      egLbUpdate();
+      openAnimatedDialog(egLightbox, opener);
+    };
+
+    egCards.forEach((card) => {
+      const slides = egSlides(card);
+      if (!slides.length) return;
+      const prev = card.querySelector("[data-eg-prev]");
+      const next = card.querySelector("[data-eg-next]");
+      const stageBtn = card.querySelector("[data-eg-open]");
+      const inner = card.querySelector(".eg-card__inner");
+      card.dataset.egIndex = "0";
+      const total = slides.length;
+      if (prev) prev.addEventListener("click", () => egShow(card, Number(card.dataset.egIndex || 0) - 1, -1));
+      if (next) next.addEventListener("click", () => egShow(card, Number(card.dataset.egIndex || 0) + 1, 1));
+      if (stageBtn) {
+        stageBtn.addEventListener("click", () => egLbOpen(card, Number(card.dataset.egIndex || 0), stageBtn));
+      }
+      if (total > 1) {
+        card.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          if (!event.target.closest("[data-eg-open], [data-eg-prev], [data-eg-next]")) return;
+          event.preventDefault();
+          egShow(card, Number(card.dataset.egIndex || 0) + (event.key === "ArrowLeft" ? -1 : 1), event.key === "ArrowLeft" ? -1 : 1);
+        });
+      }
+      if (inner) {
+        card.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch" || reduceMotion.matches || !egFine.matches) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          inner.style.setProperty("--eg-ry", ((px - 0.5) * 4.6).toFixed(2) + "deg");
+          inner.style.setProperty("--eg-rx", ((0.5 - py) * 3.8).toFixed(2) + "deg");
+          card.classList.add("is-tilting");
+        });
+        const resetTilt = () => {
+          card.classList.remove("is-tilting");
+          inner.style.removeProperty("--eg-rx");
+          inner.style.removeProperty("--eg-ry");
+        };
+        card.addEventListener("pointerleave", resetTilt);
+        card.addEventListener("pointercancel", resetTilt);
+        card.addEventListener("blur", resetTilt);
+      }
+    });
+
+    if (lbPrev) lbPrev.addEventListener("click", () => egLbStep(-1));
+    if (lbNext) lbNext.addEventListener("click", () => egLbStep(1));
+    if (lbStage) {
+      lbStage.addEventListener("click", (event) => {
+        if (event.target === lbStage) closeAnimatedDialog(egLightbox);
+      });
+    }
+    egLightbox.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (lbTotal <= 1) return;
+      event.preventDefault();
+      egLbStep(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    egLightbox.addEventListener("close", () => {
+      lbCard = null;
+      lbIndex = 0;
+      lbTotal = 0;
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Room 05 — Four career doors → cinematic doorway → career detail dialog
      Float is isolated on a wrapper; tilt/lift live on the frame; the
      original door PNGs are never modified. Career tabs/content unchanged.

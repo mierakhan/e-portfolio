@@ -615,3 +615,85 @@ Verification:
   Scarfone et al. 2008, Souppaya et al. 2022, NIST SSDF) and all bullets retained.
 - Scope: only the Room 05 door/career dialog block in `index.html` changed; Rooms 01–04 and
   06–10 byte-identical, 404 + redirects unchanged, door images untouched.
+
+## v13 — Room 09 Supporting Evidence: real image gallery
+
+Scope: Room 09 only. The owner added 54 JPEG images and one PDF certificate to the project
+root. Files kept arriving while the task was in progress — the EZ Rental/RumahRasa
+screenshots, the PDF, then eight LearnTrace files — so the directory was re-inventoried before
+final verification. All were opened/rendered and inspected with vision and deduplicated by
+SHA-256. Two LearnTrace files (LEARNTRACE 2 and LEARNTRACE 5) are byte-identical duplicates
+of already-shown screenshots, leaving 52 unique JPEGs plus the PDF = 53 display images in 19
+gallery collections. `bg-page-project_files/` (saved Pinterest page thumbnails), the portrait
+and existing site assets were excluded as unrelated. Every unique root evidence file is
+represented exactly once; the two duplicate files are reported, not repeated.
+
+Collections (19 galleries, 15 multi-image + 4 single-image = 53 display images):
+- Academic achievements (1 gallery): Dean’s Award (SIJIL ANUGERAH DEKAN + ANUGERAH DEKAN EXTRA).
+- Competitions & recognition (1): 3rd Place Top Coder 2026 (3rd-ranking cert, participation
+  cert dated 18 October 2026, event photograph).
+- Military training & Wataniah (6): APMS (3), KADAR (6: certificate + five course photos),
+  Kawad Teras Disiplin (2), Perbarisan Bulanan (3), Latihan Kem Tahunan (3), Perarakan Hari
+  Kemerdekaan ke-68 (1).
+- Leadership & community (5): Suara Wataniah (2), Kehidupan Wataniah Bersatu dengan Alam (1),
+  Serikan Harapan (2), CSR Kita Prihatin (2), CIMIC community activity (3).
+- Workshops & seminars (2): Webinar How Hackers Break into AI (1), UTM/MDEC digital-skills
+  workshop (3).
+- Certificates & documents (1): Introduction to AI — Google / Coursera (PDF certificate from
+  the supplied file, rendered uncropped to PNG for display; original PDF preserved and linked).
+- Project screenshots (3): EZ Rental (2), RumahRasa (7), LearnTrace (6 of 8 supplied —
+  LEARNTRACE 2 and LEARNTRACE 5 are exact SHA-256 duplicates and not repeated) — 17
+  late-arriving unique project screenshots.
+- Pending uploads (archive): 14 existing placeholder records (CGPA result, four certificates /
+  AI training, UniPass/UniTrade/MoneyTwin screenshots, six professional documents).
+  Existing card titles, metas, details and “Shows” text are preserved; supplied items replaced
+  their “pending” placeholders with real galleries.
+
+Implementation:
+- `assets/img/evidence/<collection>/<original filename>` copies (52 unique JPEGs + 1 PDF,
+  SHA-256 verified byte-identical; root originals untouched; plus one derived PNG render of
+  the PDF). HTML paths URL-encode spaces.
+- `build_exhibition.py` Room 09 block rebuilt: nine filter pills, group headings, 19
+  `.eg-card` galleries with stacked `<img class="eg-slide">` (one `.is-active` at a time),
+  per-image caption, prev/next buttons (hidden for single-image galleries), `1 / n` live
+  counter, pending archive and updated note; `evidence_lightbox` dialog added to the page
+  (`.lightbox-dialog eg-lightbox`, reusing the existing lightbox open/close/focus/backdrop
+  helper bindings).
+- `assets/css/evidence-gallery.css` (index-only, last): 2-column large cards (622×~859px at
+  1440), 4:3 dark matte image stage with `object-fit: contain`, fixed caption height and fixed
+  stage height (no layout shift when switching), soft-white/blush bodies, charcoal/blush groups,
+  3D tilt/lift + 2% hover zoom on fine pointers, 44px arrows, responsive 1-column at ≤900px,
+  lightbox contain viewer, reduced-motion overrides.
+- `assets/js/exhibition.js`: gallery state, prev/next/wrap, keyboard ArrowLeft/Right, pointer
+  tilt, lightbox open/next/prev/Arrow keys/counter/caption, stage-outside click close, reused
+  `openAnimatedDialog`/`closeAnimatedDialog`; no duplicate close listeners.
+
+Verification (headless Edge):
+- `cdp_evidence_verify.py`: 0 failures — 19 galleries / 8 groups / 9 filter pills; 53 unique
+  slides load (naturalWidth > 0); 4 single-image galleries hide arrows and show `1 / 1`; 14
+  pending cards; desktop cards 622×859 with 2 columns; stage 4:3 and contain; KADAR arrow
+  previous/next/wrap and counter; card geometry identical before/after switch; keyboard arrows;
+  gentle tilt variables + matrix3d and 2% hover zoom, reset on leave; lightbox matches active
+  image, title/counter/caption, aspect ratio diff 0.000, next/ArrowLeft/Escape/close/backdrop/
+  stage-outside close, focus returns; single-image viewer hides arrows; each filter isolates its
+  group and All restores 8; 1366 / 820 / 390 / 360 no page overflow, no card overlap, arrows
+  ≥44px, viewer inside viewport, portrait certificate displayed 612px tall desktop / 476px at
+  390 / 429px at 360, contain; reduced motion transitions 0s, 3D transform none, arrows and
+  viewer still work; no console/network errors.
+- `cdp_a11y_new.py`: 0 findings index + 404. Link scan: 0 missing.
+- `cdp_regression_projects.py`: pass (including Project screenshots filter); no console errors.
+- Preservation: only Room 09 markup changed; Rooms 01–08 and 10 byte-identical; 404/redirects
+  unchanged; all 30 original evidence card titles remain verbatim; the original EZ
+  Rental/RumahRasa/LearnTrace detail facts are retained at the start of their new gallery
+  descriptions; 52/52 unique root JPEGs and 1/1 PDF assigned; 2 duplicate JPEGs identified
+  and not repeated; all copies byte-identical; no root original modified.
+- Not identified / limitations: CIMIC and UTM workshop photos carry no visible date; captions
+  therefore state no date. CIMIC title uses the owner's filename shorthand after visual
+  confirmation of community activity. The supplied PDF filename says “GOOGLE AI ESSENTIAL4”
+  but the certificate itself reads “Introduction to AI” (Google/Coursera, 19 November 2026);
+  the card follows the document content, and the existing pending “Google AI Essentials
+  Specialization” card is kept separate. LearnTrace captions describe the interface as a
+  frontend prototype and retain “Design stage, not a working prototype.”; two supplied
+  LearnTrace files are exact duplicates. Other captions/dates come from existing verified data
+  or legible certificate text (Dean’s Award 2 Disember 2026; KADAR 14 Feb–15 Mar 2026, Kem
+  Padang Midin, grade C; Top Coders 18 October 2026).

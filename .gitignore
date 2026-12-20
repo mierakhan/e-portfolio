@@ -7,3 +7,7 @@ backup/
 /about-me-bg.jpg
 /miera-picture.jpeg
 /bg-first-page.png
+
+# Owner-supplied evidence originals at project root (kept on disk; deployment copies live in assets/img/evidence/)
+/*.jpeg
+/*.pdf

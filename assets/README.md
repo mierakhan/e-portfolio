@@ -12,7 +12,23 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
   `learntrace-dashboard.webp`, `ez-rental-booking.webp`, `rumahrasa-home.webp` and
   `moneytwin-dashboard.webp`. Adding a real image at one of those paths (`.webp/.png/.jpg/.jpeg/.avif`)
   and rebuilding replaces the placeholder for that project.
-- `img/evidence/` — certificates, award documents, event photos, resume (PDF or JPG/WebP)
+- `img/evidence/` — the owner's supplied certificates, award documents, event photographs,
+  posters, project screenshots and one PDF certificate, organised into 19 collection folders
+  (deans-award, topcoders-2026, apms, kadar, kawad-teras, perbarisan-bulanan, lkt, merdeka-68,
+  suara-wataniah, kehidupan-wataniah, serikan-harapan, csr-kita-prihatin, cimic,
+  webinar-hackers-ai, utm-digital-skills, ez-rental, rumahrasa, learntrace, certificates). The
+  52 unique JPEGs and the PDF are byte-identical copies (SHA-256 checked) of the owner's root
+  originals; the originals were not renamed, modified or deleted. Two root files (LEARNTRACE 2
+  and LEARNTRACE 5) are exact SHA-256 duplicates of already-shown LearnTrace screenshots and
+  were not copied or displayed again. Original filenames with spaces are retained, so the
+  generated HTML URL-encodes them. In `certificates/`,
+  `introduction-to-ai-coursera.png` is a non-destructive 170 dpi render of the first page of the
+  supplied PDF `CERTIFICATE COURSERA GOOGLE AI ESSENTIAL4.pdf` (whose visible content is the
+  Coursera/Google “Introduction to AI” certificate dated 19 November 2026) used for the gallery
+  and lightbox; the original PDF is preserved alongside it and linked from the card.
+- `img/projects/` — still empty (`.gitkeep` only); project screenshots supplied for EZ Rental
+  and RumahRasa are presented in Room 09's Project screenshots evidence group rather than in
+  Room 04, whose project cards remain unchanged in this task.
 - `img/profile/` — portrait photograph; `miera-picture.jpeg` is the supplied actual portrait (unmodified copy) used by the About Me flip card
 - `img/icons/` — custom monoline SVG icons
 - `img/icons/tech/` — verified technology marks used by the Room 03 Technical Skills

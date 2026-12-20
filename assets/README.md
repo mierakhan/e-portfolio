@@ -6,12 +6,15 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
 - `js/` — vanilla JavaScript (no frameworks): navigation, overlays, motion, project dialogs
 - `fonts/` — self-hosted woff2 files (Instrument Serif, Instrument Sans) with licences
 - `img/backgrounds/` — background assets; includes `about-me-bg.jpg` (supplied About Me background, unmodified copy of project-root original), `bg-first-page.png` (supplied landing-page landscape, unmodified copy of project-root `bg-first-page.png`, 1457×1079 RGB PNG) and the animated exhibition GIF used only in the footer
-- `img/projects/` — real project screenshots, e.g. `learntrace-dashboard.webp`. The folder is
-  currently empty (`.gitkeep` only), so Room 04 shows explicit “Screenshot required”
-  placeholders for: `unipass-dashboard.webp`, `unitrade-marketplace.webp`,
-  `learntrace-dashboard.webp`, `ez-rental-booking.webp`, `rumahrasa-home.webp` and
-  `moneytwin-dashboard.webp`. Adding a real image at one of those paths (`.webp/.png/.jpg/.jpeg/.avif`)
-  and rebuilding replaces the placeholder for that project.
+- `img/projects/` — real project screenshots for Room 04, organised into `unipass/` (4),
+  `unitrade/` (4), `learntrace/` (6), `ez-rental/` (2) and `rumahrasa/` (7) = 23 unique images.
+  Every file is a byte-identical copy (SHA-256 checked) of the owner's root originals; originals
+  were not renamed, edited or deleted. `learntrace/` contains six unique screenshots; the two
+  exact duplicates supplied at root (`LEARNTRACE 2.jpeg`, `LEARNTRACE 5.jpeg`) are not repeated.
+  MoneyTwin AI has no supplied screenshots anywhere in the project, so `assets/img/projects/`
+  has no `moneytwin/` folder and Room 04 keeps the honest “Screenshot required”
+  `assets/img/projects/moneytwin-dashboard.webp` placeholder. Adding real MoneyTwin images there
+  (or extending `PROJECT_GALLERIES` in the builder and rebuilding) would replace it.
 - `img/evidence/` — the owner's supplied certificates, award documents, event photographs,
   posters, project screenshots and one PDF certificate, organised into 19 collection folders
   (deans-award, topcoders-2026, apms, kadar, kawad-teras, perbarisan-bulanan, lkt, merdeka-68,
@@ -26,9 +29,6 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
   supplied PDF `CERTIFICATE COURSERA GOOGLE AI ESSENTIAL4.pdf` (whose visible content is the
   Coursera/Google “Introduction to AI” certificate dated 19 November 2026) used for the gallery
   and lightbox; the original PDF is preserved alongside it and linked from the card.
-- `img/projects/` — still empty (`.gitkeep` only); project screenshots supplied for EZ Rental
-  and RumahRasa are presented in Room 09's Project screenshots evidence group rather than in
-  Room 04, whose project cards remain unchanged in this task.
 - `img/profile/` — portrait photograph; `miera-picture.jpeg` is the supplied actual portrait (unmodified copy) used by the About Me flip card
 - `img/icons/` — custom monoline SVG icons
 - `img/icons/tech/` — verified technology marks used by the Room 03 Technical Skills

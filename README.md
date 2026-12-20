@@ -88,21 +88,26 @@ Landing page and navigation (v10):
     panel with a blush top rule and brighter label hierarchy. No “All” filter; all 24 skills,
     real icons, statuses and descriptions are preserved.
   - Desktop, tablet (820px) and mobile (390px) layouts tested; no horizontal overflow at any size.
-- **Room 04 Projects** — pinned horizontal exhibition showing exactly three large cards per
-  desktop viewport; vertical scroll moves the six-project track horizontally, with a subtle
-  progress bar/count and a natural hand-off into normal vertical scrolling after the sixth
-  project. On mobile, touch devices and `prefers-reduced-motion`, it switches to a native
-  horizontal swipe rail. Cards show project number, category, title, concise description, selected
-  tags and a bottom-left “Read Case Study” button. Clicking the preview opens a separate interface
-  lightbox (never the case study); clicking Read Case Study opens an animated, accessible case-study
-  dialog (Project overview, Problem statement, Objectives, My contribution / team contribution,
-  Main features, Technologies used, Challenges and solutions, What I learned) with Esc,
-  close-button and backdrop dismissal. All six interface screenshots are currently honest
-  “Screenshot required” placeholders because `assets/img/projects/` is empty; challenges and
-  reflections are marked not documented rather than invented. The supplied Projects background
-  is not present as an image file (only a saved `bg-page-project.html` page exists), so a
-  charcoal/dusty-rose fallback is used until `bg-page-project.jpg/png/webp` is supplied.
-- **Room 05 Career Exploration** — centred room header and the four original door illustrations
+- **Room 04 Projects (v14)** — pinned horizontal exhibition showing six project cards per rail
+  (three cards plus a narrow peek of the next), with vertical scroll driving the track, a
+  progress bar/count and a natural hand-off after the sixth project; touch, ≤900px and reduced
+  motion use a native horizontal swipe rail. Cards were reduced slightly (1440: 432→410px wide,
+  541→535px tall; 1366×768: 409→389 wide) while the screenshot stage grew from 16:10 to 4:3
+  (1366×768 short screens 3:2; image height 268→306 at 1440 and 209→258 at 1366) using
+  `object-fit: contain` on a neutral charcoal matte so full interfaces are never cropped.
+  Five projects now show their real supplied screenshots as in-card galleries (UniPass 4,
+  UniTrade 4, LearnTrace 6, EZ Rental 2, RumahRasa 7; 23 images) with 44px previous/next
+  arrows, a `1 / n` counter, fade transitions, fixed stage dimensions, keyboard ←/→ on the
+  focused gallery, subtle 3D hover tilt, card lift and 2.5% hover zoom. MoneyTwin AI keeps an
+  honest “Screenshot required” placeholder because no MoneyTwin screenshots were present in
+  the project folder. Clicking a screenshot opens a new gallery lightbox (`object-fit: contain`,
+  arrows, counter, caption, close button, Escape, backdrop/dark-area close, ←/→ keys, focus
+  return). All six “Read Case Study” dialogs remain (same 8 sections, verified text, statuses,
+  contribution wording and “Not documented yet” honesty); the five projects with screenshots
+  gain a screenshot gallery with thumbnails at the top of the case study, while MoneyTwin keeps
+  the placeholder. The supplied Projects background image is still absent (only a saved
+  `bg-page-project.html` exists), so the charcoal/dusty-rose fallback remains. No unrelated room
+  changed.- **Room 05 Career Exploration** — centred room header and the four original door illustrations
   (see mapping below) in a horizontal row, each on a wrapper-based idle float with a soft ground
   shadow that shrinks/fades as the door rises. Desktop hover lifts the frame and tilts it toward
   the cursor without interrupting the float; float and tilt are separate elements.
@@ -204,6 +209,7 @@ assets/css/reference-v4.css   ← v4 palette + Skill Showcase + career doors/dia
 assets/css/about-me.css       ← Room 01 only: background, 3D flip card, glass panels, tilt base
 assets/css/technical-skills.css ← Room 03 only: skill categories, compact tiles, detail panel
 assets/css/projects.css       ← Room 04 only: 3-up pinned gallery, preview lightbox, case-study dialog
+assets/css/projects-gallery.css ← index only: v14 Room 04 real screenshot galleries, cards/lightbox/case-study sizing, responsive + motion
 assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detail dialog
 assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover tilt, doorway cinema + reverse close
 assets/css/portfolio-nav.css  ← index only: landing hero (bg-first-page.png) + shared floating top nav + mobile menu + footer contact anchor
@@ -223,6 +229,7 @@ assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified c
 assets/img/icons/tech/                              ← technology marks used by Room 03 (inlined into index.html)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
 assets/img/evidence/<19 collections>/               ← 52 unique supplied JPEGs + 1 PDF certificate (+ PNG display render); see assets/README.md
+assets/img/projects/<5 folders>/                    ← 23 unique supplied project screenshots (byte-identical copies of root originals); MoneyTwin pending
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist
 docs/DEPLOYMENT.md            ← GitHub Pages steps + backup archive

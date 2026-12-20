@@ -697,3 +697,65 @@ Verification (headless Edge):
   LearnTrace files are exact duplicates. Other captions/dates come from existing verified data
   or legible certificate text (Dean’s Award 2 Disember 2026; KADAR 14 Feb–15 Mar 2026, Kem
   Padang Midin, grade C; Top Coders 18 October 2026).
+
+## v14 — Room 04 Projects: real project screenshot galleries
+
+Scope: Room 04 only (plus the Room 04-only `projects-gallery.css` loaded via `HEAD_INDEX` and the
+Room 04 blocks in `assets/js/exhibition.js`). Rooms 01–03 and 05–10 unchanged; 404 and ten
+redirect pages unchanged. `content_data.json` was not edited: project titles, subtitles, tags,
+statuses, contribution text and all eight case-study sections are preserved byte-for-byte.
+
+Images discovered (project root, visually inspected with vision):
+- UniPass — 4 mobile screens: Fines Records, Vehicle Access Check, Record a Vehicle Fine, Find a
+  Vehicle. 610×890 portrait.
+- UniTrade — 4 mobile screens: Home dashboard, Marketplace listings, Campus Services, Profile.
+  1151×2560 portrait.
+- LearnTrace — 8 files, 6 unique landscape UI screens: Student dashboard, My Quizzes, My Learning
+  Progress, Study Planner, Teacher Dashboard, Quiz Management. `LEARNTRACE 2.jpeg` and
+  `LEARNTRACE 5.jpeg` are exact SHA-256 duplicates and were not repeated.
+- EZ Rental — 2 landscape screens: vehicle/model selection, booking form with dates/customer
+  summary.
+- RumahRasa — 7 landscape screens: landing page, About Us, quote page, customer home, Add New
+  Food form, Seller Dashboard, My Foods.
+- MoneyTwin AI — no screenshots found anywhere in the directory. Card/case/lightbox keep the
+  existing honest “Screenshot required” placeholder; reported as still missing.
+- Copies live under `assets/img/projects/<unipass|unitrade|learntrace|ez-rental|rumahrasa>/`,
+  23 files, SHA-256 matched to root originals; originals untouched.
+
+Implementation:
+- `assets/css/projects-gallery.css` (index-only): card width divided by 3.16 instead of 3
+  (1440: 410×535 vs 432×541; 1366×768: 389×464 but with reduced bottom padding so the progress
+  row clears by ~10px; 820: 328×473 vs 344×480; 390: 286×441 vs 300×474); screenshot stage
+  4:3 tall screens, 3:2 short laptops; compacted body; 44px arrows/counter; slide cross-fade;
+  contain on neutral charcoal; case-study hero strip + thumbnails; lightbox topline strip,
+  contain stage, counter/caption; reduced-motion and print rules.
+- `build_exhibition.py`: `PROJECT_GALLERIES` manifest with content-verified captions/alts,
+  `project_card_media_html`, `gallery_slides_html`, `gallery_controls_html`,
+  `case_gallery_html`, `lightbox_dialog_html`; cards/cases/lightboxes generated from one list.
+  Kept `status_label = p["status"]` (existing verified statuses like “Coursework team project”
+  and “Completed prototype” are not overwritten with screenshot counts).
+- `assets/js/exhibition.js`: one gallery engine initialises every `[data-pj-gallery]` (card,
+  case study, lightbox) with prev/next wrapping, counters, caption updates, thumbnail clicks,
+  aria-labels, keyboard arrows, active-image loading; `pjGalleryApi.setLightboxFromCard` syncs
+  the lightbox to the card's current screenshot before opening; `resetCase` resets case gallery
+  to the first screenshot on open; dark-stage click closes lightbox.
+
+Verification:
+- `cdp_projects_verify.py`: 0 failures. 6 cards/names; 5 galleries with 4/4/6/2/7 images and
+  MoneyTwin placeholder; 44px controls on all five; 23 unique project images across 92 img nodes
+  all load; card arrows/counter/wrap/keyboard; layout-shift zero; hover tilt + zoom/reset;
+  lightbox opens on matching card shot (2/4), contain ratio, fits viewport, next/ArrowLeft/
+  Escape/backdrop/dark-stage close, focus return; all six lightboxes; all six case studies open
+  with title/subtitle/8 sections/status, thumbnails + arrows + keyboard, close/footer/Escape/
+  backdrop; MoneyTwin case has 0 gallery images, placeholder and 2 “Not documented yet” notes;
+  1440/1366/820/390 card sizes and image gains vs baseline, no overflow/overlap, pinned state;
+  390 MoneyTwin placeholder reachable; lightbox + case fit at every size; reduced motion
+  disables transitions/tilt while galleries/lightbox work; 0 console/network errors.
+- Existing `cdp_regression_projects.py`: pass; `cdp_a11y_new.py`: 0 findings; link scan: 0 missing.
+- Visual review at 1440, 1366×768, 820, 390: cards, lightbox, UniPass/LearnTrace/RumahRasa case
+  studies, MoneyTwin placeholder. Fixed after review: close button/counter overlap with gallery
+  image on mobile (added topline strips reserving button space), placeholder case top gap.
+- Still missing: MoneyTwin AI screenshots (none supplied); Projects background image
+  `bg-page-project.*` (only saved HTML page exists — existing fallback retained). Room 09's
+  pending archive still lists UniPass/UniTrade/MoneyTwin screenshots as pending; left unchanged
+  under the Room 04-only scope rule.

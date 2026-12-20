@@ -1,0 +1,534 @@
+/* ==========================================================================
+   THE EXHIBITION — Room 04 Projects: real screenshot galleries
+   Index-only, loaded after projects.css. Scoped to #room-4 cards plus the
+   Room 04 case-study and lightbox dialogs. Keeps the existing palette and the
+   two-family typography (Instrument Serif + Instrument Sans).
+   ========================================================================== */
+
+/* --- Card sizing: slightly smaller cards, larger image area ---------------- */
+#room-4 .pj-card {
+  flex: 0 0 clamp(286px, 40vw, 352px);
+}
+
+#room-4.pj--pinned .pj-card {
+  flex: 0 0 calc((100% - 2 * var(--pj-gap)) / 3.16);
+}
+
+#room-4 .pj-card__media {
+  position: relative;
+  flex: none;
+  background: #151117;
+}
+
+#room-4 .pj-card__preview-btn {
+  aspect-ratio: 4 / 3;
+}
+
+#room-4 .pj-card__body {
+  padding: 0.9rem 1rem 1rem;
+}
+
+#room-4 .pj-card__meta {
+  gap: 0.45rem;
+  font-size: 0.8rem;
+}
+
+#room-4 .pj-card__num {
+  font-size: 0.92rem;
+}
+
+#room-4 .pj-card__title {
+  margin-top: 0.2rem;
+  font-size: clamp(1.9rem, 2.15vw, 2.2rem);
+}
+
+#room-4 .pj-card__desc {
+  margin-top: 0.35rem;
+  min-height: 2.75em;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+#room-4 .pj-card__tags {
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  min-height: 2.2rem;
+}
+
+#room-4 .pj-tag {
+  padding: 0.24rem 0.48rem;
+  font-size: 0.78rem;
+}
+
+#room-4 .pj-card__cta {
+  min-height: 44px;
+  padding: 0.58rem 0.86rem;
+  font-size: 0.86rem;
+}
+
+#room-4 .pj-card__cta:hover {
+  box-shadow: 0 8px 20px rgba(23, 20, 25, 0.24);
+}
+
+/* --- Screenshot gallery stage (cards, case study hero, lightbox) ----------- */
+.pj-shot--gallery {
+  background:
+    radial-gradient(80% 80% at 50% 45%, rgba(201, 111, 145, 0.09), transparent 62%),
+    #151117;
+}
+
+.pj-shot--gallery .pj-shot__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+  transition: opacity 0.36s ease, transform 0.55s var(--ease);
+  will-change: opacity, transform;
+}
+
+.pj-shot--gallery .pj-shot__img.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+#room-4 .pj-card__preview-btn:hover .pj-shot,
+#room-4 .pj-card__preview-btn:focus-visible .pj-shot {
+  transform: scale(1.025);
+}
+
+/* --- Shared gallery arrows + counter -------------------------------------- */
+.pj-g-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(253, 249, 250, 0.24);
+  border-radius: 50%;
+  background: rgba(18, 15, 20, 0.74);
+  color: #FDF9FA;
+  cursor: pointer;
+  transform: translateY(-50%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background 0.24s var(--ease), border-color 0.24s var(--ease), color 0.24s var(--ease);
+}
+
+.pj-g-arrow[hidden] {
+  display: none !important;
+}
+
+.pj-g-arrow:hover {
+  border-color: #E9AFC3;
+  background: #E9AFC3;
+  color: #171419;
+}
+
+.pj-g-arrow:active {
+  background: #C96F91;
+  border-color: #C96F91;
+  color: #FDF9FA;
+}
+
+.pj-g-arrow:focus-visible {
+  outline: 2px solid #E9AFC3;
+  outline-offset: 2px;
+}
+
+.pj-g-arrow--prev { left: 0.62rem; }
+.pj-g-arrow--next { right: 0.62rem; }
+
+.pj-g-arrow__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pj-g-counter {
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid rgba(253, 249, 250, 0.2);
+  border-radius: 999px;
+  background: rgba(18, 15, 20, 0.8);
+  color: #FDF9FA;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+#room-4 .pj-card__media > .pj-g-counter {
+  position: absolute;
+  top: 0.68rem;
+  left: 0.72rem;
+}
+
+/* --- Case study hero gallery ---------------------------------------------- */
+.case-dialog__hero--gallery {
+  background: #151117;
+  border-bottom: 1px solid rgba(23, 20, 25, 0.1);
+}
+
+.case-gallery {
+  position: relative;
+  background: #151117;
+}
+
+.case-gallery__strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0 8rem 0 1.1rem;
+  border-bottom: 1px solid rgba(253, 249, 250, 0.07);
+  background: #171419;
+  color: #E9AFC3;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.case-gallery__total {
+  color: #C9BEC6;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.case-gallery__stage {
+  position: relative;
+  height: clamp(320px, 44vh, 460px);
+  overflow: hidden;
+  background:
+    radial-gradient(80% 80% at 50% 45%, rgba(201, 111, 145, 0.09), transparent 62%),
+    #0F0C11;
+}
+
+.case-gallery__stage .pj-shot--case {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transition: none;
+}
+
+.case-gallery__stage > .pj-g-counter {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.9rem;
+}
+
+.case-gallery__caption {
+  min-height: 2.9em;
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  border-top: 1px solid rgba(253, 249, 250, 0.09);
+  background: #171419;
+  color: #FDF9FA;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.case-gallery__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem 0.85rem;
+  border-top: 1px solid rgba(253, 249, 250, 0.06);
+  background: #171419;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 175, 195, 0.55) transparent;
+}
+
+.case-thumb {
+  flex: 0 0 78px;
+  width: 78px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(253, 249, 250, 0.16);
+  border-radius: 7px;
+  background: #0F0C11;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.24s var(--ease), transform 0.24s var(--ease);
+}
+
+.case-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.case-thumb:hover {
+  border-color: rgba(233, 175, 195, 0.75);
+  transform: translateY(-1px);
+}
+
+.case-thumb.is-active {
+  border-color: #E9AFC3;
+  box-shadow: 0 0 0 1px rgba(233, 175, 195, 0.45);
+}
+
+.case-thumb:focus-visible {
+  outline: 2px solid #E9AFC3;
+  outline-offset: 2px;
+}
+
+/* --- Lightbox gallery ------------------------------------------------------ */
+.lightbox-dialog--gallery .lightbox-dialog__panel {
+  padding-top: 4.35rem;
+  position: relative;
+}
+
+.lightbox-dialog__topline {
+  position: absolute;
+  top: 1.45rem;
+  left: 1.6rem;
+  right: 7.6rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #E9AFC3;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lightbox-dialog__topline span:last-child {
+  color: #C9BEC6;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.lightbox-dialog__stage--gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(260px, 56vh, 590px);
+  min-height: 0;
+  background:
+    radial-gradient(80% 80% at 50% 45%, rgba(201, 111, 145, 0.09), transparent 62%),
+    #0F0C11;
+}
+
+.lightbox-dialog__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.65rem;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+  transition: opacity 0.34s ease, transform 0.45s var(--ease);
+}
+
+.lightbox-dialog__img.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.lightbox-dialog__stage--gallery > .pj-g-counter {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.9rem;
+}
+
+.lightbox-dialog__imgcap {
+  max-width: 75ch;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #FDF9FA;
+}
+
+/* --- Short laptop viewports: keep the image gain without crowding ---------- */
+@media (min-width: 901px) and (max-height: 890px) {
+  #room-4.pj--pinned .pj-inner {
+    padding-bottom: 3.4rem;
+  }
+  #room-4.pj--pinned .pj-card__preview-btn {
+    aspect-ratio: 3 / 2;
+  }
+  #room-4.pj--pinned .pj-card__body {
+    padding: 0.68rem 0.78rem 0.72rem;
+  }
+  #room-4.pj--pinned .pj-card__meta {
+    font-size: 0.76rem;
+  }
+  #room-4.pj--pinned .pj-card__num {
+    font-size: 0.86rem;
+  }
+  #room-4.pj--pinned .pj-card__title {
+    margin-top: 0.15rem;
+    font-size: clamp(1.65rem, 2vw, 1.9rem);
+  }
+  #room-4.pj--pinned .pj-card__desc {
+    margin-top: 0.28rem;
+    min-height: 2.7em;
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+  #room-4.pj--pinned .pj-card__tags {
+    gap: 0.24rem;
+    margin-top: 0.4rem;
+    min-height: 1.95rem;
+  }
+  #room-4.pj--pinned .pj-tag {
+    padding: 0.2rem 0.38rem;
+    font-size: 0.72rem;
+  }
+  #room-4.pj--pinned .pj-card__cta {
+    min-height: 42px;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* --- Responsive ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  #room-4 .pj-card__media > .pj-g-counter {
+    top: 0.6rem;
+    left: 0.62rem;
+  }
+  .case-gallery__stage {
+    height: clamp(260px, 40vh, 380px);
+  }
+}
+
+@media (max-width: 760px) {
+  #room-4 .pj-card__body {
+    padding: 0.86rem 0.9rem 0.94rem;
+  }
+  #room-4 .pj-card__title {
+    font-size: clamp(1.8rem, 8vw, 2rem);
+  }
+  #room-4 .pj-card__preview-btn {
+    aspect-ratio: 4 / 3;
+  }
+  .pj-g-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .pj-g-arrow--prev { left: 0.5rem; }
+  .pj-g-arrow--next { right: 0.5rem; }
+
+  .case-gallery__strip {
+    min-height: 3.35rem;
+    padding: 0 6rem 0 0.85rem;
+    font-size: 0.68rem;
+  }
+  .case-gallery__stage {
+    height: clamp(240px, 38vh, 340px);
+  }
+  .case-gallery__caption {
+    padding: 0.72rem 0.85rem;
+    font-size: 0.86rem;
+  }
+  .lightbox-dialog--gallery .lightbox-dialog__panel {
+    padding-top: 3.55rem;
+  }
+  .lightbox-dialog__topline {
+    top: 0.95rem;
+    left: 0.9rem;
+    right: 6.6rem;
+    font-size: 0.66rem;
+  }
+  .lightbox-dialog__stage--gallery {
+    height: clamp(230px, 44vh, 400px);
+  }
+  .case-gallery__thumbs {
+    padding: 0.5rem 0.7rem 0.7rem;
+    gap: 0.42rem;
+  }
+  .case-thumb {
+    flex-basis: 68px;
+    width: 68px;
+    height: 50px;
+  }
+
+  .lightbox-dialog__img {
+    padding: 0.35rem;
+  }
+  .lightbox-dialog__imgcap {
+    font-size: 0.9rem;
+  }
+  .lightbox-dialog__stage--gallery .pj-g-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox-dialog__stage--gallery .pj-g-arrow--prev { left: 0.4rem; }
+  .lightbox-dialog__stage--gallery .pj-g-arrow--next { right: 0.4rem; }
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pj-shot--gallery .pj-shot__img,
+  .lightbox-dialog__img {
+    transition: none !important;
+    transform: none !important;
+  }
+  #room-4 .pj-card__preview-btn:hover .pj-shot,
+  #room-4 .pj-card__preview-btn:focus-visible .pj-shot {
+    transform: none !important;
+  }
+  #room-4 .pj-card__cta:hover {
+    box-shadow: none !important;
+  }
+  .pj-g-arrow,
+  .case-thumb {
+    transition: none !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  .pj-g-arrow,
+  .pj-g-counter,
+  .case-gallery__thumbs {
+    display: none !important;
+  }
+  .pj-shot--gallery .pj-shot__img,
+  .lightbox-dialog__img {
+    transition: none !important;
+  }
+}

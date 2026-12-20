@@ -113,6 +113,9 @@
     root.classList.remove("is-locked");
   };
 
+  /* Project screenshot galleries expose these sync hooks once initialised. */
+  const pjGalleryApi = { setLightboxFromCard: null, resetCase: null };
+
   /* ---------------------------------------------------------------------
      Directory dialog (the >_ index)
      --------------------------------------------------------------------- */
@@ -184,13 +187,17 @@
 
   document.querySelectorAll("[data-case-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openAnimatedDialog(document.getElementById(btn.getAttribute("data-case-open")), btn);
+      const dialog = document.getElementById(btn.getAttribute("data-case-open"));
+      if (pjGalleryApi.resetCase) pjGalleryApi.resetCase(dialog);
+      openAnimatedDialog(dialog, btn);
     });
   });
 
   document.querySelectorAll("[data-lightbox-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openAnimatedDialog(document.getElementById(btn.getAttribute("data-lightbox-open")), btn);
+      const dialog = document.getElementById(btn.getAttribute("data-lightbox-open"));
+      if (pjGalleryApi.setLightboxFromCard) pjGalleryApi.setLightboxFromCard(btn, dialog);
+      openAnimatedDialog(dialog, btn);
     });
   });
 
@@ -1184,6 +1191,99 @@
       scheduleMeasure();
     };
     if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionPrefChange);
+
+    /* Project screenshot galleries: cards, case-study heroes and lightboxes.
+       One engine drives prev/next arrows, counters, captions, thumbnails and
+       keyboard arrows; single-image and placeholder projects render no arrows. */
+    const pjGalleryInstances = new WeakMap();
+    const setupPjGallery = (galleryRoot) => {
+      const slides = Array.from(galleryRoot.querySelectorAll(".pj-slide"));
+      if (!slides.length) return;
+      const kind = galleryRoot.getAttribute("data-pj-gallery-kind") || "";
+      const title = galleryRoot.getAttribute("data-pj-gallery-title") || "Project";
+      const count = slides.length;
+      const counter = galleryRoot.querySelector("[data-pj-counter]");
+      const captionEl = galleryRoot.querySelector("[data-pj-caption]");
+      const prev = galleryRoot.querySelector("[data-pj-prev]");
+      const next = galleryRoot.querySelector("[data-pj-next]");
+      const thumbs = Array.from(galleryRoot.querySelectorAll("[data-pj-thumb]"));
+      const preview = galleryRoot.querySelector(".pj-card__preview-btn");
+      const dialog = galleryRoot.closest("dialog");
+      let index = 0;
+
+      const apply = (i) => {
+        index = ((i % count) + count) % count;
+        slides.forEach((slide, k) => {
+          const on = k === index;
+          slide.classList.toggle("is-active", on);
+          slide.setAttribute("aria-hidden", on ? "false" : "true");
+        });
+        thumbs.forEach((thumb, k) => {
+          const on = k === index;
+          thumb.classList.toggle("is-active", on);
+          thumb.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        const cap = slides[index].getAttribute("data-caption") || "";
+        if (counter) counter.textContent = (index + 1) + " / " + count;
+        if (captionEl) captionEl.textContent = cap;
+        if (preview) preview.setAttribute("aria-label", "Enlarge " + title + " screenshot " + (index + 1) + " of " + count + ": " + cap);
+        const active = slides[index];
+        if (active && active.loading === "lazy") active.loading = "eager";
+        galleryRoot.setAttribute("data-pj-index", String(index));
+      };
+
+      if (prev) prev.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        apply(index - 1);
+      });
+      if (next) next.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        apply(index + 1);
+      });
+      thumbs.forEach((thumb, k) => {
+        thumb.addEventListener("click", () => apply(Number(thumb.getAttribute("data-pj-thumb")) || k));
+      });
+      const onGalleryKey = (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const tag = event.target && event.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        event.preventDefault();
+        apply(index + (event.key === "ArrowRight" ? 1 : -1));
+      };
+      if ((kind === "case" || kind === "lightbox") && dialog) {
+        dialog.addEventListener("keydown", onGalleryKey);
+      } else {
+        galleryRoot.addEventListener("keydown", onGalleryKey);
+      }
+      if (kind === "lightbox" && dialog) {
+        const stage = galleryRoot.querySelector(".lightbox-dialog__stage");
+        if (stage) {
+          stage.addEventListener("click", (event) => {
+            if (event.target === stage) closeAnimatedDialog(dialog);
+          });
+        }
+      }
+      apply(0);
+      pjGalleryInstances.set(galleryRoot, { apply, getIndex: () => index, count });
+    };
+    document.querySelectorAll("[data-pj-gallery]").forEach(setupPjGallery);
+
+    pjGalleryApi.setLightboxFromCard = (btn, dialog) => {
+      if (!dialog) return;
+      const cardGallery = btn.closest("[data-pj-gallery]");
+      const cardInst = cardGallery ? pjGalleryInstances.get(cardGallery) : null;
+      const lbRoot = dialog.matches("[data-pj-gallery]") ? dialog : dialog.querySelector('[data-pj-gallery-kind="lightbox"]');
+      const lbInst = lbRoot ? pjGalleryInstances.get(lbRoot) : null;
+      if (cardInst && lbInst) lbInst.apply(cardInst.getIndex());
+    };
+    pjGalleryApi.resetCase = (dialog) => {
+      if (!dialog) return;
+      const caseRoot = dialog.querySelector('[data-pj-gallery-kind="case"]');
+      const caseInst = caseRoot ? pjGalleryInstances.get(caseRoot) : null;
+      if (caseInst) caseInst.apply(0);
+    };
 
     measureProjects();
     window.setTimeout(scheduleMeasure, 250);

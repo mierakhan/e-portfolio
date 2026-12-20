@@ -90,6 +90,16 @@ Landing page and navigation (v10):
   Turn Knowledge into Practice; **Strengths** — What I Bring to the Table; **Aspirations** —
   Where I Aim to Make an Impact. Profile card fields, portrait, flip interaction, tabs,
   animations and responsive layout are unchanged; see docs/DESIGN-NOTES.md v20.
+- **v21 What My Coursework Covers refinement (Room 02)** — the four knowledge cards keep the
+  existing 2×2 desktop grid, pink/white/black palette and typography, but now have distinct
+  identity labels (Building & coding · Data & modelling · Academic foundations · Design &
+  testing), a short contextual overview, a hairline separator, refined supplied bullet content,
+  inline project pills (UniTrade, UniPass, RumahRasa, EZ Rental, LearnTrace, Bitrix24) that are
+  visually distinct from skills, `(design stage)` markers wherever LearnTrace appears, and a
+  bottom tag row with 23 unique tags and no cross-card repetition. The Networking & Security
+  card states its academic/conceptual scope, and the existing caveat is preserved. Balanced
+  card heights and aligned tag footers verified at 1366, 1920, 820 and 390; see
+  docs/DESIGN-NOTES.md v21.
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology

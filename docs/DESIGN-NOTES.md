@@ -951,3 +951,45 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   failures; `cdp_a11y_new.py` 0 findings; project regression errors none; local link scan 0
   missing; only Room 01 section changed.
 
+## v21 — What My Coursework Covers refinement (Room 02)
+
+- **Content and hierarchy**: heading is now the exact “What My Coursework Covers”; note reads
+  “Four areas of academic and technical grounding, with the concepts, tools and project contexts
+  behind each one.” The builder now uses an explicit `COURSE_CARDS` list instead of
+  `content_data.json` tiles, with `study_item_html()` rendering plain bullets or
+  `(text, projects, scope)` tuples as text + inline project pills. All supplied bullet wording
+  is present: 01 has 5 items, 02 has 4, 03 has 6 and 04 has 5. 04 is retitled
+  **Software Engineering, Design & Testing**; the dropped Google Chrome reference is removed.
+- **Card identity**:
+  - 01 **Building & coding** — Programming & Software Development
+  - 02 **Data & modelling** — Database & Data Management
+  - 03 **Academic foundations** — Networking & Security Fundamentals
+  - 04 **Design & testing** — Software Engineering, Design & Testing
+  Each card adds a short contextual description (`study-card__intro`), a hairline
+  `study-card__rule`, the numbered bullet list, and a bottom `study-card__tags` footer.
+- **Project pills and scope markers**: `.study-project` renders project names as soft-white
+  pills with a dusty-rose outline, 600 weight and 0.84em type — visibly different from the
+  regular skill bullets; `.study-projects { white-space: nowrap }` keeps a project group (and
+  its scope) together when wrapping. LearnTrace is marked `(design stage)` in BOTH cards 02
+  and 04; Bitrix24 stays “Basic manual testing...”. Card 03 has no project pills and its
+  overview plus the existing `.study-caveat` state that networking/security material is academic
+  and conceptual, not hands-on configuration experience.
+- **Tags**: 23 unique tags across the four cards — 01: Python, PHP, JavaScript, Java, Dart,
+  Flutter, CodeIgniter 4; 02: MySQL, SQL, Database design, ERDs; 03: Networking, Security,
+  Subnetting, VLANs, Firewalls, Encryption; 04: REST APIs, System testing, DFDs, Figma,
+  Draw.io, Bitrix24. No tag repeats across cards; dark-card variants use translucent blush
+  chips.
+- **Balance and interaction**: `.study-card__tags { margin-top: auto; padding-top: .9rem;
+  border-top: 1px solid ... }` pins tag rows to equal bottoms within each row, while the
+  existing hover lift (`translateY(-3px)`), shadow and border-colour transition remain plus a
+  subtle tag border response. Measured card heights (paired rows): 1366 — 430/430 and 478/478
+  at 590px wide, tag footers aligned; 1920 — 438/438 and 470/470; 820 — 564/564 and 612/612
+  (two columns); 390 — one column, 557/515/561/604, no overflow or clipping.
+- **Verification**: `cdp_room2_verify.py` 0 failures across 1366×768, 1920×1080, 820 and
+  390×844: exact headings/labels/intros/bullets/tags, project pills styled distinctly and
+  nowrap, design-stage markers twice, dark-card contrast variants, tag-footer alignment,
+  hover via forced `:hover` (transform + shadow + border change), no overflow/clipping, no
+  console errors. `cdp_rooms123_verify.py` 0 failures; `cdp_a11y_new.py` 0 findings;
+  project regression errors none; local link scan 0 missing; only Room 02 section changed;
+  `404.html` and all 10 redirect pages unchanged.
+

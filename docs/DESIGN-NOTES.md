@@ -759,3 +759,14 @@ Verification:
   `bg-page-project.*` (only saved HTML page exists — existing fallback retained). Room 09's
   pending archive still lists UniPass/UniTrade/MoneyTwin screenshots as pending; left unchanged
   under the Room 04-only scope rule.
+
+## v15 — Network Security E-Portfolio branding and deployment
+
+- Set the document title, meta description, Open Graph title/description, 404 page title and all ten
+  redirect-stub titles to **Network Security E-Portfolio**. Redirect text now says “single-page
+  e-portfolio”; the footer tagline reads “Network Security E-Portfolio · Miera”; the nav brand's
+  accessible label names the e-portfolio.
+- No room content, styles, scripts, projects or evidence were changed. MoneyTwin AI screenshots
+  remain unsupplied (honest placeholder kept).
+- Published to https://github.com/mierakhan/e-portfolio (`main`, root). Live Pages verified at
+  https://mierakhan.github.io/e-portfolio/ after pushing.

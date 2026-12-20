@@ -1,4 +1,4 @@
-# Miera — Computer Science Student Portfolio
+# Network Security E-Portfolio — Miera
 
 The personal portfolio of **Miera**, a Bachelor of Computer Science (Software Development)
 with Honours student at Universiti Sultan Zainal Abidin (UniSZA), Besut Campus — CSA30203
@@ -6,6 +6,14 @@ Special Topics in Computer Network Security.
 
 Built in plain HTML5, CSS3 and vanilla JavaScript. No frameworks, no build step, no external
 requests at runtime. Relative paths only.
+
+## Published site
+
+- Repository: https://github.com/mierakhan/e-portfolio
+- GitHub Pages: https://mierakhan.github.io/e-portfolio/
+- Website title / branding: **Network Security E-Portfolio** (index, 404 and all redirect stubs).
+- Deployment source: `main` branch, repository root (`.nojekyll` included). Latest build pushed from
+  the local project at `C:\Users\nsham\Documents\The-Exhibition`.
 
 ## Design direction (Portfolio-Example room layout, pink / white / black palette)
 

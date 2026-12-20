@@ -1,21 +1,17 @@
-# GitHub Pages — Deployment Preparation
+# GitHub Pages — Published Deployment
 
-Status as checked in the local environment:
+Status:
 
 | Item | Result |
 |---|---|
-| Local git repository | **Not initialised** before preparation (now prepared by this build) |
-| Existing remotes | None found (no remote was created) |
-| Branch | `main` (created locally) |
-| Git version | 2.53.0.windows.3 |
-| Git identity | configured (`mierakhan`) — **verify** the email before publishing |
-| GitHub CLI (`gh`) | **Not installed** |
-| SSH keys | No `id_*` keys found in `~/.ssh` |
-| Git credential helper | None configured |
-| GitHub authentication | **Not available from the terminal in this environment** |
+| Local git repository | Initialised on `main` |
+| Remote `origin` | `https://github.com/mierakhan/e-portfolio.git` |
+| Branch | `main` tracking `origin/main` |
+| GitHub Pages | Enabled — live at https://mierakhan.github.io/e-portfolio/ (deployed from `main`, root) |
+| Website title | **Network Security E-Portfolio** |
+| GitHub CLI (`gh`) | Not installed; publishing used the configured HTTPS remote/credential helper |
 
-No credentials or tokens were accessed, printed or stored. No remote was created and no
-existing repository was overwritten.
+No credentials, tokens or passwords were accessed, printed or stored.
 
 ## The site is ready for GitHub Pages
 

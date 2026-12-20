@@ -285,6 +285,12 @@
     let cfg = {};
     try { cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {}; } catch (err) { cfg = {}; }
     const titleEl = document.getElementById("careerTitle");
+    const leadEl = document.getElementById("careerLead");
+    const numberEl = document.getElementById("careerNumber");
+    const pathwayEl = document.getElementById("careerPathway");
+    const categoryEl = document.getElementById("careerCategory");
+    const badgeEl = document.getElementById("careerBadge");
+    const badgeTextEl = document.getElementById("careerBadgeText");
     const tabsEl = document.getElementById("careerTabs");
     const bodyEl = careerDialog.querySelector(".career-dialog__body");
     const pages = Array.from(careerDialog.querySelectorAll("[data-career-panel]"));
@@ -372,6 +378,14 @@
       const conf = cfg[key];
       if (!conf) return null;
       if (titleEl) titleEl.textContent = conf.title;
+      if (leadEl) leadEl.textContent = conf.lead || "";
+      if (numberEl) numberEl.textContent = conf.number || "";
+      if (pathwayEl) pathwayEl.textContent = conf.pathway || "";
+      if (categoryEl) categoryEl.textContent = conf.category || "";
+      if (badgeEl) badgeEl.hidden = !conf.badge;
+      if (badgeTextEl && conf.badge) badgeTextEl.textContent = conf.badge;
+      careerDialog.dataset.visual = conf.visual || "overview";
+      careerDialog.dataset.career = key;
       if (tabsEl) {
         tabsEl.innerHTML = "";
         conf.tabs.forEach(([tabKey, label], idx) => {

@@ -558,3 +558,60 @@ Verification (headless Microsoft Edge/CDP):
   and all facts remain unchanged.
 - Re-verified: `cdp_rooms123_verify.py` 0 failures; `cdp_a11y_new.py` 0 findings; screenshots
   re-checked at 1440 and 390; no console/network errors.
+
+## v12 — Room 05 career information card
+
+The career dialog opened by the four Room 05 doors is no longer a full-screen white article.
+The native `<dialog id="careerDialog">` now acts as the centred card itself (`position:fixed;
+inset:0; margin:auto; width:min(90vw,1360px); height:min(88dvh,940px); border-radius:28px`) with
+its `::backdrop` dimming/blurring the room behind (`rgba(18,14,20,.6)`, `blur(8px)`). Keeping the
+existing dialog element meant the door state machine, focus handling, Escape/Back-to-Doors close
+sequence and open/close classes all continue to work unchanged.
+
+- Header: charcoal hero with `Room 05 · Career Exploration` crumb, Back to Doors pill and a
+  separate 40px **×** close button, pathway number chip, pathway/category labels, serif title,
+  summary, and a pathway-specific inline SVG artwork panel (overview arches, AppSec shield/code,
+  VAPT radar, network nodes); pathway accents use only blush/rose/charcoal tints. AppSec shows a
+  blush **★ Preferred Pathway** badge and a stronger blush header glow. Header tabs stay in
+  place, restyled as pills with arrow-key keyboard support unchanged.
+- New `career_config` metadata (number, pathway, category, badge, lead, visual) is populated by
+  the existing `prepareCareer()` in `assets/js/exhibition.js`; no new event listeners were added
+  for the card apart from the extra close button reusing the existing `[data-career-close]`
+  binding.
+- Body: soft-white/blush gradient scroll area (`overscroll-behavior:contain`, internal scrollbar)
+  with source/reference strip and editorial sections **B–F** built in `build_exhibition.py` from
+  the same `content_data.json` pathways data: responsibilities checklist, technical (charcoal) +
+  personal/professional (blush) tag panels, qualification/recommended-certification panel beside
+  a dashed “Currently held — no certifications are claimed as earned” panel, industries and
+  progression panels, and a charcoal relevance feature strip. The AppSec role tab also keeps the
+  Assignment component C heading/lead/rationale cards; the gap tab keeps its three columns,
+  transferable cards and competency table; the direction tab keeps its rationale cards and
+  two columns. Alt pathways use the same A–F section builder. Overview keeps its three pathway
+  cards (restyled with numbers/icons) and comparison table (sticky charcoal header, blush row
+  labels; horizontal scroll wrapper on small screens).
+- Motion: `careerCardIn` (fade + 24px rise + scale .955), header/body/item entrances staggered
+  .14–.38s; panels/path cards/rationale cards lift -2px on hover; close reverses through the
+  existing door sequence; `prefers-reduced-motion` removes card/section animations and
+  transitions. The door cinema timing is unchanged (dialog still opens at ~1220ms).
+- New stylesheet `assets/css/career-card.css` (index-only, loaded last after
+  `editorial-refinement.css`). No new fonts, images, libraries or dependencies; doors untouched.
+
+Verification:
+- `cdp_career_verify.py`: 0 failures — all four doors open correct cards/titles/meta/visuals;
+  desktop card 1296×792 (90% × 88% of 1440×900) centred; backdrop dim/blur present; close and
+  Back controls visible; Escape/close/Back close smoothly and restore focus; card scroll via
+  wheel/touch moves body while page stays locked; tabs click + ArrowRight work; panels hover
+  lift (-2px); final section fully visible at scroll end; 0 horizontal overflow at 1440, 1024,
+  820, 390, 360; content scrolls internally at 1024/820/390/360; reduced motion opens/closes
+  with no animations; 0 console/network errors.
+- `cdp_doors_v2.py` (updated for the v10 fixed top nav geometry): 0 failures — door float/tilt,
+  cinematic open/close, interruption handling, reduced motion, focus return all still pass.
+- `cdp_regression_projects.py`: pass (Skill Vault, career doors/dialogs/tabs, evidence filters,
+  project case dialog, top nav); no console errors.
+- `cdp_a11y_new.py`: 0 findings on index + 404. Link/asset scan: 0 missing.
+- Text preservation check (HEAD dialog vs new dialog): 261 old text chunks → only two missing:
+  the old off-by-one “02 · Alternative pathway” / “03 · Alternative pathway” kickers, replaced by
+  correct doorway numbers 03/04 in header meta. All citations (CISA n.d.-a/b/c, OWASP 2025,
+  Scarfone et al. 2008, Souppaya et al. 2022, NIST SSDF) and all bullets retained.
+- Scope: only the Room 05 door/career dialog block in `index.html` changed; Rooms 01–04 and
+  06–10 byte-identical, 404 + redirects unchanged, door images untouched.

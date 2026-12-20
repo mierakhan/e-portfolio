@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/career-doors.css">
   <link rel="stylesheet" href="assets/css/portfolio-nav.css">
   <link rel="stylesheet" href="assets/css/editorial-refinement.css">
+  <link rel="stylesheet" href="assets/css/career-card.css">
 </head>
 <body class="page-exhibition">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1576,121 +1577,256 @@
   </dialog>
 
 
-  <dialog class="career-dialog" id="careerDialog" aria-labelledby="careerTitle">
+  <dialog class="career-dialog" id="careerDialog" aria-labelledby="careerTitle" aria-describedby="careerLead" data-visual="overview">
     <div class="career-dialog__head">
       <div class="career-dialog__bar">
-        <h2 class="career-dialog__title" id="careerTitle"></h2>
-        <button class="career-dialog__back" type="button" data-career-close><span aria-hidden="true">←</span> Back to Doors</button>
+        <p class="career-dialog__crumb">Room 05 <span aria-hidden="true">·</span> Career Exploration</p>
+        <div class="career-dialog__actions">
+          <button class="career-dialog__back" type="button" data-career-close><span aria-hidden="true">←</span> Back to Doors</button>
+          <button class="career-dialog__close" type="button" data-career-close aria-label="Close career card"><span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+      <div class="career-dialog__hero">
+        <div class="career-dialog__intro">
+          <p class="career-dialog__meta">
+            <span class="career-dialog__num" id="careerNumber">01</span>
+            <span class="career-dialog__pathway" id="careerPathway">Orientation</span>
+            <span class="career-dialog__category" id="careerCategory">Three pathways</span>
+            <span class="career-dialog__badge" id="careerBadge" hidden><span aria-hidden="true">★</span><span id="careerBadgeText">Preferred Pathway</span></span>
+          </p>
+          <h2 class="career-dialog__title" id="careerTitle">Career Overview</h2>
+          <p class="career-dialog__lead" id="careerLead">Three security pathways in network security — what each does and how they compare.</p>
+        </div>
+        <div class="career-dialog__visual" id="careerVisual" aria-hidden="true"><svg class="career-visual__art career-visual__art--overview" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 98V52a17 17 0 0134 0v46M37 98V57"/><path d="M63 98V44a17 17 0 0134 0v54M80 98V49"/><path d="M106 98V52a17 17 0 0134 0v46M123 98V57"/><path d="M8 104h144"/></g><circle cx="80" cy="26" r="3.2" fill="currentColor"/></svg><svg class="career-visual__art career-visual__art--appsec" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M80 12l43 15v27c0 27-18 47-43 55-25-8-43-28-43-55V27z"/><path d="M61 52l-11 12 11 12M99 52l11 12-11 12M89 44L71 84"/></g></svg><svg class="career-visual__art career-visual__art--vapt" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="60" r="43"/><circle cx="80" cy="60" r="27" opacity=".62"/><circle cx="80" cy="60" r="11"/><path d="M80 60l31-25M80 17v86M37 60h86"/></g><circle cx="111" cy="35" r="3.2" fill="currentColor"/></svg><svg class="career-visual__art career-visual__art--network" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="38" r="9"/><circle cx="80" cy="22" r="9"/><circle cx="130" cy="38" r="9"/><circle cx="50" cy="92" r="9"/><circle cx="110" cy="92" r="9"/><path d="M30 38l50-16 50 16M30 38l20 54M50 92h60M110 92l20-54M80 22L50 92M80 22l30 70M80 31v0"/></g><circle cx="80" cy="60" r="3.2" fill="currentColor"/></svg></div>
       </div>
       <div class="career-tabs" id="careerTabs" role="tablist" aria-label="Career detail pages"></div>
     </div>
     <div class="career-dialog__body" id="careerBody">
       <section class="career-page" id="cp-ov" data-career-panel="ov" hidden>
-          <span class="comp-chip">Assignment component B</span>
-          <h3 class="career-page__title">Three security pathways</h3>
-          <p class="career-page__lead">I explored three security-related computing pathways and compared their responsibilities, skills, qualifications, industries and progression. Application Security Analyst is my selected career direction.</p>
+          <div class="career-page__intro">
+            <span class="comp-chip">Assignment component B</span>
+            <h3 class="career-page__title">Three security pathways</h3>
+            <p class="career-page__lead">I explored three security-related computing pathways and compared their responsibilities, skills, qualifications, industries and progression. Application Security Analyst is my selected career direction.</p>
+          </div>
           <div class="path-overview">
             <article class="path-overview-card is-selected">
+              <div class="path-overview-card__top"><span class="path-overview-card__num">01</span><span class="path-overview-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.7v5.1c0 4.4-2.9 8-7 9.7-4.1-1.7-7-5.3-7-9.7V5.7z"/><path d="M9.8 10.3L8 12.2l1.8 1.9M14.2 10.3l1.8 1.9-1.8 1.9M12.8 9.3l-1.6 5.4"/></svg></span></div>
               <div class="path-overview-card__head"><h4>Application Security Analyst</h4><span class="status-chip">Selected career</span></div>
               <p>Finds, assesses and helps fix security weaknesses in web applications and APIs.</p>
             </article>
             <article class="path-overview-card">
+              <div class="path-overview-card__top"><span class="path-overview-card__num">02</span><span class="path-overview-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M12 12l4-3.6"/></svg></span></div>
               <div class="path-overview-card__head"><h4>VAPT Analyst / Penetration Tester</h4><span class="status-chip">Alternative pathway</span></div>
               <p>Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</p>
             </article>
             <article class="path-overview-card">
+              <div class="path-overview-card__top"><span class="path-overview-card__num">03</span><span class="path-overview-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="7" r="2.3"/><circle cx="18.5" cy="7" r="2.3"/><circle cx="12" cy="18" r="2.3"/><circle cx="12" cy="10" r="2"/><path d="M7.5 8.3l3 1.2M16.5 8.3l-3 1.2M10.7 11.5l-1 4.3M13.3 11.5l1 4.3"/></svg></span></div>
               <div class="path-overview-card__head"><h4>Network Security Analyst</h4><span class="status-chip">Alternative pathway</span></div>
               <p>Monitors and protects networks, and responds to suspicious activity.</p>
             </article>
           </div>
         </section>
       <section class="career-page" id="cp-cmp" data-career-panel="cmp" hidden>
-          <h3 class="career-page__title">Career comparison</h3>
-          <p class="career-page__lead">All three pathways are relevant to network security. The table compares what each role does, the skills and qualifications they ask for, the industries they work in and how each career can progress.</p>
-          <div class="table-scroll"><table class="compare career-compare">
-            <thead><tr><th scope="col"></th><th scope="col">Application Security Analyst</th><th scope="col">VAPT Analyst / Penetration Tester</th><th scope="col">Network Security Analyst</th></tr></thead>
+          <div class="career-page__intro">
+            <p class="career-page__kicker">Side by side</p>
+            <h3 class="career-page__title">Career comparison</h3>
+            <p class="career-page__lead">All three pathways are relevant to network security. The table compares what each role does, the skills and qualifications they ask for, the industries they work in and how each career can progress.</p>
+          </div>
+          <div class="table-scroll career-table-wrap"><table class="compare career-compare">
+            <thead><tr><th scope="col"><span class="visually-hidden">Comparison area</span></th><th scope="col">Application Security Analyst</th><th scope="col">VAPT Analyst / Penetration Tester</th><th scope="col">Network Security Analyst</th></tr></thead>
             <tbody><tr><th scope="row">What the role does</th><td>Finds, assesses and helps fix security weaknesses in web applications and APIs.</td><td>Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</td><td>Monitors and protects networks, and responds to suspicious activity.</td></tr><tr><th scope="row">Responsibilities</th><td><ul class="dot-list"><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></td><td><ul class="dot-list"><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></td><td><ul class="dot-list"><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></td></tr><tr><th scope="row">Technical skills</th><td><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></td><td><ul class="dot-list"><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></td><td><ul class="dot-list"><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></td></tr><tr><th scope="row">Professional skills</th><td><ul class="dot-list"><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></td><td><ul class="dot-list"><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></td><td><ul class="dot-list"><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></td></tr><tr><th scope="row">Qualifications and training</th><td><ul class="dot-list"><li>Degree in computing, software or cybersecurity</li><li>Example certification: Burp Suite Certified Practitioner</li><li>Example certification: CompTIA Security+</li></ul></td><td><ul class="dot-list"><li>Degree in computing or cybersecurity</li><li>Example certification: CompTIA PenTest+</li><li>Example certification: OffSec Certified Professional (OSCP)</li></ul></td><td><ul class="dot-list"><li>Degree in computing, networking or cybersecurity</li><li>Example certification: Cisco CCNA</li><li>Example certification: CompTIA CySA+</li></ul></td></tr><tr><th scope="row">Possible industries</th><td>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</td><td>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</td><td>Telecommunications, banking, government, healthcare, education and managed security service providers.</td></tr><tr><th scope="row">Career progression</th><td>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</td><td>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</td><td>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</td></tr></tbody>
           </table></div>
           <p class="career-page__note">Certifications shown are examples; requirements vary by employer. Application Security Analyst is the career direction I have selected.</p>
         </section>
       <section class="career-page" id="cp-role" data-career-panel="role" hidden>
-          <div class="career-hero-card">
-            <p class="career-hero-card__kicker"><span aria-hidden="true">★</span> Selected career</p>
-            <h3>Application Security Analyst</h3>
-            <p class="career-hero-card__lede">Finds, assesses and helps fix security weaknesses in web applications and APIs.</p>
-            <p class="career-hero-card__source">Related NICE work role: Software Security Assessment, covering application security analysis, code reviews and vulnerability analysis reports (Cybersecurity and Infrastructure Security Agency [CISA], n.d.-b).</p>
-            <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing, software or cybersecurity</li><li>Example certification: Burp Suite Certified Practitioner</li><li>Example certification: CompTIA Security+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
+          <p class="career-source"><span class="career-source__label">Role reference</span><span>Related NICE work role: Software Security Assessment, covering application security analysis, code reviews and vulnerability analysis reports (Cybersecurity and Infrastructure Security Agency [CISA], n.d.-b).</span></p>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">B</span><h3 class="career-sec__title">What this role does</h3></header>
+        <div class="career-panel career-panel--duties "><h4 class="career-panel__label">Responsibilities</h4><ul class="career-check-list"><li>Test applications and APIs for vulnerabilities</li><li>Assess risk and prioritise findings</li><li>Report findings and recommend fixes</li><li>Support developers and retest after fixes</li></ul></div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">C</span><h3 class="career-sec__title">Skills &amp; competencies</h3></header>
+        <div class="career-panel-grid career-panel-grid--skills">
+          <div class="career-panel career-panel--charcoal "><h4 class="career-panel__label">Technical skills</h4><ul class="career-tag-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li></ul></div>
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Personal &amp; professional skills</h4><ul class="career-tag-list"><li>Analytical thinking</li><li>Clear reporting</li><li>Explaining risks to developers</li><li>Teamwork</li></ul></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">D</span><h3 class="career-sec__title">Qualifications &amp; certifications</h3></header>
+        <div class="career-panel-grid career-panel-grid--quals">
+          <div class="career-panel career-panel--quals">
+            <h4 class="career-panel__label">Credentials &amp; training</h4>
+            <p class="career-panel__subhead">Academic qualification</p>
+            <p class="career-qual__degree">Degree in computing, software or cybersecurity</p>
+            <p class="career-panel__subhead">Recommended certifications — examples</p>
+            <ul class="career-cert-list"><li><span class="career-cert__tag">Recommended example</span><span>Example certification: Burp Suite Certified Practitioner</span></li><li><span class="career-cert__tag">Recommended example</span><span>Example certification: CompTIA Security+</span></li></ul>
+            <p class="career-panel__note">Certifications are examples; requirements vary by employer.</p>
           </div>
-          <div class="career-two-col">
-            <div class="detail-block "><h4>Possible industries</h4><p>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</p></div>
-            <div class="detail-block "><h4>Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
-          </div>
-          <span class="comp-chip">Assignment component C</span>
-          <h3 class="career-page__title">My selected career: Application Security Analyst</h3>
-          <p class="career-page__lead">Why this career matches my interests, my degree and my current software development background.</p>
-          <div class="career-card-grid">
-            <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h3>Where my interests meet</h3><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
-            <article class="sel-card"><p class="sel-card__kicker">03 — Relation to my academic background</p><h3>Built on my degree and projects</h3><p>My Software Development degree and projects using PHP, CodeIgniter 4, Flutter, Java and databases show me how applications are structured, handle data and behave. That understanding helps me learn where weaknesses can arise — in input handling, authentication and data access — and lets me suggest realistic fixes.</p></article>
-            <article class="sel-card"><p class="sel-card__kicker">04 — Where network security is relevant</p><h3>Applications live on networks</h3><p>Applications exchange data across networks. Application security addresses weaknesses inside the software, such as broken access control or injection (OWASP Foundation, 2025). Network security protects the infrastructure, access and traffic around it. An organisation needs both, because a protected network can still carry an attack against a vulnerable application. Secure communication, authentication and access control are shared responsibilities between the two.</p></article>
-            <article class="sel-card"><p class="sel-card__kicker">05 — Security responsibilities involved</p><h3>What the role actually does</h3><p>Responsibilities include secure coding practices, authentication and session management, API security, data protection, identifying and documenting vulnerabilities, recommending fixes, and verifying that those fixes work. Secure software development frameworks such as the NIST SSDF build these practices into the development lifecycle (Souppaya et al., 2022).</p></article>
-          </div>
+          <aside class="career-panel career-panel--held">
+            <p class="career-held__eyebrow">My certifications</p>
+            <h4 class="career-held__title">Currently held</h4>
+            <p class="career-held__empty">No certifications are claimed as earned in this portfolio.</p>
+            <p class="career-held__note">Certifications shown are recommended examples for future development, not qualifications I already hold.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">E</span><h3 class="career-sec__title">Industry &amp; opportunities</h3></header>
+        <div class="career-panel-grid career-panel-grid--opportunities">
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Possible industries</h4><p>Any organisation that builds or buys web applications — banking and finance, technology and software, e-commerce, healthcare, government and consulting.</p></div>
+          <div class="career-panel career-panel--paper "><h4 class="career-panel__label">Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">F</span><h3 class="career-sec__title">Why this career matters</h3></header>
+        <div class="career-matters">
+          <span class="career-matters__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.7v5.1c0 4.4-2.9 8-7 9.7-4.1-1.7-7-5.3-7-9.7V5.7z"/><path d="M9.8 10.3L8 12.2l1.8 1.9M14.2 10.3l1.8 1.9-1.8 1.9M12.8 9.3l-1.6 5.4"/></svg></span>
+          <div><h4 class="career-panel__label">Relevance to network security</h4><p>Applications exchange data across networks, so application security depends on network security too: analysts must understand authentication, access control, API traffic and data protection alongside software weaknesses (OWASP Foundation, 2025).</p></div>
+        </div>
+      </section>
+          <section class="career-sec career-sec--fit">
+            <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">★</span><div class="career-sec__heading"><p class="career-sec__kicker">Assignment component C</p><h3 class="career-sec__title">My selected career: Application Security Analyst</h3></div></header>
+            <p class="career-sec__lead">Why this career matches my interests, my degree and my current software development background.</p>
+            <div class="career-card-grid">
+              <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h4>Where my interests meet</h4><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
+              <article class="sel-card"><p class="sel-card__kicker">03 — Relation to my academic background</p><h4>Built on my degree and projects</h4><p>My Software Development degree and projects using PHP, CodeIgniter 4, Flutter, Java and databases show me how applications are structured, handle data and behave. That understanding helps me learn where weaknesses can arise — in input handling, authentication and data access — and lets me suggest realistic fixes.</p></article>
+              <article class="sel-card"><p class="sel-card__kicker">04 — Where network security is relevant</p><h4>Applications live on networks</h4><p>Applications exchange data across networks. Application security addresses weaknesses inside the software, such as broken access control or injection (OWASP Foundation, 2025). Network security protects the infrastructure, access and traffic around it. An organisation needs both, because a protected network can still carry an attack against a vulnerable application. Secure communication, authentication and access control are shared responsibilities between the two.</p></article>
+              <article class="sel-card"><p class="sel-card__kicker">05 — Security responsibilities involved</p><h4>What the role actually does</h4><p>Responsibilities include secure coding practices, authentication and session management, API security, data protection, identifying and documenting vulnerabilities, recommending fixes, and verifying that those fixes work. Secure software development frameworks such as the NIST SSDF build these practices into the development lifecycle (Souppaya et al., 2022).</p></article>
+            </div>
+          </section>
         </section>
       <section class="career-page" id="cp-gap" data-career-panel="gap" hidden>
-          <h3 class="career-page__title">Skills and competency gap</h3>
-          <p class="career-page__lead">A realistic comparison between what the role requires and what I can demonstrate today. Planned skills are marked as developing, not as existing strengths.</p>
+          <div class="career-page__intro">
+            <p class="career-page__kicker">Competency map</p>
+            <h3 class="career-page__title">Skills and competency gap</h3>
+            <p class="career-page__lead">A realistic comparison between what the role requires and what I can demonstrate today. Planned skills are marked as developing, not as existing strengths.</p>
+          </div>
           <div class="gap-columns">
-            <div class="detail-block "><h4>Required technical competencies</h4><ul class="dot-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li><li>Network security fundamentals</li><li>Clear reporting and communication</li></ul></div>
-            <div class="detail-block "><h4>My existing foundation</h4><ul class="dot-list"><li>Software development: PHP, CodeIgniter 4, Flutter, Dart, Java, JavaScript</li><li>Databases: MySQL and SQLite</li><li>Web and mobile application development</li><li>Git and GitHub collaboration; manual testing exposure with Bitrix24</li><li>Academic networking and security theory</li></ul></div>
-            <div class="detail-block "><h4>Still to develop</h4><ul class="dot-list"><li>Hands-on vulnerability assessment and web/API security testing</li><li>Burp Suite and OWASP ZAP — no practical experience yet</li><li>Secure code review and remediation verification</li><li>Practical network security: firewall rules, packet capture, segmentation</li><li>Explaining risks and fixes clearly to developers</li></ul></div>
+            <div class="career-panel career-panel--charcoal "><h4 class="career-panel__label">Required technical competencies</h4><ul class="career-tag-list"><li>Web application and API testing</li><li>OWASP Top 10</li><li>Burp Suite and OWASP ZAP</li><li>HTTP, databases and authentication</li><li>Secure coding principles</li><li>Vulnerability assessment</li><li>Network security fundamentals</li><li>Clear reporting and communication</li></ul></div>
+            <div class="career-panel career-panel--blush "><h4 class="career-panel__label">My existing foundation</h4><ul class="career-list"><li>Software development: PHP, CodeIgniter 4, Flutter, Dart, Java, JavaScript</li><li>Databases: MySQL and SQLite</li><li>Web and mobile application development</li><li>Git and GitHub collaboration; manual testing exposure with Bitrix24</li><li>Academic networking and security theory</li></ul></div>
+            <div class="career-panel career-panel--paper "><h4 class="career-panel__label">Still to develop</h4><ul class="career-list"><li>Hands-on vulnerability assessment and web/API security testing</li><li>Burp Suite and OWASP ZAP — no practical experience yet</li><li>Secure code review and remediation verification</li><li>Practical network security: firewall rules, packet capture, segmentation</li><li>Explaining risks and fixes clearly to developers</li></ul></div>
           </div>
           <h4 class="career-page__subhead">Transferable skills</h4>
           <div class="transfer-gap-grid"><div class="transfer-gap"><h4>Teamwork</h4><p>Shown through collaborative Git work and the UniPass group project, where I worked with team members across frontend, backend, database, API integration and testing.</p></div><div class="transfer-gap"><h4>Attention to detail</h4><p>Shown through recording expected and actual test results during manual testing exposure with Bitrix24.</p></div><div class="transfer-gap"><h4>Problem solving</h4><p>Practised in the Top Coder Competition 2026, where I placed third at Universiti Sultan Zainal Abidin (UniSZA).</p></div></div>
           <h4 class="career-page__subhead">Competency gap comparison</h4>
-          <div class="table-scroll"><table class="compare gap-table">
+          <div class="table-scroll career-table-wrap"><table class="compare gap-table">
             <thead><tr><th scope="col">Requirement</th><th scope="col">Role requires</th><th scope="col">I have now</th><th scope="col">Gap</th><th scope="col">Proposed action</th></tr></thead>
             <tbody><tr><th scope="row">Secure development</th><td>Secure coding and verification practices (NIST SSDF).</td><td>Programming in Python, PHP, JavaScript and Dart, including authentication, CRUD and role-based access — but no documented security review or secure-coding checklist applied to a project yet.</td><td>Limited security-focused practice.</td><td>Apply an OWASP checklist to one project and document the findings (Milestones 1–2).</td></tr><tr><th scope="row">Network security</th><td>Controlled, verified access to resources.</td><td>Theoretical knowledge of networking and security, with limited practical implementation — academic understanding, not hands-on configuration.</td><td>No hands-on firewall, IDS/IPS or traffic-analysis experience yet.</td><td>In a controlled lab, practise firewall rules, packet capture and VLAN segmentation, and record what happens.</td></tr><tr><th scope="row">Security testing</th><td>Identify and verify application vulnerabilities.</td><td>Web and mobile projects show application structure, databases and authentication, but I have not yet tested an application for vulnerabilities in a documented way. I have not yet used Burp Suite or OWASP ZAP.</td><td>No practical security testing portfolio yet.</td><td>Complete PortSwigger labs with Burp Suite Community Edition and OWASP ZAP; write three documented lab reports.</td></tr><tr><th scope="row">Communication</th><td>Explain risks and fixes to developers.</td><td>Teamwork through collaborative Git work and UniPass; attention to detail from recording expected and actual test results.</td><td>Limited experience presenting technical findings clearly to a non-specialist audience.</td><td>Write up each lab report with vulnerability, approach, impact and remediation, and present findings to peers.</td></tr></tbody>
           </table></div>
           <p class="career-page__note">Training targets in my development plan include CompTIA Security+ after graduation and later Burp Suite Certified Practitioner or an equivalent; neither is claimed as earned.</p>
         </section>
       <section class="career-page" id="cp-dir" data-career-panel="dir" hidden>
-          <h3 class="career-page__title">My career direction</h3>
-          <div class="selected-grid career-direction-grid">
-            <article class="sel-card"><p class="sel-card__kicker">01 — Why I selected it</p><h3>Finding weaknesses and making software safer</h3><p>I am interested in finding weaknesses in applications and helping make software more secure. I prefer examining applications, identifying weaknesses and improving their security to building new features every day. I do not yet have professional application security experience; this exhibition sets out how I am preparing for the role.</p></article>
-            <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h3>Where my interests meet</h3><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
-            <article class="sel-card"><p class="sel-card__kicker">06 — Why this rather than daily development</p><h3>Programming still matters</h3><p>I prefer examining applications and improving their security to building new features every day. Programming stays important, because I need to read code, understand behaviour and suggest realistic fixes — not just report problems.</p></article>
+          <div class="career-page__intro">
+            <p class="career-page__kicker">Pathway reflection</p>
+            <h3 class="career-page__title">My career direction</h3>
           </div>
-          <div class="career-two-col">
-            <div class="detail-block "><h4>Relevance to network security</h4><p>Applications exchange data across networks, so application security depends on network security too: analysts must understand authentication, access control, API traffic and data protection alongside software weaknesses (OWASP Foundation, 2025).</p></div>
-            <div class="detail-block "><h4>Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
+          <div class="selected-grid career-direction-grid">
+            <article class="sel-card"><p class="sel-card__kicker">01 — Why I selected it</p><h4>Finding weaknesses and making software safer</h4><p>I am interested in finding weaknesses in applications and helping make software more secure. I prefer examining applications, identifying weaknesses and improving their security to building new features every day. I do not yet have professional application security experience; this exhibition sets out how I am preparing for the role.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">02 — Relation to my interests</p><h4>Where my interests meet</h4><p>My interests span software development, artificial intelligence, networking and cybersecurity. Application security is the point where they meet: it needs software development to understand applications, networking to understand how data moves, and security thinking to find where trust can fail. AI features add another layer of application risk I want to understand.</p></article>
+            <article class="sel-card"><p class="sel-card__kicker">06 — Why this rather than daily development</p><h4>Programming still matters</h4><p>I prefer examining applications and improving their security to building new features every day. Programming stays important, because I need to read code, understand behaviour and suggest realistic fixes — not just report problems.</p></article>
+          </div>
+          <div class="career-panel-grid career-panel-grid--direction">
+            <div class="career-panel career-panel--charcoal "><h4 class="career-panel__label">Relevance to network security</h4><p>Applications exchange data across networks, so application security depends on network security too: analysts must understand authentication, access control, API traffic and data protection alongside software weaknesses (OWASP Foundation, 2025).</p></div>
+            <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Career progression</h4><p>Entry-level application security analyst → application security analyst → senior analyst or application security specialist → security lead or manager.</p></div>
           </div>
         </section>
       <section class="career-page" id="cp-va" data-career-panel="va" hidden>
-          <p class="career-page__kicker">02 · Alternative pathway</p>
-          <h3 class="career-page__title">VAPT Analyst / Penetration Tester</h3>
-          <p class="career-page__lead">Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.</p>
-          <p class="career-page__source">Penetration testing mimics real-world attacks and requires planning and approval (Scarfone et al., 2008). The related NICE Vulnerability Analysis work role includes authorised penetration testing and remediation advice (CISA, n.d.-c).</p>
-          <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing or cybersecurity</li><li>Example certification: CompTIA PenTest+</li><li>Example certification: OffSec Certified Professional (OSCP)</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
-          <div class="career-two-col">
-            <div class="detail-block "><h4>Possible industries</h4><p>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</p></div>
-            <div class="detail-block "><h4>Career progression</h4><p>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</p></div>
+          <p class="career-source"><span class="career-source__label">Role reference</span><span>Penetration testing mimics real-world attacks and requires planning and approval (Scarfone et al., 2008). The related NICE Vulnerability Analysis work role includes authorised penetration testing and remediation advice (CISA, n.d.-c).</span></p>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">B</span><h3 class="career-sec__title">What this role does</h3></header>
+        <div class="career-panel career-panel--duties "><h4 class="career-panel__label">Responsibilities</h4><ul class="career-check-list"><li>Agree scope, permission and rules of engagement</li><li>Scan, assess and verify vulnerabilities</li><li>Test networks and web applications</li><li>Report evidence and remediation</li></ul></div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">C</span><h3 class="career-sec__title">Skills &amp; competencies</h3></header>
+        <div class="career-panel-grid career-panel-grid--skills">
+          <div class="career-panel career-panel--charcoal "><h4 class="career-panel__label">Technical skills</h4><ul class="career-tag-list"><li>Assessment methodologies</li><li>Network and web security testing</li><li>Linux and scripting</li><li>Security testing tools</li><li>Controlled exploitation</li></ul></div>
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Personal &amp; professional skills</h4><ul class="career-tag-list"><li>Ethical judgement</li><li>Persistence in problem solving</li><li>Technical report writing</li><li>Presenting findings to stakeholders</li></ul></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">D</span><h3 class="career-sec__title">Qualifications &amp; certifications</h3></header>
+        <div class="career-panel-grid career-panel-grid--quals">
+          <div class="career-panel career-panel--quals">
+            <h4 class="career-panel__label">Credentials &amp; training</h4>
+            <p class="career-panel__subhead">Academic qualification</p>
+            <p class="career-qual__degree">Degree in computing or cybersecurity</p>
+            <p class="career-panel__subhead">Recommended certifications — examples</p>
+            <ul class="career-cert-list"><li><span class="career-cert__tag">Recommended example</span><span>Example certification: CompTIA PenTest+</span></li><li><span class="career-cert__tag">Recommended example</span><span>Example certification: OffSec Certified Professional (OSCP)</span></li></ul>
+            <p class="career-panel__note">Certifications are examples; requirements vary by employer.</p>
           </div>
-          <div class="detail-block career-relevance"><h4>Relevance to network security</h4><p>Penetration testing directly assesses network and web security controls within an agreed scope; testers verify whether network segmentation, access rules and applications resist attack (Scarfone et al., 2008).</p></div>
+          <aside class="career-panel career-panel--held">
+            <p class="career-held__eyebrow">My certifications</p>
+            <h4 class="career-held__title">Currently held</h4>
+            <p class="career-held__empty">No certifications are claimed as earned in this portfolio.</p>
+            <p class="career-held__note">Certifications shown are recommended examples for future development, not qualifications I already hold.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">E</span><h3 class="career-sec__title">Industry &amp; opportunities</h3></header>
+        <div class="career-panel-grid career-panel-grid--opportunities">
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Possible industries</h4><p>Security consultancies, financial institutions, government agencies, telecommunications and cloud providers — organisations that commission authorised security testing.</p></div>
+          <div class="career-panel career-panel--paper "><h4 class="career-panel__label">Career progression</h4><p>Junior penetration tester → penetration tester / VAPT analyst → senior or lead tester → security consultant or technical lead.</p></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">F</span><h3 class="career-sec__title">Why this career matters</h3></header>
+        <div class="career-matters">
+          <span class="career-matters__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.7v5.1c0 4.4-2.9 8-7 9.7-4.1-1.7-7-5.3-7-9.7V5.7z"/><path d="M9.8 10.3L8 12.2l1.8 1.9M14.2 10.3l1.8 1.9-1.8 1.9M12.8 9.3l-1.6 5.4"/></svg></span>
+          <div><h4 class="career-panel__label">Relevance to network security</h4><p>Penetration testing directly assesses network and web security controls within an agreed scope; testers verify whether network segmentation, access rules and applications resist attack (Scarfone et al., 2008).</p></div>
+        </div>
+      </section>
         </section>
       <section class="career-page" id="cp-ns" data-career-panel="ns" hidden>
-          <p class="career-page__kicker">03 · Alternative pathway</p>
-          <h3 class="career-page__title">Network Security Analyst</h3>
-          <p class="career-page__lead">Monitors and protects networks, and responds to suspicious activity.</p>
-          <p class="career-page__source">Related NICE work role: Defensive Cybersecurity, covering analysis of network traffic anomalies, validation of intrusion detection alerts and incident documentation (CISA, n.d.-a).</p>
-          <div class="career-list-grid"><div class="detail-block "><h4>Responsibilities</h4><ul class="dot-list"><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></div><div class="detail-block "><h4>Technical skills</h4><ul class="dot-list"><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></div><div class="detail-block "><h4>Personal &amp; professional skills</h4><ul class="dot-list"><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></div><div class="detail-block "><h4>Qualifications &amp; certifications</h4><ul class="dot-list"><li>Degree in computing, networking or cybersecurity</li><li>Example certification: Cisco CCNA</li><li>Example certification: CompTIA CySA+</li></ul><p class="note">Certifications are examples; requirements vary by employer.</p></div></div>
-          <div class="career-two-col">
-            <div class="detail-block "><h4>Possible industries</h4><p>Telecommunications, banking, government, healthcare, education and managed security service providers.</p></div>
-            <div class="detail-block "><h4>Career progression</h4><p>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</p></div>
+          <p class="career-source"><span class="career-source__label">Role reference</span><span>Related NICE work role: Defensive Cybersecurity, covering analysis of network traffic anomalies, validation of intrusion detection alerts and incident documentation (CISA, n.d.-a).</span></p>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">B</span><h3 class="career-sec__title">What this role does</h3></header>
+        <div class="career-panel career-panel--duties "><h4 class="career-panel__label">Responsibilities</h4><ul class="career-check-list"><li>Monitor traffic, alerts and logs</li><li>Manage and review firewall rules</li><li>Investigate and respond to incidents</li><li>Document events and improve controls</li></ul></div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">C</span><h3 class="career-sec__title">Skills &amp; competencies</h3></header>
+        <div class="career-panel-grid career-panel-grid--skills">
+          <div class="career-panel career-panel--charcoal "><h4 class="career-panel__label">Technical skills</h4><ul class="career-tag-list"><li>TCP/IP and network protocols</li><li>VLANs and network segmentation</li><li>Firewall configuration and monitoring</li><li>IDS/IPS</li><li>Traffic and log analysis</li></ul></div>
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Personal &amp; professional skills</h4><ul class="career-tag-list"><li>Attention to detail</li><li>Calm decision-making under pressure</li><li>Incident documentation</li><li>Coordination with IT teams</li></ul></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">D</span><h3 class="career-sec__title">Qualifications &amp; certifications</h3></header>
+        <div class="career-panel-grid career-panel-grid--quals">
+          <div class="career-panel career-panel--quals">
+            <h4 class="career-panel__label">Credentials &amp; training</h4>
+            <p class="career-panel__subhead">Academic qualification</p>
+            <p class="career-qual__degree">Degree in computing, networking or cybersecurity</p>
+            <p class="career-panel__subhead">Recommended certifications — examples</p>
+            <ul class="career-cert-list"><li><span class="career-cert__tag">Recommended example</span><span>Example certification: Cisco CCNA</span></li><li><span class="career-cert__tag">Recommended example</span><span>Example certification: CompTIA CySA+</span></li></ul>
+            <p class="career-panel__note">Certifications are examples; requirements vary by employer.</p>
           </div>
-          <div class="detail-block career-relevance"><h4>Relevance to network security</h4><p>Network security is the core of this role — monitoring traffic and alerts, managing firewall rules and responding to incidents to protect network infrastructure and services (CISA, n.d.-a).</p></div>
+          <aside class="career-panel career-panel--held">
+            <p class="career-held__eyebrow">My certifications</p>
+            <h4 class="career-held__title">Currently held</h4>
+            <p class="career-held__empty">No certifications are claimed as earned in this portfolio.</p>
+            <p class="career-held__note">Certifications shown are recommended examples for future development, not qualifications I already hold.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">E</span><h3 class="career-sec__title">Industry &amp; opportunities</h3></header>
+        <div class="career-panel-grid career-panel-grid--opportunities">
+          <div class="career-panel career-panel--blush "><h4 class="career-panel__label">Possible industries</h4><p>Telecommunications, banking, government, healthcare, education and managed security service providers.</p></div>
+          <div class="career-panel career-panel--paper "><h4 class="career-panel__label">Career progression</h4><p>SOC or network security analyst → senior analyst → incident responder or security engineer → security architect or security manager.</p></div>
+        </div>
+      </section>
+      <section class="career-sec ">
+        <header class="career-sec__head"><span class="career-sec__letter" aria-hidden="true">F</span><h3 class="career-sec__title">Why this career matters</h3></header>
+        <div class="career-matters">
+          <span class="career-matters__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 2.7v5.1c0 4.4-2.9 8-7 9.7-4.1-1.7-7-5.3-7-9.7V5.7z"/><path d="M9.8 10.3L8 12.2l1.8 1.9M14.2 10.3l1.8 1.9-1.8 1.9M12.8 9.3l-1.6 5.4"/></svg></span>
+          <div><h4 class="career-panel__label">Relevance to network security</h4><p>Network security is the core of this role — monitoring traffic and alerts, managing firewall rules and responding to incidents to protect network infrastructure and services (CISA, n.d.-a).</p></div>
+        </div>
+      </section>
         </section>
     </div>
   </dialog>
-  <script type="application/json" id="careerConfig">{"overview": {"title": "Career Overview", "tabs": [["ov", "Overview"], ["cmp", "Career comparison"]]}, "appsec": {"title": "Application Security Analyst", "tabs": [["role", "The role"], ["gap", "Skills and competency gap"], ["dir", "My career direction"]]}, "vapt": {"title": "VAPT Analyst / Penetration Tester", "tabs": [["va", "Role overview"]]}, "network": {"title": "Network Security Analyst", "tabs": [["ns", "Role overview"]]}}</script>
+  <script type="application/json" id="careerConfig">{"overview": {"number": "01", "title": "Career Overview", "pathway": "Orientation", "category": "Three pathways", "badge": "", "lead": "Three security pathways in network security — what each does and how they compare.", "visual": "overview", "tabs": [["ov", "Overview"], ["cmp", "Career comparison"]]}, "appsec": {"number": "02", "title": "Application Security Analyst", "pathway": "Selected career", "category": "Application security", "badge": "Preferred Pathway", "lead": "Finds, assesses and helps fix security weaknesses in web applications and APIs.", "visual": "appsec", "tabs": [["role", "The role"], ["gap", "Skills and competency gap"], ["dir", "My career direction"]]}, "vapt": {"number": "03", "title": "VAPT Analyst / Penetration Tester", "pathway": "Alternative pathway", "category": "Offensive security", "badge": "", "lead": "Runs authorised assessments and simulated attacks to show which weaknesses can be exploited.", "visual": "vapt", "tabs": [["va", "Role overview"]]}, "network": {"number": "04", "title": "Network Security Analyst", "pathway": "Alternative pathway", "category": "Network defence", "badge": "", "lead": "Monitors and protects networks, and responds to suspicious activity.", "visual": "network", "tabs": [["ns", "Role overview"]]}}</script>
 
   <script src="assets/js/exhibition.js"></script>
   <script src="assets/js/about-me.js"></script>

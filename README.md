@@ -116,6 +116,28 @@ Landing page and navigation (v10):
   Doors control and tab navigation. Floating and 3D tilt are disabled and open/close becomes a
   simple fade under `prefers-reduced-motion`; touch devices keep the 2×2 grid, float, and no
   hover tilt. All four door PNGs are used unmodified at their original aspect ratio.
+- **Room 05 career information card (v12)** — after the doorway animation finishes, the career
+  information appears as a large centred editorial card (90vw × 88dvh on desktop, capped at
+  1360 × 940px), over the dimmed/blurred room via the dialog backdrop. Charcoal header with
+  pathway number, pathway/category label, serif title, summary, abstract per-pathway SVG artwork
+  (overview arches · appsec shield/code · VAPT radar · network nodes), visible **Back to Doors**
+  and **×** close controls, and the existing tabs styled as pills. The Application Security
+  Analyst card carries a blush **★ Preferred Pathway** badge and stronger blush accent; all four
+  pathways keep their own artwork/meta while sharing the palette. Scrolling body with light
+  editorial sections: source/reference strip, **B** What this role does (checklist panel),
+  **C** Skills & competencies (charcoal technical panel + blush personal/professional panel as
+  tags), **D** Qualifications & certifications (academic qualification + recommended example
+  certifications explicitly separated from “Currently held — no certifications are claimed as
+  earned”), **E** Industry & opportunities, **F** Why this career matters (charcoal feature
+  strip); the AppSec card also keeps the Assignment component C rationale cards, gap columns,
+  transferable skills, competency gap table and career-direction tab. Overview pathway cards and
+  the career comparison table (sticky charcoal header, blush row labels) are restyled. Card and
+  sections enter with fade/scale/upward stagger; panels lift subtly on hover; close/Escape/Back
+  to Doors reverse the doorway animation and return focus to the originating door. Background
+  scroll lock, internal card scrolling and horizontal table scroll all work; reduced motion
+  disables the choreography. Content, citations and tab labels are preserved; the only removed
+  text is the old off-by-one “02/03 · Alternative pathway” kicker, replaced by correct pathway
+  numbers 03/04 in the header meta.
 - **Room 06 Career Development Plan** — four compact milestone cards on a fine horizontal
   timeline on desktop (four columns; two per row on tablet; stacked compact cards on mobile).
   Each card shows only the large milestone number, period, short title, one introductory sentence
@@ -165,6 +187,7 @@ assets/css/career-plan.css    ← Room 06 only: milestone timeline cards + detai
 assets/css/career-doors.css   ← Room 05 only: float wrappers/shadows, hover tilt, doorway cinema + reverse close
 assets/css/portfolio-nav.css  ← index only: landing hero (bg-first-page.png) + shared floating top nav + mobile menu + footer contact anchor
 assets/css/editorial-refinement.css ← index only: v11 editorial refinement for Rooms 01, 02 and 03 (scoped)
+assets/css/career-card.css    ← index only: v12 centred Room 05 career information card, artwork, sections, responsive + motion styles
 assets/css/print.css
 assets/js/exhibition.js       ← shared modal/dialog helpers · career doors + tabs · skill categories/detail · project lightboxes/case studies · milestone dialogs · evidence filters · reveals/smooth anchors
 assets/js/portfolio-nav.js    ← shared top navigation: mobile menu, active section state, scroll style, hero pointer parallax/3D depth

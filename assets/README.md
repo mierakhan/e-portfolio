@@ -16,11 +16,11 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
   `assets/img/projects/moneytwin-dashboard.webp` placeholder. Adding real MoneyTwin images there
   (or extending `PROJECT_GALLERIES` in the builder and rebuilding) would replace it.
 - `img/evidence/` — the owner's supplied certificates, award documents, event photographs,
-  posters, project screenshots and one PDF certificate, organised into 19 collection folders
+  posters, project screenshots and one PDF certificate, organised into 20 collection folders
   (deans-award, topcoders-2026, apms, kadar, kawad-teras, perbarisan-bulanan, lkt, merdeka-68,
   suara-wataniah, kehidupan-wataniah, serikan-harapan, csr-kita-prihatin, cimic,
   webinar-hackers-ai, utm-digital-skills, ez-rental, rumahrasa, learntrace, certificates). The
-  52 unique JPEGs and the PDF are byte-identical copies (SHA-256 checked) of the owner's root
+  56 unique JPEGs and the PDF are byte-identical copies (SHA-256 checked) of the owner's root
   originals; the originals were not renamed, modified or deleted. Two root files (LEARNTRACE 2
   and LEARNTRACE 5) are exact SHA-256 duplicates of already-shown LearnTrace screenshots and
   were not copied or displayed again. Original filenames with spaces are retained, so the

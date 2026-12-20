@@ -173,12 +173,12 @@ Landing page and navigation (v10):
   Main goal, Learning activities, Practical actions, Measurable outcomes plus the preserved
   Timeline and Expected evidence note. Esc, close button and backdrop dismissal all work, scroll is
   locked in the background, and full activities/outcomes are no longer shown on the main page.
-- **Room 09 Supporting Evidence (v13)** — the owner's 54 supplied JPEGs plus one PDF certificate
+- **Room 09 Supporting Evidence (v13)** — the owner's 58 supplied JPEGs plus one PDF certificate
   are integrated into a curated evidence gallery with filters: Academic achievements ·
   Competitions & recognition · Military training & Wataniah · Leadership & community · Workshops
-  & seminars · Certificates & documents · Project screenshots · Pending uploads. 19 gallery
-  collections across 8 groups (15 multi-image, 4 single-image, 53 display items after skipping
-  two byte-identical duplicate JPEGs): Dean’s Award (2), Top Coders 2026 (3), APMS (3), KADAR
+  & seminars · Certificates & documents · Project screenshots · Pending uploads. 20 gallery
+  collections across 8 groups (16 multi-image, 4 single-image, 57 display items after skipping
+  two byte-identical duplicate JPEGs): Dean’s Award (2), Top Coders 2026 (3), Top Coder Competition 2026 — National Level (4), APMS (3), KADAR
   (6 incl. certificate), Kawad Teras Disiplin (2), Perbarisan Bulanan (3), Latihan Kem Tahunan
   (3), Perarakan Hari Kemerdekaan ke-68 (1), Suara Wataniah (2), Kehidupan Wataniah (1), Serikan
   Harapan (2), CSR Kita Prihatin (2), CIMIC (3), Webinar: How Hackers Break into AI (1),
@@ -191,7 +191,7 @@ Landing page and navigation (v10):
   large `.lightbox-dialog` viewer (contain, close button, arrows, counter, caption,
   Escape/backdrop/stage-outside close, focus return). The existing 14 pending records (CGPA
   result, Google/AI certificates, three project screenshots, professional documents) remain
-  unchanged in a quieter “Pending uploads” archive. All 52 unique supplied JPEGs and the supplied
+  unchanged in a quieter “Pending uploads” archive. All 56 unique supplied JPEGs and the supplied
   PDF are kept in `assets/img/evidence/<collection>/`; the JPEGs and PDF are byte-identical
   copies of the root originals, which were never renamed, edited or deleted. Two further root
   files (LEARNTRACE 2 and LEARNTRACE 5) are byte-identical duplicates of shown screenshots and
@@ -251,7 +251,7 @@ assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmod
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)
 assets/img/icons/tech/                              ← technology marks used by Room 03 (inlined into index.html)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
-assets/img/evidence/<19 collections>/               ← 52 unique supplied JPEGs + 1 PDF certificate (+ PNG display render); see assets/README.md
+assets/img/evidence/<20 collections>/               ← 56 unique supplied JPEGs + 1 PDF certificate (+ PNG display render); see assets/README.md
 assets/img/projects/<5 folders>/                    ← 23 unique supplied project screenshots (byte-identical copies of root originals); MoneyTwin pending
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist

@@ -681,7 +681,8 @@
   #room-9 .eg-group__head p:not(.eg-group__kicker) {
     font-size: 0.9rem;
   }
-  #room-9 .eg-grid {
+  #room-9 .eg-grid,
+  #room-9 .eg-grid[data-eg-count="2"] {
     grid-template-columns: 1fr;
   }
   #room-9 .eg-grid[data-eg-count="1"] .eg-card__inner {

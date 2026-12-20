@@ -819,3 +819,28 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
 - Visual review: Room 04 at 1366 (no zoom badge), case study + Enlarge + nested lightbox at
   1366/390, evidence academic spotlight at 1366/1920/820/390, projects 3-up at 1366/1920,
   workshops 2-up at 1366.
+
+## v17 — Top Coder Competition 2026 National Level evidence
+
+- Added four owner-supplied photographs (`TOP CODER NATIONAL 1–4.jpeg`) as a separate
+  achievement card in **Room 09 → Competitions & recognition**, beside the existing 3rd Place
+  card. Copies live byte-identically under `assets/img/evidence/topcoder-national/`; root
+  originals untouched. Copied images: 4 unique; all 57 evidence slides now load.
+- Entry: “Top Coder Competition 2026 — National Level”, tag “Competition · National level”,
+  meta “Top Coder Competition 2026 · Asia Pacific University (APU), Malaysia · 19 December 2026”,
+  description recording national-level participation against 100+ teams from 45 universities
+  across Malaysia, and Shows “national-level competition participation, teamwork and engagement
+  with the Malaysian coding community.”
+- Captions follow visible photo content only: (1) holding a certificate before the Top Coders
+  Malaysia 2026 banner, (2) two framed University Level 3rd Ranking certificates on display at
+  the event, (3) team photograph at the competition desks with laptops, (4) panel discussion on
+  the main stage viewed from the audience. No national placing is claimed.
+- Layout uses the existing Room 09 card grid; because the Competitions group now has two
+  galleries it uses the balanced 2-up horizontal card layout on desktop, stacks to 2 columns at
+  ≤900px and 1 column at ≤700px (fixed a specificity gap where `data-eg-count="2"` kept two
+  narrow columns on 390px phones).
+- Verified with `cdp_topcoder_verify.py` (0 failures): 2 cards in Competitions; 4 slides,
+  1 / 4 counter, arrows; all event details displayed; 4/4 images load; next/prev text changes;
+  lightbox opens at the current photo (2/4), contain ratio diff < 0.02, next arrow and Escape
+  work; 390px one column, 344px card, 44px arrows, all four images load, no overflow; no console
+  errors. `cdp_evidence_verify.py` updated to 20 galleries / 57 images: 0 failures.

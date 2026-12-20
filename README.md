@@ -100,6 +100,15 @@ Landing page and navigation (v10):
   card states its academic/conceptual scope, and the existing caveat is preserved. Balanced
   card heights and aligned tag footers verified at 1366, 1920, 820 and 390; see
   docs/DESIGN-NOTES.md v21.
+- **v22 About Me quote typography refinement (Room 01)** — the opening quote is now 38px at
+  1366 and 40px at 1920 (clamp 2.375–2.5rem), wraps into four balanced lines on desktop and
+  stacked tablet (Every line of code creates / possibilities. Every vulnerability / reveals
+  responsibility. True engineering / lies in understanding both.), and is vertically centred in
+  the glass card with equal top/bottom insets (66px at 1366, 79/78px at 1920) and a 42–51px
+  left inset. The serif, italic blush emphasis on “True engineering lies in understanding both.”,
+  thin blush vertical rule and exact wording are preserved; intro wording is untouched. Mobile
+  scales to 23.2px with natural wrap; no overflow at 1366/1920/1024/820/768/390. See
+  docs/DESIGN-NOTES.md v22.
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology

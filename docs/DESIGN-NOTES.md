@@ -993,3 +993,34 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   project regression errors none; local link scan 0 missing; only Room 02 section changed;
   `404.html` and all 10 redirect pages unchanged.
 
+## v22 — About Me quote typography and positioning (Room 01)
+
+- **Size**: `.about-opening` is `clamp(2.375rem, 2.65vw, 2.5rem)` (38px at 1366, 40px at 1920;
+  mobile clamp 1.45–1.9rem → 23.2px at 390) with line-height 1.15 and letter-spacing -0.01em.
+  This replaces the previous 38.25–42.4px / 1.16 setting and makes the quote block ~20% lighter
+  overall through the smaller size, shorter 4-line block and balanced vertical placement.
+- **Line wrapping**: the statement in the builder is wrapped in three `.about-opening__line`
+  spans and the final italic sentence uses an optional `.about-opening__br` after “engineering”:
+  desktop ≥1100px and stacked tablet 761–900px render the spans as blocks and the br inline,
+  producing exactly four balanced lines (“Every line of code creates” / “possibilities. Every
+  vulnerability” / “reveals responsibility. True engineering” / “lies in understanding both.”).
+  Between 901–1099px (narrow two-column) and at ≤760px the spans/br fall back to inline/none
+  so text wraps naturally (5 lines at 1024, 4 at 390) with no forced-line overflow. Full wording
+  is unchanged: “Every line of code creates possibilities. Every vulnerability reveals
+  responsibility. True engineering lies in understanding both.”
+- **Positioning**: `.about-main` now uses `align-self: stretch; display:flex; flex-direction:
+  column; justify-content:center` with slightly wider side padding (`clamp(2rem, 3vw, 3.1rem)`).
+  The glass card matches the left profile column height (465px at 1366, 513px at 1920) and
+  centres the quote + intro vertically, giving 66px top/bottom insets at 1366 and 79/78px at
+  1920, 42px/51px left insets (64.5px/74.6px to quote text), and 18px/17px spacing between
+  quote and intro. The thin 2px blush left rule (1.5px on mobile), Instrument Serif face and
+  dusty-pink italic emphasis are retained; intro wording, portrait, profile card, background,
+  palette, navigation and all other sections are untouched.
+- **Verification**: `cdp_quote_verify.py` 0 failures at 1366×768, 1920×1080, 1024×768, 820×1024,
+  768×1024 and 390×844 — exact wording/em text, serif + italic rgb(233,175,195) + rule, 4 lines
+  at 1366/1920/820/768, 5 natural lines at 1024, 4 lines at 390, vertical/spacing insets,
+  quote block height 175px at 1366 / 184px at 1920, no horizontal overflow, no clipping, no
+  console errors. `cdp_about_content_verify.py` and `cdp_rooms123_verify.py` 0 failures;
+  `cdp_a11y_new.py` 0 findings; project regression errors none; local link scan 0 missing;
+  only Room 01 changed; 404 and 10 redirect pages unchanged.
+

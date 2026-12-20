@@ -20,7 +20,7 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
   (deans-award, topcoders-2026, apms, kadar, kawad-teras, perbarisan-bulanan, lkt, merdeka-68,
   suara-wataniah, kehidupan-wataniah, serikan-harapan, csr-kita-prihatin, cimic,
   webinar-hackers-ai, utm-digital-skills, ez-rental, rumahrasa, learntrace, certificates). The
-  56 unique JPEGs and the PDF are byte-identical copies (SHA-256 checked) of the owner's root
+  56 unique JPEGs and the four PDFs are byte-identical copies (SHA-256 checked) of the owner's root
   originals; the originals were not renamed, modified or deleted. Two root files (LEARNTRACE 2
   and LEARNTRACE 5) are exact SHA-256 duplicates of already-shown LearnTrace screenshots and
   were not copied or displayed again. Original filenames with spaces are retained, so the
@@ -28,7 +28,12 @@ All paths used by the site are relative to the project root (e.g. `assets/css/to
   `introduction-to-ai-coursera.png` is a non-destructive 170 dpi render of the first page of the
   supplied PDF `CERTIFICATE COURSERA GOOGLE AI ESSENTIAL4.pdf` (whose visible content is the
   Coursera/Google “Introduction to AI” certificate dated 19 November 2026) used for the gallery
-  and lightbox; the original PDF is preserved alongside it and linked from the card.
+  and lightbox; the original PDF is preserved alongside it and linked from the card. Three further
+  Coursera certificates are preserved byte-identically in the same folder with uncropped 170 dpi
+  page renders: `CERTIFICATE Coursera YIJG0NF77AL2.pdf` →
+  `google-ai-essentials-specialization-coursera.png`, `Coursera 28RHWB62XWW4.pdf` →
+  `discover-the-art-of-prompting-coursera.png`, and `Coursera 0DCQ36U05AN7.pdf` →
+  `stay-ahead-of-the-ai-curve-coursera.png` (all dated 19 November 2026).
 - `img/profile/` — portrait photograph; `miera-picture.jpeg` is the supplied actual portrait (unmodified copy) used by the About Me flip card
 - `img/icons/` — custom monoline SVG icons
 - `img/icons/tech/` — verified technology marks used by the Room 03 Technical Skills

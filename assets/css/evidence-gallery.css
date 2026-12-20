@@ -88,6 +88,23 @@
   color: #D8CBD1;
 }
 
+#room-9 .eg-group__count {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.7rem 0 0;
+  padding: 0.26rem 0.64rem;
+  border: 1px solid rgba(233, 175, 195, 0.35);
+  border-radius: 999px;
+  background: rgba(233, 175, 195, 0.08);
+  color: #E9AFC3;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
 /* --- Large evidence gallery cards -------------------------------------------- */
 #room-9 .eg-grid {
   display: grid;

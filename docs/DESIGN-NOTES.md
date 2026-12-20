@@ -844,3 +844,36 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   lightbox opens at the current photo (2/4), contain ratio diff < 0.02, next arrow and Escape
   work; 390px one column, 344px card, 44px arrows, all four images load, no overflow; no console
   errors. `cdp_evidence_verify.py` updated to 20 galleries / 57 images: 0 failures.
+
+## v18 — Three additional Coursera certificates
+
+- Read the three new PDFs from the project root (single-page landscape, 792×612):
+  - `CERTIFICATE Coursera YIJG0NF77AL2.pdf` — **Google AI Essentials** online Specialization
+    (Google via Coursera), 5 courses: Introduction to AI, Maximize Productivity With AI Tools,
+    Discover the Art of Prompting, Use AI Responsibly, Stay Ahead of the AI Curve;
+    awarded to Nur Shamiera Jan Binti Nashir Khan, Nov 19, 2026; verify
+    `https://coursera.org/verify/specialization/YIJG0NF77AL2`.
+  - `Coursera 28RHWB62XWW4.pdf` — **Discover the Art of Prompting** course certificate
+    (Google, offered through Coursera), Nov 19, 2026; verify
+    `https://coursera.org/verify/28RHWB62XWW4`.
+  - `Coursera 0DCQ36U05AN7.pdf` — **Stay Ahead of the AI Curve** course certificate
+    (Google, offered through Coursera), Nov 19, 2026; verify
+    `https://coursera.org/verify/0DCQ36U05AN7`.
+  No completion dates or titles beyond the visible PDF text were added.
+- Renamed the Room 09 `certificates` group heading (and filter pill) from “Certificates &
+  documents” to **Certifications & Professional Development**, with a visible **4 certificates**
+  count badge. Kept the existing Introduction to AI certificate alongside the three new cards
+  (no replacement/duplication). Removed the now-fulfilled “Google AI Essentials Specialization”
+  pending placeholder; 13 pending records remain (the distinct “Google Prompting Essentials
+  Specialization” placeholder is kept separate, not conflated with the single “Discover the Art
+  of Prompting” course).
+- Copied each PDF byte-identically to `assets/img/evidence/certificates/` (root originals
+  untouched) and rendered page 1 at 170 dpi (1870×1445 PNG) for the card/lightbox. All four
+  cards use the same Room 09 certificate card layout (single-image preview, `1 / 1`, caption,
+  tag, Google · Coursera · 19 November 2026 meta, description with verify link, Open original
+  PDF link, Shows line); 3-column at 1366/1920 and 1 column at 390.
+- Verification `cdp_coursera_verify.py`: 0 failures — section heading/filter/count, 4 consistent
+  cards (389px wide at 1366), all four previews load 1870×1445, all four original PDF links
+  present, each opens in the lightbox with contain and hidden single-image arrows, pending
+  duplicate removed (13), 1920/390 layouts no overflow, 0 console errors.
+  `cdp_evidence_verify.py` (23 galleries / 60 images / 13 pending): 0 failures; a11y 0.

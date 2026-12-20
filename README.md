@@ -173,30 +173,32 @@ Landing page and navigation (v10):
   Main goal, Learning activities, Practical actions, Measurable outcomes plus the preserved
   Timeline and Expected evidence note. Esc, close button and backdrop dismissal all work, scroll is
   locked in the background, and full activities/outcomes are no longer shown on the main page.
-- **Room 09 Supporting Evidence (v13)** — the owner's 58 supplied JPEGs plus one PDF certificate
+- **Room 09 Supporting Evidence (v13)** — the owner's 58 supplied JPEGs plus four PDF certificates
   are integrated into a curated evidence gallery with filters: Academic achievements ·
   Competitions & recognition · Military training & Wataniah · Leadership & community · Workshops
-  & seminars · Certificates & documents · Project screenshots · Pending uploads. 20 gallery
-  collections across 8 groups (16 multi-image, 4 single-image, 57 display items after skipping
+  & seminars · Certifications & Professional Development · Project screenshots · Pending
+  uploads. 23 gallery collections across 8 groups (16 multi-image, 7 single-image, 60 display
+  items after skipping
   two byte-identical duplicate JPEGs): Dean’s Award (2), Top Coders 2026 (3), Top Coder Competition 2026 — National Level (4), APMS (3), KADAR
   (6 incl. certificate), Kawad Teras Disiplin (2), Perbarisan Bulanan (3), Latihan Kem Tahunan
   (3), Perarakan Hari Kemerdekaan ke-68 (1), Suara Wataniah (2), Kehidupan Wataniah (1), Serikan
   Harapan (2), CSR Kita Prihatin (2), CIMIC (3), Webinar: How Hackers Break into AI (1),
-  UTM/MDEC digital-skills workshop (3), Introduction to AI — Google / Coursera (1, from the
-  supplied PDF), EZ Rental (2), RumahRasa (7) and LearnTrace (6). Cards are large 2-column
+  UTM/MDEC digital-skills workshop (3), Introduction to AI — Google / Coursera (1), Google AI Essentials Specialization (1),
+  Discover the Art of Prompting (1), Stay Ahead of the AI Curve (1) — all from supplied PDFs —
+  EZ Rental (2), RumahRasa (7) and LearnTrace (6). Cards are large 2-column
   editorial panels with dark matte image stages (object-fit: contain, no cropping), fixed 4:3
   stage to prevent layout shift, a caption bar with 44px previous/next arrows (hidden when only
   one image) and a counter such as “1 / 6”. Hover adds a gentle pointer-following 3D tilt and
   subtle image zoom; keyboard ArrowLeft/ArrowRight switches images; selecting an image opens a
   large `.lightbox-dialog` viewer (contain, close button, arrows, counter, caption,
-  Escape/backdrop/stage-outside close, focus return). The existing 14 pending records (CGPA
-  result, Google/AI certificates, three project screenshots, professional documents) remain
-  unchanged in a quieter “Pending uploads” archive. All 56 unique supplied JPEGs and the supplied
-  PDF are kept in `assets/img/evidence/<collection>/`; the JPEGs and PDF are byte-identical
+  Escape/backdrop/stage-outside close, focus return). The existing 13 pending records (CGPA
+  result, remaining Google/AI training records, three project screenshots, professional
+  documents) remain unchanged in a quieter “Pending uploads” archive. All 56 unique supplied JPEGs and the four supplied
+  PDFs are kept in `assets/img/evidence/<collection>/`; the JPEGs and PDFs are byte-identical
   copies of the root originals, which were never renamed, edited or deleted. Two further root
   files (LEARNTRACE 2 and LEARNTRACE 5) are byte-identical duplicates of shown screenshots and
-  were deliberately not repeated. The PDF certificate is displayed as an uncropped 170 dpi PNG
-  render with a link to the original PDF.
+  were deliberately not repeated. Each PDF certificate is displayed as an uncropped 170 dpi PNG
+  render with a link to its original PDF.
 - Other rooms mirror the reference compositions: About (arch plate, chips, meta grid, topic tabs,
   feature panel), Academic (overview band + four colour-varied knowledge cards + caveat +
   achievement band), Future (six-row accordion),
@@ -251,7 +253,7 @@ assets/img/profile/miera-picture.jpeg               ← supplied portrait (unmod
 assets/img/doors/pintu-{pink,hijau,purple,gold}.png  ← originals (unmodified copies)
 assets/img/icons/tech/                              ← technology marks used by Room 03 (inlined into index.html)
 assets/img/doors/pintu-purple-trim.png               ← transparent display copy of Pintu Purple
-assets/img/evidence/<20 collections>/               ← 56 unique supplied JPEGs + 1 PDF certificate (+ PNG display render); see assets/README.md
+assets/img/evidence/<20 collections>/               ← 56 unique supplied JPEGs + 4 PDF certificates (+ 4 PNG display renders); see assets/README.md
 assets/img/projects/<5 folders>/                    ← 23 unique supplied project screenshots (byte-identical copies of root originals); MoneyTwin pending
 docs/DESIGN-NOTES.md          ← reference comparison, palette and implementation notes
 docs/CONTENT-INVENTORY.md     ← sourced facts, gaps, asset checklist

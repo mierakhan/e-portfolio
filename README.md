@@ -80,6 +80,16 @@ Landing page and navigation (v10):
   facts remain on the card back). The circular “M” monogram is completely removed from the
   portrait; the photograph, framing, 3D flip interaction, tabs, background and animations are
   preserved. Verified at 1366×768, 1920×1080, 820 and 390 (see docs/DESIGN-NOTES.md v19).
+- **v20 About Me content refresh (Room 01)** — the introduction is now the approved opening
+  statement “Every line of code creates possibilities. Every vulnerability reveals
+  responsibility. True engineering lies in understanding both.”, styled as a prominent serif
+  pull-quote with a blush left rule, followed by the approved introduction paragraph. The old
+  “Hello, I am” eyebrow, repeated name heading and “Curious by nature…” line were removed from
+  the main panel; the name remains on the profile card. All four tabs are kept with the new
+  headings and wording: **Interests** — What Drives My Curiosity; **Learning Approach** — How I
+  Turn Knowledge into Practice; **Strengths** — What I Bring to the Table; **Aspirations** —
+  Where I Aim to Make an Impact. Profile card fields, portrait, flip interaction, tabs,
+  animations and responsive layout are unchanged; see docs/DESIGN-NOTES.md v20.
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology

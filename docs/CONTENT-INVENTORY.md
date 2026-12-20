@@ -28,7 +28,7 @@ pending appear on the site as designed placeholder frames, never as broken image
 | Expected graduation | October 2028 | Provided |
 | Academic award | Dean's Award — Semester 4, Session II 2025/2026 | Provided (document pending) |
 | Competition | 3rd Place, Top Coder Competition 2026, UniSZA | Provided |
-| Interests | Software Development, Artificial Intelligence, Networking, Cybersecurity | Provided |
+| Interests | Software Development, Cybersecurity, Web & API Security, Networking & Artificial Intelligence (About Me → What Drives My Curiosity) | Provided |
 | Career aspiration | Application Security Analyst | Provided |
 | Contact email / LinkedIn | — | **Not supplied** |
 | Portrait photograph | Provided — `miera-picture.jpeg`, used in About Me flip card | Provided |

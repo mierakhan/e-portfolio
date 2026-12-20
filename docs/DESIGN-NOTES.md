@@ -915,3 +915,39 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   `cdp_rooms123_verify.py` 0 failures; `cdp_a11y_new.py` 0 findings; project regression
   harness errors none; local link/asset scan 0 missing; only Room 01 section markup changed;
   `404.html` and all 10 redirect pages unchanged.
+
+## v20 — About Me content refresh (Room 01)
+
+- **Opening statement + introduction**: replaced the `about-eyebrow` / `about-name` /
+  `about-headline` / old `about-intro` block in the main panel with `<h3 class="about-opening">`
+  (exact approved statement, including the final sentence in `<em>`) and the approved
+  introduction paragraph. The statement is Instrument Serif at
+  `clamp(1.8rem, 2.8vw, 2.65rem)` / 1.16 line-height / 25ch, with a 2px blush left rule as a
+  pull-quote accent; `em` is italic blush. The introduction stays Instrument Sans at
+  `clamp(1rem, 1.08vw, 1.1rem)` / 1.76 line-height / 62ch, below the statement.
+  The old eyebrow, duplicated name heading and “Curious by nature…” line were removed from the
+  main panel; they appear zero times in Room 01. The profile card remains the only place for the
+  name and academic details (the verified Current CGPA 3.39 row was kept alongside Programme,
+  University, Campus, Academic stage and Career goal).
+- **Tabs**: kept the four buttons and panel IDs. Updated `about_tabs` in the builder to the new
+  headings and exact wording; items may be `(label, description)` tuples rendered as
+  `<strong class="feature__label">Label</strong> — description` (Interests, Strengths) or plain
+  sentences (Learning Approach, Aspirations). `.feature__title` for Room 01 is tuned to
+  `clamp(1.7rem, 2.7vw, 2.45rem)` so the longer titles stay balanced against the list.
+  Tab content: What Drives My Curiosity (4 interests), How I Turn Knowledge into Practice
+  (4 steps), What I Bring to the Table (4 evidence-backed strengths), Where I Aim to Make an
+  Impact (4 future goals). No security experience, certification or achievement was added beyond
+  the supplied Top Coder 3rd Place, UniPass collaboration, testing practice and Askar Wataniah
+  Treasurer roles.
+- **Preserved**: profile card markup/design, portrait and framing, 3D flip (click/Enter/Space),
+  back-face fit, About background, section min-height/anchor fix, animations, tabs, palette and
+  two-family typography. Only Room 01 markup changed; 404 and redirect pages unchanged.
+- **Verification**: `cdp_about_content_verify.py` — 0 failures at 1366×768, 1920×1080 and
+  390×844: exact opening/introduction text (once each), statement first + serif pull-quote,
+  intro below with 1.76 leading, old tagline/name/headline/meta/monogram absent, profile fields
+  exact, photo/flip intact, all 4 tabs exact wording + 4 numbered items each, no clipping or
+  overflow (feature heights at 1366: 317/245/317/293 px; mobile 499/405/450/426 px),
+  main grid bottom 754 at 1366 and 815 at 1920, 0 console errors. `cdp_rooms123_verify.py` 0
+  failures; `cdp_a11y_new.py` 0 findings; project regression errors none; local link scan 0
+  missing; only Room 01 section changed.
+

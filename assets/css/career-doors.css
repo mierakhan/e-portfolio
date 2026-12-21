@@ -609,3 +609,33 @@
     display: none !important;
   }
 }
+
+/* --- Preferred pathway badge on the Network Security Engineer door --------- */
+#room-5 .career-door .door__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+  padding: 0.24rem 0.62rem;
+  border: 1px solid rgba(233, 175, 195, 0.55);
+  border-radius: 999px;
+  background: rgba(233, 175, 195, 0.14);
+  color: #F4C9D8;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 760px) {
+  #room-5 .career-door .door__tag {
+    padding: 0.2rem 0.52rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+}

@@ -291,7 +291,7 @@
 }
 
 .career-dialog[data-visual="overview"] .career-visual__art--overview,
-.career-dialog[data-visual="appsec"] .career-visual__art--appsec,
+.career-dialog[data-visual="soc"] .career-visual__art--soc,
 .career-dialog[data-visual="vapt"] .career-visual__art--vapt,
 .career-dialog[data-visual="network"] .career-visual__art--network {
   display: block;

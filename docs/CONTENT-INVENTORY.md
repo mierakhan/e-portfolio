@@ -69,19 +69,33 @@ documented and are not claimed beyond the project scope.
 
 ## 4. Career exploration (PROVIDED)
 
-Three pathways explored:
+Three pathways finalised (Room 05, ranked):
 
-1. **Application Security Analyst — SELECTED.** Responsibilities: test apps/APIs,
-   assess and prioritise risk, report findings, support remediation and retest.
-   Skills: web/API testing, OWASP Top 10, Burp Suite, OWASP ZAP, HTTP, databases,
-   authentication, secure coding. Certifications cited as examples: Burp Suite
-   Certified Practitioner, CompTIA Security+.
-2. **VAPT Analyst / Penetration Tester** — authorised assessments and simulated
-   attacks; methodologies, Linux and scripting; example certs CompTIA PenTest+,
-   OSCP.
-3. **Network Security Engineer** — designing and maintaining secure network infrastructure,
-   firewall and VPN management, network segmentation and access control, traffic monitoring
-   and vulnerability mitigation; example certs Cisco CCNA, CompTIA CySA+.
+1. **Network Security Engineer — PREFERRED CAREER PATHWAY.** Designs, implements and
+   maintains secure network infrastructure; configures firewalls, VPNs and network security
+   technologies; implements segmentation and access control; monitors security, identifies
+   vulnerabilities and troubleshoots issues; protects confidentiality, integrity and
+   availability. Technical skills: secure network design, firewall/VPN management, segmentation
+   and access control, monitoring and traffic analysis, vulnerability mitigation/troubleshooting,
+   TCP/IP and routing, automation/scripting fundamentals. Professional skills: analytical
+   problem-solving, attention to detail, documentation, calm decision-making, collaboration and
+   clear communication. Example certifications: Cisco CCNA, CompTIA Security+ (not claimed).
+   Examples of industries: telecommunications, banking, government, healthcare, education,
+   cloud providers, MSSPs.
+2. **SOC Analyst (Security Operations Centre Analyst) — Alternative Career Pathway.**
+   Monitors alerts and network activity, analyses logs, investigates threats, supports incident
+   response/escalation and uses SIEM tools such as Splunk and Microsoft Sentinel (awareness only;
+   no hands-on experience claimed). Example certifications: CompTIA CySA+, CompTIA Security+.
+   Progression includes SOC tiers and onward routes into network security.
+3. **Penetration Tester — Alternative Career Pathway.** Conducts authorised assessments,
+   identifies vulnerabilities in networks/systems/applications, performs controlled penetration
+   testing, analyses findings and reports with remediation advice. Example certifications:
+   CompTIA PenTest+, OffSec OSCP (not claimed). No penetration-testing experience is claimed;
+   current testing exposure is basic manual testing with Bitrix24.
+
+Future career development covered in Room 05: rising cyber threats/demand for network
+protection; network automation and AI-assisted security monitoring; cloud networking and
+hybrid infrastructure security.
 
 Selected-career rationale, network-security relevance, degree linkage and
 "why this rather than daily development" are written and held in the previous draft

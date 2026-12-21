@@ -1062,3 +1062,53 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   `cdp_a11y_new.py` 0 findings; local link scan 0 missing; only Rooms 05 and 09 changed (Room 09
   only the pending job-ad label); 404 and all 10 redirect pages unchanged.
 
+## v24 — Career Exploration reorganisation (Room 05)
+
+- **Finalised ranking**: pathways are now 01 **Network Security Engineer (Preferred Career
+  Pathway)**, 02 **SOC Analyst (Security Operations Centre Analyst)** (Alternative Career
+  Pathway) and 03 **Penetration Tester** (Alternative Career Pathway). Application Security
+  Analyst and VAPT Analyst / Penetration Tester content was removed from Room 05.
+- **Doors**: order is Career Overview (pintu-pink), Network Security Engineer
+  (pintu-gold, with a new `.door__tag` “Preferred Pathway” pill), SOC Analyst (pintu-hijau) and
+  Penetration Tester (pintu-purple-trim). All four original PNGs remain unmodified; the four-door
+  row and 2×2 mobile grid are preserved. Door height with the tag is 424px vs 367px without;
+  Room 05 section height is 652px at 1366 with no clipping (label bottom 649).
+- **Overview and comparison**: three ranked overview cards (01 preferred with “Preferred Career
+  Pathway” chip and `is-selected` blush styling; 02/03 with “Alternative Career Pathway” chips;
+  equal heights); overview lead and comparison note point to Network Security Engineer as
+  preferred; comparison table now compares Network Security Engineer / SOC Analyst / Penetration
+  Tester across role, responsibilities, technical and professional skills, qualifications,
+  industries and progression.
+- **Career dialog**: configuration keys `overview`, `network`, `soc`, `pentest`. Preferred
+  dialog (01) has tabs Role overview, Why this pathway, Skills & development, Future outlook;
+  SOC and Penetration Tester each have Role overview and Future outlook (shared page). New SOC
+  abstract SVG artwork was added to `CAREER_ART`/`CAREER_MINI` and `.career-visual__art--soc`
+  display rule in `career-card.css`; network art is reused for the preferred pathway and the
+  existing target art (`vapt` visual key) for Penetration Tester.
+- **Consistent role pages (A–G)**: every pathway gets A Role overview (job overview + how my
+  background connects), B Key responsibilities, C Skills & competencies (technical +
+  personal/professional), D Qualifications & certifications (degree + example certifications,
+  “Currently held” explicitly states none are claimed), E Industry & opportunities (industries
+  + progression), F Why this career matters (relevance + NICE source note), G My current
+  foundation & development (foundation I can build on vs skills still to develop). The SOC page
+  names Splunk and Microsoft Sentinel as tools but states no hands-on SIEM experience yet;
+  Penetration Tester states no penetration testing has been performed and testing exposure is
+  basic manual testing with Bitrix24.
+- **Preferred extras**: Why this pathway covers why selected, relation to degree, interests and
+  strengths, why network security matters (CIA), and future goals. Skills & development has
+  required competencies, existing foundation, still-to-develop list, three transferable-strength
+  cards and a 5-row competency-gap table; Future outlook covers rising threats, automation and
+  AI-assisted monitoring, cloud/hybrid security, demanded skills and preparation plans.
+- **Supporting Evidence**: pending “Job advertisements” label now lists “Network Security
+  Engineer, SOC Analyst & Penetration Tester roles”; still marked not collected (no ad invented).
+  Other portfolio sections (hero, About career goal, Room 06 plan, meta description) were not
+  changed per the “do not change unrelated portfolio sections” instruction and still carry older
+  Application Security Analyst wording; these are outside Room 05 scope.
+- **Verification**: `cdp_career_v2_verify.py` 0 failures at 1366×768, 1920×1080, 820×1024 and
+  390×844 — door order/labels/tag/artwork, overview ranking/chips/equal heights, comparison
+  headers/cells, preferred badge/tabs/A–G content, all responsibilities/skills/foundation text,
+  why/gap/future pages, keyboard arrow tabs, dialog fit/scroll, internal overflow and close
+  control at every width, no console errors. `cdp_a11y_new.py` 0 findings;
+  `cdp_evidence_verify.py` 0 failures; local link scan 0 missing; changed rooms [5,9] (Room 09
+  only the pending job-ad label); 404 and all 10 redirect pages unchanged.
+

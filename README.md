@@ -109,6 +109,18 @@ Landing page and navigation (v10):
   thin blush vertical rule and exact wording are preserved; intro wording is untouched. Mobile
   scales to 23.2px with natural wrap; no overflow at 1366/1920/1024/820/768/390. See
   docs/DESIGN-NOTES.md v22.
+- **v24 Career Exploration reorganisation (Room 05)** — the three finalised pathways are now
+  **01 Network Security Engineer (Preferred Career Pathway)**, **02 SOC Analyst (Security
+  Operations Centre Analyst)** and **03 Penetration Tester** (both Alternative Career Pathway).
+  The four-door layout stays: Career Overview (pink), Network Security Engineer (gold, with a
+  Preferred Pathway tag), SOC Analyst (green) and Penetration Tester (purple). Each pathway
+  dialog has consistent A–G sections (role overview + background connection, key
+  responsibilities, technical and professional skills, qualifications, industries, relevance,
+  current foundation vs skills to develop); the preferred pathway adds Why this pathway, Skills
+  & development and a shared Future outlook tab covering rising threats, network automation/AI
+  monitoring and cloud/hybrid security. The old Application Security Analyst and VAPT content
+  was removed from Room 05; the Supporting Evidence pending job-advertisement label now lists
+  the three finalised roles. See docs/DESIGN-NOTES.md v24.
 - **Room 03 Technical Skills** — compact category-driven Skill Showcase: five clickable
   categories (Programming Languages · Database · Development Tools · Operating Systems ·
   Security & Networking; no “All” filter), 24 compact tiles with real monochrome technology
@@ -187,10 +199,10 @@ Landing page and navigation (v10):
   information appears as a large centred editorial card (90vw × 88dvh on desktop, capped at
   1360 × 940px), over the dimmed/blurred room via the dialog backdrop. Charcoal header with
   pathway number, pathway/category label, serif title, summary, abstract per-pathway SVG artwork
-  (overview arches · appsec shield/code · VAPT radar · network nodes), visible **Back to Doors**
-  and **×** close controls, and the existing tabs styled as pills. The Application Security
-  Analyst card carries a blush **★ Preferred Pathway** badge and stronger blush accent; all four
-  pathways keep their own artwork/meta while sharing the palette. Scrolling body with light
+  (overview arches · network nodes · SOC monitoring console · penetration target), visible **Back to Doors**
+  and **×** close controls, and the existing tabs styled as pills. The Network Security
+  Engineer card carries a blush **★ Preferred Pathway** badge, a preferred door tag and stronger
+  blush accent; all three pathways keep their own artwork/meta while sharing the palette. Scrolling body with light
   editorial sections: source/reference strip, **B** What this role does (checklist panel),
   **C** Skills & competencies (charcoal technical panel + blush personal/professional panel as
   tags), **D** Qualifications & certifications (academic qualification + recommended example
@@ -249,9 +261,9 @@ Landing page and navigation (v10):
 | Door | Asset | Career page |
 |---|---|---|
 | 1 | Pintu Pink | Career Overview (Overview · Career comparison tabs) |
-| 2 | Pintu Hijau | Application Security Analyst (The role · Skills and competency gap · My career direction tabs) |
-| 3 | Pintu Purple | VAPT Analyst / Penetration Tester (Role overview) |
-| 4 | Pintu Gold | Network Security Engineer (Role overview) |
+| 2 | Pintu Gold | Network Security Engineer — **Preferred Career Pathway** (Role overview · Why this pathway · Skills & development · Future outlook tabs) |
+| 3 | Pintu Hijau | SOC Analyst (Role overview · Future outlook tabs) |
+| 4 | Pintu Purple | Penetration Tester (Role overview · Future outlook tabs) |
 
 Pink, Hijau and Gold are byte-identical copies of the Downloads originals. Pintu Purple in the
 Downloads was RGB with a painted checkerboard baked into the background; the original copy is kept

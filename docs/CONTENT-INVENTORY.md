@@ -79,8 +79,9 @@ Three pathways explored:
 2. **VAPT Analyst / Penetration Tester** — authorised assessments and simulated
    attacks; methodologies, Linux and scripting; example certs CompTIA PenTest+,
    OSCP.
-3. **Network Security Analyst** — monitoring, firewalls, IDS/IPS, incident response;
-   example certs Cisco CCNA, CompTIA CySA+.
+3. **Network Security Engineer** — designing and maintaining secure network infrastructure,
+   firewall and VPN management, network segmentation and access control, traffic monitoring
+   and vulnerability mitigation; example certs Cisco CCNA, CompTIA CySA+.
 
 Selected-career rationale, network-security relevance, degree linkage and
 "why this rather than daily development" are written and held in the previous draft

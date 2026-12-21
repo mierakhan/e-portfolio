@@ -30,7 +30,7 @@ Measured structure:
   explicit “Not documented yet” notes for challenges/reflections; charcoal/dusty-rose fallback
   background until an image file named `bg-page-project.*` is supplied.
 - Room 05: four illustrated image doors (Career Overview, Application Security Analyst, VAPT
-  Analyst / Penetration Tester, Network Security Analyst) that open a full-screen career detail
+  Analyst / Penetration Tester, Network Security Engineer) that open a full-screen career detail
   dialog with Back to Doors and tab navigation (Overview / Career comparison; The role / Skills and
   competency gap / My career direction; single role pages for the two alternative pathways).
 - Room 09: evidence filter pills (All evidence, Academic achievements, Certificates and training,
@@ -62,7 +62,7 @@ hero and footer atmosphere (original untouched).
 | Pink | pintu-pink.png | Career Overview → tabs Overview / Career comparison |
 | Hijau | pintu-hijau.png | Application Security Analyst → tabs The role / Skills and competency gap / My career direction |
 | Purple | pintu-purple-trim.png | VAPT Analyst / Penetration Tester → Role overview |
-| Gold | pintu-gold.png | Network Security Analyst → Role overview |
+| Gold | pintu-gold.png | Network Security Engineer → Role overview |
 
 All four images are 1024×1536 PNGs with transparent backgrounds (Purple trimmed from the original's
 painted checkerboard background; original preserved). Door hover/focus: gentle lift/scale, glow,
@@ -1023,4 +1023,42 @@ Verification (`cdp_ui_polish_verify.py`, 0 failures):
   console errors. `cdp_about_content_verify.py` and `cdp_rooms123_verify.py` 0 failures;
   `cdp_a11y_new.py` 0 findings; project regression errors none; local link scan 0 missing;
   only Room 01 changed; 404 and 10 redirect pages unchanged.
+
+## v23 — Career pathway renamed to Network Security Engineer
+
+- **Career data (`content_data.json`)**: pathway 03 is now **Network Security Engineer** with a
+  design/maintain/secure overview (“Designs, maintains and secures network infrastructure —
+  including firewalls, VPNs, segmentation and traffic monitoring.”). Responsibilities:
+  design and maintain secure network infrastructure; manage firewalls and VPNs; apply network
+  segmentation and access control; monitor network traffic and analyse alerts; identify and
+  mitigate network vulnerabilities. Technical skills: network infrastructure design and
+  maintenance; TCP/IP, routing and network protocols; firewall and VPN configuration and
+  management; network segmentation and access control; network traffic monitoring and log
+  analysis; IDS/IPS and vulnerability mitigation. Professional skills: analytical, structured
+  problem-solving; attention to detail; clear documentation and change control; collaboration
+  with IT and security teams; calm decision-making under pressure. Qualifications remain the
+  existing examples (Cisco CCNA, CompTIA CySA+; no new certifications claimed). Progression is
+  now “Entry-level network security engineer → network security engineer → senior network
+  security engineer → network security architect or security manager.” Relevance and the NICE
+  Defensive Cybersecurity source note were rewritten around network security engineering.
+- **Room 05 presentation**: the gold door label, pathway overview card, career comparison
+  column (role, responsibilities, technical/professional skills, qualifications, industries,
+  progression), role dialog title/lead/category (`Network engineering`) and `careerConfig`
+  entry all render from the updated data; hardcoded door/config titles were updated. The three
+  doors, four-pathway overview (Career Overview + three pathways), Application Security Analyst
+  as selected/preferred and VAPT Analyst / Penetration Tester as alternative are unchanged in
+  order and status. No design, animation, colour or responsive change.
+- **Supporting Evidence**: the pending “Job advertisements” card label in Room 09 now reads
+  “Application Security Analyst & Network Security Engineer roles”; it remains clearly marked
+  “Not collected yet” — no advertisement was invented.
+- **Search**: active project files contain zero “Network Security Analyst” / “network security
+  analyst” references. Only the read-only reference copies (`Portfolio-Example.html`,
+  `docs/reference/previous-exhibition-draft.html`) and archived zips retain the old wording and
+  were intentionally left untouched.
+- **Verification**: `cdp_engineer_verify.py` 0 failures (dialog title/lead/category, all five
+  responsibilities, six technical skills, five professional skills, quals unchanged, engineer
+  progression, comparison table header/column, preferred AppSec intact, job-label placeholder,
+  no console errors); `cdp_career_verify.py` 0 failures; `cdp_doors_v2.py` 0 failures;
+  `cdp_a11y_new.py` 0 findings; local link scan 0 missing; only Rooms 05 and 09 changed (Room 09
+  only the pending job-ad label); 404 and all 10 redirect pages unchanged.
 

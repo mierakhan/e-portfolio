@@ -251,7 +251,7 @@ Landing page and navigation (v10):
 | 1 | Pintu Pink | Career Overview (Overview · Career comparison tabs) |
 | 2 | Pintu Hijau | Application Security Analyst (The role · Skills and competency gap · My career direction tabs) |
 | 3 | Pintu Purple | VAPT Analyst / Penetration Tester (Role overview) |
-| 4 | Pintu Gold | Network Security Analyst (Role overview) |
+| 4 | Pintu Gold | Network Security Engineer (Role overview) |
 
 Pink, Hijau and Gold are byte-identical copies of the Downloads originals. Pintu Purple in the
 Downloads was RGB with a painted checkerboard baked into the background; the original copy is kept

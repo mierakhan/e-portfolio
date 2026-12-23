@@ -440,6 +440,59 @@
   color: #3D3640;
 }
 
+#room-9 .eg-sub {
+  margin: -0.04rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+  color: #8F3F60;
+}
+
+#room-9 .eg-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.45rem;
+  padding: 0.42rem 0.58rem;
+  border: 1px dashed rgba(201, 111, 145, 0.48);
+  border-radius: 10px;
+  background: rgba(247, 228, 236, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #4A414A;
+}
+
+#room-9 .eg-pending__label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #8F3F60;
+  white-space: nowrap;
+}
+
+#room-9 .eg-pending__ref {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#room-9 .eg-grid[data-eg-count="2"] .eg-sub {
+  font-size: 0.72rem;
+  line-height: 1.38;
+}
+
+#room-9 .eg-grid[data-eg-count="2"] .eg-pending {
+  padding: 0.34rem 0.48rem;
+  font-size: 0.65rem;
+  line-height: 1.38;
+}
+
 #room-9 .eg-pdf-link {
   align-self: flex-start;
   display: inline-flex;
@@ -484,17 +537,17 @@
   font-weight: 600;
 }
 
-/* --- Pending records stay in a quieter, compact archive --------------------- */
-#room-9 .eg-group--pending .eg-group__head h3 {
+/* --- Job advertisements: reserved for future screenshots ------------------- */
+#room-9 .eg-group--jobs .eg-group__head h3 {
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
 }
 
-#room-9 .ev-grid--pending {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+#room-9 .ev-grid--jobs {
+  grid-template-columns: minmax(0, 620px);
   gap: 1rem;
 }
 
-#room-9 .ev-grid--pending .ev-card {
+#room-9 .ev-grid--jobs .ev-card {
   border-radius: 18px;
 }
 
@@ -674,8 +727,8 @@
   #room-9 .eg-grid[data-eg-count="2"] .eg-body {
     padding: 0.88rem 0.94rem 0.98rem;
   }
-  #room-9 .ev-grid--pending {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  #room-9 .ev-grid--jobs {
+    grid-template-columns: minmax(0, 1fr);
   }
   #room-9 .eg-stage {
     aspect-ratio: 4 / 3;
@@ -750,7 +803,7 @@
   #room-9 .eg-desc {
     font-size: 0.92rem;
   }
-  #room-9 .ev-grid--pending {
+  #room-9 .ev-grid--jobs {
     grid-template-columns: 1fr;
   }
   .lightbox-dialog.eg-lightbox {
@@ -821,5 +874,733 @@
   }
   .eg-lightbox__panel {
     animation: none !important;
+  }
+}
+
+/* --- Competitions & Recognition: larger two-card showcase (desktop/tablet) -- */
+@media (min-width: 901px) {
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] {
+    gap: clamp(0.75rem, 1.05vw, 0.95rem);
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-card__inner {
+    min-height: clamp(408px, 31vw, 432px);
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] .eg-media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-bar {
+    flex: none;
+    padding-top: 0.62rem;
+    padding-bottom: 0.68rem;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] .eg-body {
+    gap: 0.48rem;
+    padding: 1.05rem 1.1rem 1.1rem;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] .eg-body h4 {
+    font-size: clamp(1.36rem, 1.55vw, 1.48rem);
+    line-height: 1.14;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-meta {
+    line-height: 1.55;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] .eg-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  #room-9 [data-ev-group="competitions"] .eg-grid[data-eg-count="2"] .eg-shows {
+    margin-top: auto;
+    padding-top: 0.68rem;
+    font-size: 0.83rem;
+    line-height: 1.52;
+  }
+}
+
+
+/* --- Certifications & Professional Development: 2-up horizontal cards ------ */
+@media screen and (min-width: 1100px) {
+  #room-9 [data-ev-group="certificates"] .eg-grid {
+    width: min(1440px, calc(100vw - 3rem));
+    margin-left: calc((100% - min(1440px, calc(100vw - 3rem))) / 2);
+    margin-right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(0.9rem, 1.25vw, 1.15rem);
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-card__inner {
+    flex-direction: row;
+    min-height: 460px;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-media {
+    flex: 0 0 60%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(233, 175, 195, 0.22);
+    border-bottom: 0;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-bar {
+    flex: none;
+    padding-top: 0.62rem;
+    padding-bottom: 0.68rem;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-grid[data-eg-count="4"] .eg-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+    padding: 0.95rem 1rem 1rem;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-grid[data-eg-count="4"] .eg-body h4 {
+    font-size: clamp(1.28rem, 1.4vw, 1.42rem);
+    line-height: 1.14;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-grid[data-eg-count="4"] .eg-meta {
+    font-size: 0.64rem;
+    line-height: 1.48;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-grid[data-eg-count="4"] .eg-desc {
+    overflow-wrap: anywhere;
+    font-size: 0.84rem;
+    line-height: 1.52;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-grid[data-eg-count="4"] .eg-shows {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    font-size: 0.77rem;
+    line-height: 1.46;
+  }
+}
+
+/* Tablet / smaller laptop: one wide horizontal certificate card per row */
+@media screen and (max-width: 1099px) {
+  #room-9 [data-ev-group="certificates"] .eg-grid {
+    grid-template-columns: 1fr;
+    width: auto;
+    margin-inline: 0;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-card__inner {
+    flex-direction: row;
+    min-height: 340px;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-media {
+    flex: 0 0 46%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(233, 175, 195, 0.22);
+    border-bottom: 0;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-bar {
+    flex: none;
+  }
+}
+
+/* Mobile: single-column vertical certificate cards with full-width images */
+@media screen and (max-width: 760px) {
+  #room-9 [data-ev-group="certificates"] .eg-card__inner {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-media {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid rgba(233, 175, 195, 0.22);
+  }
+
+  #room-9 [data-ev-group="certificates"] .eg-stage {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+/* --- Academic achievements & awards: larger single horizontal showcase ------ */
+@media screen and (min-width: 1100px) {
+  #room-9 [data-ev-group="academic"] .eg-grid[data-eg-count="1"] {
+    max-width: none;
+    width: calc(100% + 4rem);
+    margin-inline: -2rem;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-card__inner {
+    min-height: clamp(440px, 34vw, 480px);
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-media {
+    flex: 0 0 40%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-bar {
+    flex: none;
+    padding-top: 0.65rem;
+    padding-bottom: 0.72rem;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-body {
+    gap: 0.55rem;
+    padding: clamp(1.4rem, 2.2vw, 1.9rem) clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-body h4 {
+    font-size: clamp(1.55rem, 1.9vw, 1.9rem);
+    line-height: 1.12;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  #room-9 [data-ev-group="academic"] .eg-shows {
+    padding-top: 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.52;
+  }
+}
+
+
+/* --- Workshops & Seminars: substantial 2-up horizontal showcase ------------ */
+@media screen and (min-width: 1100px) {
+  #room-9 [data-ev-group="workshops"] .eg-grid {
+    width: min(1440px, calc(100vw - 3rem));
+    margin-left: calc((100% - min(1440px, calc(100vw - 3rem))) / 2);
+    margin-right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: clamp(1rem, 1.3vw, 1.2rem);
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-card__inner {
+    min-height: 520px;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-media {
+    flex: 0 0 50%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-bar {
+    flex: none;
+    padding-top: 0.68rem;
+    padding-bottom: 0.72rem;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-body {
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.2rem 1.3rem 1.25rem;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-body h4 {
+    font-size: clamp(1.5rem, 1.7vw, 1.8rem);
+    line-height: 1.12;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-meta {
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-desc {
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-shows {
+    margin-top: 0.65rem;
+    padding-top: 0.7rem;
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-pending {
+    padding: 0.5rem 0.62rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+}
+
+/* Tablet / smaller laptop: one full-width horizontal workshop card per row */
+@media screen and (max-width: 1099px) {
+  #room-9 [data-ev-group="workshops"] .eg-grid {
+    grid-template-columns: 1fr;
+    width: auto;
+    margin-inline: 0;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-card__inner {
+    flex-direction: row;
+    min-height: 380px;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-media {
+    flex: 0 0 54%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(233, 175, 195, 0.22);
+    border-bottom: 0;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-stage {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-bar {
+    flex: none;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-body {
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.05rem 1.15rem 1.1rem;
+  }
+}
+
+/* Mobile: stack the two workshop cards vertically */
+@media screen and (max-width: 760px) {
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-card__inner {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-media {
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid rgba(233, 175, 195, 0.22);
+  }
+
+  #room-9 [data-ev-group="workshops"] .eg-grid[data-eg-count="2"] .eg-stage {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+
+/* --- Job Advertisements: career-research showcase -------------------------- */
+#room-9 .job-list {
+  display: grid;
+  gap: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+
+#room-9 .job-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(233, 175, 195, 0.24);
+  border-radius: 22px;
+  background-color: #FDF9FA;
+  background-image: linear-gradient(160deg, #FDF9FA 0%, #FAF1F5 100%);
+  color: #171419;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+}
+
+#room-9 .job-panel:nth-child(even) {
+  background-image: linear-gradient(160deg, #FDF9FA 0%, #F7E8EF 100%);
+}
+
+#room-9 .job-panel__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  align-items: start;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  padding: clamp(1.3rem, 2.2vw, 1.9rem) clamp(1.25rem, 2.2vw, 2rem);
+}
+
+#room-9 .job-panel__kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+
+#room-9 .job-panel__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: #171419;
+  color: #FDF9FA;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+#room-9 .job-panel__title {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.4vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #171419;
+}
+
+#room-9 .job-panel__company {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #8F3F60;
+}
+
+#room-9 .job-panel__desc {
+  margin: 0.7rem 0 0;
+  max-width: 72ch;
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #3D3640;
+}
+
+#room-9 .job-panel__disclaimer {
+  margin: 0.85rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(23, 20, 25, 0.1);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #5B535C;
+}
+
+#room-9 .job-panel__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(0.9rem, 1.5vw, 1.2rem);
+  border: 1px solid rgba(201, 111, 145, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#room-9 .job-panel__meta {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+#room-9 .job-panel__meta > div {
+  display: grid;
+  grid-template-columns: minmax(0, 88px) minmax(0, 1fr);
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(23, 20, 25, 0.08);
+}
+
+#room-9 .job-panel__meta > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#room-9 .job-panel__meta dt {
+  padding-top: 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+
+#room-9 .job-panel__meta dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #171419;
+}
+
+#room-9 .job-panel__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid #171419;
+  border-radius: 10px;
+  background: #171419;
+  color: #FDF9FA;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+#room-9 .job-panel__cta:hover {
+  border-color: #8F3F60;
+  background: #8F3F60;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(23, 20, 25, 0.2);
+}
+
+#room-9 .job-panel__cta:focus-visible {
+  outline: 2px solid #C96F91;
+  outline-offset: 3px;
+}
+
+#room-9 .job-panel__cta-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(253, 249, 250, 0.28);
+  border-radius: 50%;
+  font-size: 0.78rem;
+}
+
+#room-9 .job-panel__evidence {
+  padding: 1rem clamp(1.25rem, 2.2vw, 2rem) clamp(1.3rem, 2.2vw, 1.9rem);
+  border-top: 1px solid rgba(23, 20, 25, 0.1);
+}
+
+#room-9 .job-panel__evidence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+#room-9 .job-panel__evidence-head p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+
+#room-9 .job-panel__evidence-head span {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: #5B535C;
+}
+
+#room-9 .job-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1vw, 0.9rem);
+}
+
+#room-9 .job-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #171419;
+  font-family: var(--font-sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#room-9 .job-shot__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(23, 20, 25, 0.14);
+  border-radius: 12px;
+  background-color: #151117;
+  background-image:
+    radial-gradient(80% 80% at 50% 45%, rgba(201, 111, 145, 0.09), transparent 62%),
+    #151117;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+#room-9 .job-shot__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0.45rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+#room-9 .job-shot:hover .job-shot__frame {
+  transform: translateY(-2px);
+  border-color: rgba(233, 175, 195, 0.75);
+  box-shadow: 0 12px 26px rgba(23, 20, 25, 0.14);
+}
+
+#room-9 .job-shot:focus-visible {
+  outline: none;
+}
+
+#room-9 .job-shot:focus-visible .job-shot__frame {
+  outline: 2px solid #C96F91;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(201, 111, 145, 0.25);
+}
+
+#room-9 .job-shot__cap {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #5B535C;
+}
+
+#room-9 .job-shot:hover .job-shot__cap {
+  color: #8F3F60;
+}
+
+#room-9 .job-shot--link .job-shot__frame--link {
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+  border-style: dashed;
+  border-color: rgba(201, 111, 145, 0.45);
+  background-color: #FDF9FA;
+  background-image: linear-gradient(160deg, rgba(247, 228, 236, 0.85), rgba(253, 249, 250, 0.9));
+  color: #171419;
+}
+
+#room-9 .job-shot--link:hover .job-shot__frame--link {
+  border-color: #C96F91;
+  background-image: linear-gradient(160deg, #F7E4EC, #FDF9FA);
+}
+
+#room-9 .job-shot__link-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(143, 63, 96, 0.35);
+  border-radius: 50%;
+  color: #8F3F60;
+  font-size: 1rem;
+}
+
+#room-9 .job-shot__link-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  text-align: center;
+  color: #171419;
+}
+
+#room-9 .job-shot__link-sub {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8F3F60;
+}
+
+@media (max-width: 1000px) {
+  #room-9 .job-panel__top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #room-9 .job-panel {
+    border-radius: 18px;
+  }
+  #room-9 .job-panel__top {
+    gap: 1rem;
+    padding: 1.15rem 1rem 1.05rem;
+  }
+  #room-9 .job-panel__title {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+  }
+  #room-9 .job-panel__aside {
+    padding: 0.9rem;
+  }
+  #room-9 .job-panel__evidence {
+    padding: 0.9rem 1rem 1.15rem;
+  }
+  #room-9 .job-shots {
+    grid-template-columns: 1fr;
+  }
+  #room-9 .job-shot__frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+/* Network Security Engineer job evidence: two balanced screenshot columns */
+@media (min-width: 761px) {
+  #room-9 .job-panel[data-job-panel="network-security-engineer"] .job-shots,
+  #room-9 .job-panel[data-job-panel="penetration-tester"] .job-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.2vw, 1.1rem);
   }
 }

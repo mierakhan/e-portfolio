@@ -596,3 +596,42 @@
     transition: none !important;
   }
 }
+
+
+/* --- Pinned showcase: ~2.5 cards visible, cards sized to the stage -------- */
+@media screen and (min-width: 901px) {
+  #room-4.pj--pinned .pj-viewport {
+    align-items: stretch;
+  }
+
+  #room-4.pj--pinned .pj-track {
+    height: 100%;
+    align-items: center;
+  }
+
+  #room-4.pj--pinned .pj-card {
+    flex: 0 0 calc((100% - 2 * var(--pj-gap)) / 2.5);
+    height: min(100%, clamp(470px, 60vh, 620px));
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  #room-4.pj--pinned .pj-card__media {
+    flex: 1 1 auto;
+    min-height: 84px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #room-4.pj--pinned .pj-card__preview-btn {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  #room-4.pj--pinned .pj-card__body {
+    flex: 0 0 auto;
+  }
+}

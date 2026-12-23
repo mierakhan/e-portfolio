@@ -418,6 +418,77 @@
   }
 
   /* ---------------------------------------------------------------------
+     Job advertisements — per-role screenshot galleries in the shared lightbox
+     --------------------------------------------------------------------- */
+  const jobPanels = Array.from(document.querySelectorAll("[data-job-panel]"));
+  if (jobPanels.length && egLightbox) {
+    const jLbImg = egLightbox.querySelector("#egLightboxImg");
+    const jLbTitle = egLightbox.querySelector("#egLightboxTitle");
+    const jLbCaption = egLightbox.querySelector("[data-eg-lb-caption]");
+    const jLbCounter = egLightbox.querySelector("[data-eg-lb-counter]");
+    const jLbPrev = egLightbox.querySelector("[data-eg-lb-prev]");
+    const jLbNext = egLightbox.querySelector("[data-eg-lb-next]");
+    const jLbStage = egLightbox.querySelector("[data-eg-lb-stage]");
+    let jPanel = null;
+    let jShots = [];
+    let jIndex = 0;
+
+    const jUpdate = () => {
+      if (!jPanel || !jShots.length) return;
+      jIndex = ((jIndex % jShots.length) + jShots.length) % jShots.length;
+      const shot = jShots[jIndex];
+      const img = shot.querySelector("img");
+      const titleEl = jPanel.querySelector(".job-panel__title");
+      jLbImg.setAttribute("src", img ? img.getAttribute("src") || "" : "");
+      jLbImg.setAttribute("alt", img ? img.getAttribute("alt") || "" : "");
+      jLbTitle.textContent = titleEl ? titleEl.textContent : "Job advertisement";
+      jLbCaption.textContent = img ? img.getAttribute("alt") || "" : "";
+      jLbCounter.textContent = (jIndex + 1) + " / " + jShots.length;
+      const single = jShots.length <= 1;
+      if (jLbPrev) jLbPrev.hidden = single;
+      if (jLbNext) jLbNext.hidden = single;
+    };
+
+    const jStep = (delta) => {
+      if (!jPanel || !egLightbox.open || jShots.length <= 1) return;
+      jIndex += delta;
+      jUpdate();
+    };
+
+    jobPanels.forEach((panel) => {
+      const shots = Array.from(panel.querySelectorAll("[data-job-open]"));
+      shots.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          jPanel = panel;
+          jShots = shots;
+          jIndex = i;
+          jUpdate();
+          openAnimatedDialog(egLightbox, btn);
+        });
+      });
+    });
+
+    if (jLbPrev) jLbPrev.addEventListener("click", () => jStep(-1));
+    if (jLbNext) jLbNext.addEventListener("click", () => jStep(1));
+    egLightbox.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (!jPanel || jShots.length <= 1) return;
+      event.preventDefault();
+      jStep(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    if (jLbStage) {
+      jLbStage.addEventListener("click", (event) => {
+        if (event.target === jLbStage && jPanel) closeAnimatedDialog(egLightbox);
+      });
+    }
+    egLightbox.addEventListener("close", () => {
+      jPanel = null;
+      jShots = [];
+      jIndex = 0;
+    });
+  }
+
+  /* ---------------------------------------------------------------------
      Room 05 — Four career doors → cinematic doorway → career detail dialog
      Float is isolated on a wrapper; tilt/lift live on the frame; the
      original door PNGs are never modified. Career tabs/content unchanged.
@@ -436,7 +507,6 @@
     const badgeEl = document.getElementById("careerBadge");
     const badgeTextEl = document.getElementById("careerBadgeText");
     const tabsEl = document.getElementById("careerTabs");
-    const bodyEl = careerDialog.querySelector(".career-dialog__body");
     const pages = Array.from(careerDialog.querySelectorAll("[data-career-panel]"));
     const doors = Array.from(document.querySelectorAll("#room-5 [data-career-open]"));
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -506,6 +576,20 @@
       door.addEventListener("blur", clearTilt);
     });
 
+    const resetCareerScroll = () => {
+      careerDialog.scrollTop = 0;
+      careerDialog.classList.remove("is-scrolled");
+    };
+
+    let scrollRaf = 0;
+    careerDialog.addEventListener("scroll", () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        careerDialog.classList.toggle("is-scrolled", careerDialog.scrollTop > 18);
+      });
+    }, { passive: true });
+
     const showPage = (key, focusTab) => {
       pages.forEach((p) => { p.hidden = p.getAttribute("data-career-panel") !== key; });
       const tabButtons = tabsEl ? Array.from(tabsEl.querySelectorAll(".career-tab")) : [];
@@ -515,7 +599,7 @@
         b.setAttribute("tabindex", selected ? "0" : "-1");
         if (selected && focusTab) b.focus({ preventScroll: true });
       });
-      if (bodyEl) bodyEl.scrollTop = 0;
+      resetCareerScroll();
     };
 
     const prepareCareer = (key) => {
@@ -563,7 +647,7 @@
       }
       pages.forEach((p) => { p.hidden = true; });
       showPage(conf.tabs[0][0], false);
-      if (bodyEl) bodyEl.scrollTop = 0;
+      resetCareerScroll();
       return conf;
     };
 

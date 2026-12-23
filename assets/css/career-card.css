@@ -28,9 +28,28 @@
 }
 
 .career-dialog[open] {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: #C96F91 rgba(23, 20, 25, 0.08);
+  scrollbar-width: thin;
   animation: careerCardIn 0.56s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.career-dialog[open]::-webkit-scrollbar {
+  width: 9px;
+}
+
+.career-dialog[open]::-webkit-scrollbar-track {
+  background: rgba(23, 20, 25, 0.06);
+}
+
+.career-dialog[open]::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(253, 249, 250, 0.85);
+  border-radius: 999px;
+  background: #C96F91;
 }
 
 .career-dialog::backdrop {
@@ -77,14 +96,28 @@
     linear-gradient(115deg, transparent 0 68%, rgba(233, 175, 195, 0.07) 68% 69%, transparent 69% 100%);
 }
 
+/* Compact sticky toolbar: stays at the top of the dialog while the hero scrolls away */
 .career-dialog__bar {
-  position: relative;
-  z-index: 2;
+  position: sticky;
+  top: 0;
+  z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem clamp(1.15rem, 2.4vw, 2rem) 0;
+  padding: 0.8rem clamp(1.15rem, 2.4vw, 2rem) 0.5rem;
+  background-color: #171419;
+  background-image:
+    radial-gradient(58% 230% at 90% 0%, rgba(233, 175, 195, 0.28), transparent 62%),
+    radial-gradient(48% 190% at 4% 100%, rgba(201, 111, 145, 0.17), transparent 64%),
+    linear-gradient(135deg, #1D161E 0%, #171419 62%);
+  transition: padding 0.26s var(--ease), box-shadow 0.26s var(--ease);
+}
+
+.career-dialog.is-scrolled .career-dialog__bar {
+  padding-top: 0.52rem;
+  padding-bottom: 0.42rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(253, 249, 250, 0.08);
 }
 
 .career-dialog__crumb {
@@ -95,6 +128,13 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #E9AFC3;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.career-dialog.is-scrolled .career-dialog__crumb {
+  opacity: 0;
+  transform: translateY(-3px);
+  pointer-events: none;
 }
 
 .career-dialog__crumb span {
@@ -176,7 +216,7 @@
   grid-template-columns: minmax(0, 1fr) 204px;
   align-items: center;
   gap: clamp(1.2rem, 3vw, 2.4rem);
-  padding: 0.75rem clamp(1.15rem, 2.4vw, 2rem) 0.95rem;
+  padding: 0.5rem clamp(1.15rem, 2.4vw, 2rem) 0.95rem;
 }
 
 .career-dialog__meta {
@@ -372,17 +412,13 @@
 
 /* --- Scrolling body -------------------------------------------------------- */
 .career-dialog__body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  flex: none;
+  overflow: visible;
   padding: clamp(1.1rem, 2.2vw, 1.8rem) clamp(1.15rem, 2.4vw, 2rem) clamp(2rem, 4vw, 3rem);
   background-color: #FDF9FA;
   background-image:
     radial-gradient(72% 42% at 100% 0%, rgba(233, 175, 195, 0.22), transparent 60%),
     linear-gradient(180deg, #FDF9FA 0%, #FBF4F7 100%);
-  scrollbar-color: #C96F91 rgba(23, 20, 25, 0.06);
-  scrollbar-width: thin;
 }
 
 .career-page {
@@ -1284,6 +1320,7 @@
   box-shadow: none !important;
 }
 
+.career-dialog.is-closing .career-dialog__bar,
 .career-dialog.is-closing .career-dialog__head,
 .career-dialog.is-closing .career-dialog__body {
   opacity: 0;
@@ -1377,7 +1414,7 @@
     border-radius: 20px;
   }
   .career-dialog__bar {
-    padding: 0.72rem 0.95rem 0;
+    padding: 0.68rem 0.95rem 0.46rem;
     gap: 0.5rem;
   }
   .career-dialog__crumb {
@@ -1403,7 +1440,7 @@
   .career-dialog__hero {
     grid-template-columns: minmax(0, 1fr) 86px;
     gap: 0.75rem;
-    padding: 0.68rem 0.95rem 0.8rem;
+    padding: 0.44rem 0.95rem 0.8rem;
   }
   .career-dialog__visual {
     max-width: 86px;

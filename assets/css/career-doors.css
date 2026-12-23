@@ -480,6 +480,7 @@
   backdrop-filter: none !important;
 }
 
+.career-dialog.is-closing .career-dialog__bar,
 .career-dialog.is-closing .career-dialog__head,
 .career-dialog.is-closing .career-dialog__body {
   opacity: 0;
@@ -548,6 +549,7 @@
   .career-dialog.is-closing::backdrop {
     background: rgba(23, 20, 25, 0.72) !important;
   }
+  .career-dialog.is-closing .career-dialog__bar,
   .career-dialog.is-closing .career-dialog__head,
   .career-dialog.is-closing .career-dialog__body {
     opacity: 1;

@@ -742,6 +742,10 @@ html.is-locked body {
   color: var(--pink);
 }
 
+.sec-head > .sec-title:first-child {
+  margin-top: 0;
+}
+
 .sec-title {
   margin-top: 0.55rem;
   font-family: var(--font-serif);

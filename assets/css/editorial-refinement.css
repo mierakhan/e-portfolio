@@ -26,7 +26,7 @@
     padding-top: 0.5rem;
   }
   #room-1 .sec-head {
-    padding-top: clamp(0.65rem, 1vw, 0.85rem);
+    padding-top: clamp(2.55rem, 3vw, 2.95rem);
   }
 }
 

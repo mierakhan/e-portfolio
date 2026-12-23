@@ -89,7 +89,7 @@
 }
 
 #room-4 .pj-title {
-  margin-top: 0.25rem;
+  margin-top: 0;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(3rem, 5vw, 4.8rem);
